@@ -6,19 +6,22 @@
 //
 
 import SwiftUI
-import SwiftData
 
 struct ExamPayBottomSheetView: View {
     
     let examWithTitle: ExamWithTitle
     var catBundle: CatBundle? = nil
     let premiumExams: [Exam]
+    let numBundleContent: Int
     let onViewBundle: (CatBundle) -> Void
+    let onBuyBundle: (CatBundle) -> Void
+   
     
     @State var examPaymentList: [ExamPay] = []
     @State var totalPrice: Int = 0
     @State var isSelectAll: Bool = false
     @State var errorMessage: ToastData? = nil
+    @State var showTakeActionDialog: Bool = false
     
     @Environment(\.openURL) private var openURL
 
@@ -36,139 +39,117 @@ struct ExamPayBottomSheetView: View {
     
     let onAddToCart: () -> Void
     
-    @Environment(\.modelContext) private var context
 
     private var repository: ExamCartRepository {
-        ExamCartRepository(context: context)
+        ExamCartRepository()
         }
     
     
     
     
     var body: some View {
-        VStack(alignment: .leading){
+        ZStack{
             
-            Button(action: {
-              onClose()
-            }){
-               Image("app_close")
-                    .padding(.leading, 20)
-                    .padding(.top, 30)
-            }
-            
-            HStack{
+            VStack(alignment: .leading){
                 
-                Spacer()
+                Button(action: {
+                  onClose()
+                }){
+                   Image("app_close")
+                        .padding(.leading, 20)
+                        .padding(.top, 30)
+                }
                 
-                Text(examWithTitle.title)
-                    .font(AppFont.regular(16))
-                
-                
-                Spacer()
-            }
-            
-            if(catBundle != nil){
-                BundleCTACard(bundleTitle: catBundle?.bundleTitle ?? "", bundleContent: catBundle?.bundleContent ?? "", onViewBundle: {
-                    onViewBundle(catBundle!)
-                }).padding(.top, 14)
-                    .padding(.horizontal, 20)
-            }
-            
-            
-            Button(action: {
-              isSelectAll = !isSelectAll
-            }){
-              
                 HStack{
                     
-                    ZStack{
+                    Spacer()
+                    
+                    Text(examWithTitle.title)
+                        .font(AppFont.regular(16))
+                    
+                    
+                    Spacer()
+                }
+                
+               
+                
+                Button(action: {
+                  isSelectAll = !isSelectAll
+                }){
+                  
+                    HStack{
                         
-                        if(isSelectAll){
-                            Image("prem_check")
-                        }else{
-                            Image("prem_uncheck")
+                        ZStack{
+                            
+                            if(isSelectAll){
+                                Image("prem_check")
+                            }else{
+                                Image("prem_uncheck")
+                            }
+                            
                         }
                         
-                    }
+                        Text("Select all")
+                            .font(AppFont.regular(18))
+                            .foregroundColor(Color("GreyText"))
+                            .padding(.leading, 10)
+                            .padding(.trailing, 10)
+                      
+                        
+                        
+                    }.padding(.bottom, 15)
+                        .padding(.top, 30)
+                        .padding(.horizontal, 20)
+                        .contentShape(Rectangle())
                     
-                    Text("Select all")
-                        .font(AppFont.regular(18))
-                        .foregroundColor(Color("GreyText"))
-                        .padding(.leading, 10)
-                        .padding(.trailing, 10)
-                  
-                    
-                    
-                }.padding(.bottom, 15)
-                    .padding(.top, 30)
-                    .padding(.horizontal, 20)
-                    .contentShape(Rectangle())
+                }.buttonStyle(.plain)
                 
-            }.buttonStyle(.plain)
             
-        
-            
-            
-            
-            ScrollView{
-               
-                LazyVStack{
-                    
-                    ForEach($examPaymentList){ data in
-                        ExamPayView(examPay: data)
+                
+                
+                
+                ScrollView{
+                   
+                    LazyVStack{
+                        
+                        ForEach($examPaymentList){ data in
+                            ExamPayView(examPay: data)
+                        }
+                        
+                        
                     }
                     
                     
                 }
                 
+                Spacer()
                 
-            }
-            
-            Spacer()
-            
-            
-            VStack{
                 
-                ZStack{
-                    if(totalPrice > 0){
-                        PaymentButton(buttonText: "Pay \(totalPrice.formatted(.currency(code: "NGN")))"){
-                            
-                            let paymentList = getSelectedExamPay()
-                            
-                            if(!paymentList.isPriceTheSame && !(UserSettings.phoneNumber ?? "").isNyjaNum()){
-                                
-                                showNoticeMessage(message: "To process this payment, prices of all items should be thesame", actionTitle: "Contact Support", showCancel: true, action: {
-                                    openURL(whatsappSupportURL)
-                                })
-                                
-                                onClose()
-                                
-                            }else{
-                                onPaymentClicked(paymentList)
-                            }
-                            
-                          
-                        }
-                    }else{
-                       
-                        DisabledButton(buttonText: "Pay")
-                        
-                    }
-                    
-                }.frame(maxWidth: .infinity)
-                    .padding(.bottom, 16)
-                
-            
-               
+                VStack{
                     
                     ZStack{
                         if(totalPrice > 0){
-                            SecondaryButton(buttonText: "Add to Cart", action: {
-                                processCart(examPayList: getSelectedExamPay())
-                            })
+                            SecondaryButton(buttonText: "Pay \(totalPrice.formatted(.currency(code: "NGN")))"){
+                                
+                                let paymentList = getSelectedExamPay()
+                                
+                                if(!paymentList.isPriceTheSame && !(UserSettings.phoneNumber ?? "").isNyjaNum()){
+                                    
+                                    showNoticeMessage(message: "To process this payment, prices of all items should be thesame", actionTitle: "Contact Support", showCancel: true, action: {
+                                        openURL(whatsappSupportURL)
+                                    })
+                                    
+                                    onClose()
+                                    
+                                }else{
+                                    showTakeActionDialog = true
+                                }
+                                
+                              
+                            }
                         }else{
                            
-                            DisabledButton(buttonText: "Add to Cart")
+                            DisabledButton(buttonText: "Pay")
                             
                         }
                         
@@ -176,25 +157,63 @@ struct ExamPayBottomSheetView: View {
                         .padding(.bottom, 16)
                     
                 
+                    
+                    if(catBundle != nil){
+                        RedButton(buttonText: "Unlock all \(numBundleContent) \(catBundle!.bundleContent.lowercased()) for \(catBundle!.price.formatted(.currency(code: "NGN")))", action: {
+                            onBuyBundle(catBundle!)
+                        })
+                    }
+                   
+                        
+                        
+                    
+                    
+                 
+                    
+                }.frame(maxWidth: .infinity)
+                    .padding(.horizontal, 20)
                 
-             
                 
-            }.frame(maxWidth: .infinity)
-                .padding(.horizontal, 20)
+            
+                
+            }.frame(maxWidth: .infinity, maxHeight: .infinity)
+            
+            
+            if(showTakeActionDialog){
+                
+                Color.black.opacity(0.4)
+                    .ignoresSafeArea()
+                    .onTapGesture {
+                        showTakeActionDialog = false
+                    }
+                
+                TakeActionDialogView(price: totalPrice, onProceedToPay: {
+                    showTakeActionDialog = false
+                    onPaymentClicked(getSelectedExamPay())
+                }, onAddToCart: {
+                    showTakeActionDialog = false
+                    processCart(examPayList: getSelectedExamPay())
+                }, onDismiss: {
+                    showTakeActionDialog = false
+                }).transition(.scale)
+                
+                
+            }
             
             
             
             
-            
-            
+               
         }.frame(maxWidth: .infinity, maxHeight: .infinity)
+        .animation(.easeInOut, value: showTakeActionDialog)
         .onAppear{
+            showTakeActionDialog = false
                 setExamPayList(exam: examWithTitle.exam, premiumExams: premiumExams)
-        }.onChange(of: examPaymentList){previous, current in
+        }.onCompatibleChange(of: examPaymentList){previous, current in
             totalPrice = getTotalPrice()
         }
         .toastBanner(toast: $errorMessage)
-        .onChange(of: isSelectAll){previous, current in
+        .onCompatibleChange(of: isSelectAll){previous, current in
             
             if(current){
                 selectAllExams()
@@ -229,7 +248,7 @@ struct ExamPayBottomSheetView: View {
     }
     
     func isExamNotInCart(
-        exams: [ExamCart],
+        exams: [CartExam],
         examPaymentList: [ExamPay]
     ) -> Bool {
 
@@ -265,13 +284,13 @@ struct ExamPayBottomSheetView: View {
         
     }
     
-    private func addTitleToCartContent(examPayList: [ExamPay], title: String) -> [ExamCart]{
+    private func addTitleToCartContent(examPayList: [ExamPay], title: String) -> [CartExam]{
         
-        var cartList: [ExamCart] = []
+        var cartList: [CartExam] = []
         
         for examPay in examPayList{
             
-            let examCart = ExamCart(cbtId: examPay.exam.cbtId, subcatId: examPay.exam.subcatId, numQuestions: examPay.exam.numQuestions, price: examPay.exam.price, title: "\(title) - \(examPay.exam.title)", instruction: examPay.exam.instruction, examDescription: examPay.exam.description, duration: examPay.exam.duration, isActive: examPay.exam.isActive, createdAt: examPay.exam.createdAt, sellerEmail: examPay.exam.sellerEmail, hasSample: examPay.exam.hasSample, examId: examPay.exam.examId, isProvisioned: examPay.exam.isProvisioned, numViews: examPay.exam.numViews, isMaxAttempt: examPay.exam.isMaxAttempt, startTime: examPay.exam.startTime, isCompulsory: examPay.exam.isCompulsory)
+            let examCart = CartExam(cbtId: examPay.exam.cbtId, subcatId: examPay.exam.subcatId, numQuestions: examPay.exam.numQuestions, price: examPay.exam.price, title: "\(title) - \(examPay.exam.title)", instruction: examPay.exam.instruction, examDescription: examPay.exam.description, duration: examPay.exam.duration, isActive: examPay.exam.isActive, createdAt: examPay.exam.createdAt, sellerEmail: examPay.exam.sellerEmail, hasSample: examPay.exam.hasSample, examId: examPay.exam.examId, isProvisioned: examPay.exam.isProvisioned, numViews: examPay.exam.numViews, isMaxAttempt: examPay.exam.isMaxAttempt, startTime: examPay.exam.startTime, isCompulsory: examPay.exam.isCompulsory)
             
             cartList.append(examCart)
         }
@@ -336,5 +355,5 @@ struct ExamPayBottomSheetView: View {
     
     let exam = Exam(cbtId: "1", subcatId: "2", numQuestions: 4, price: 300, title: "Geography", instruction: "Do your best", description: "Welcome abroad", duration: 5, isActive: true, createdAt: "", sellerEmail: "", hasSample: true, examId: "2", isProvisioned: true, numViews: 3, isMaxAttempt: false, startTime: "", isCompulsory: "1")
     
-    ExamPayBottomSheetView( examWithTitle: ExamWithTitle(exam: exam, title: "Biology"), catBundle: CatBundle(bundleId: "2", bundleTitle: "Biology", bundleContent: "Topics"), premiumExams: [exam, exam], onViewBundle: {_ in}, onClose: {}, onPaymentClicked: {examPay in }, onAddToCart: { })
+    ExamPayBottomSheetView( examWithTitle: ExamWithTitle(exam: exam, title: "Biology"), catBundle: CatBundle(bundleId: "2", bundleTitle: "Biology", bundleContent: "Topics", originalPrice: 9, price: 2, discountedPrice: 2, sellerEmail: ""), premiumExams: [exam, exam], numBundleContent: 12, onViewBundle: {_ in}, onBuyBundle: {dt in}, onClose: {}, onPaymentClicked: {examPay in }, onAddToCart: { })
 }

@@ -87,7 +87,7 @@ struct CatExamItemView: View {
                 .contentShape(Rectangle())
             
         }.buttonStyle(.plain)
-            .onChange(of: catExam.isShuffle){oldValue, newValue in
+            .onCompatibleChange(of: catExam.isShuffle){oldValue, newValue in
                 
                 let initPos = viewModel.getInitPosition(catExams: catExam)
                 
@@ -320,7 +320,11 @@ struct CatExamItemViewPreveiwWrapper: View {
             subcatId: "",
             exams: examList,
             bundleId: "1",
-            bundleContent: "wow"
+            bundleContent: "wow",
+            originalPrice: 3,
+            price: 2,
+            discountedPrice: 1,
+            sellerEmail: ""
         )
         
         catExam = CatExams(exam: ex)

@@ -131,7 +131,7 @@ struct SubCatScreen: View {
 
     private var screenWithLifecycle: some View {
         screenContent
-       .onChange(of: navVm.activeRoute){_, route in
+       .onCompatibleChange(of: navVm.activeRoute){_, route in
            
            //Reload data when resume back from stack
            
@@ -156,7 +156,7 @@ struct SubCatScreen: View {
             
             }
         
-       .onChange(of: viewModel.state.examSelectList){_, items in
+       .onCompatibleChange(of: viewModel.state.examSelectList){_, items in
            if(items.count > 0){
                viewModel.state.showBundleOfferings = false
            }else{
@@ -204,9 +204,16 @@ struct SubCatScreen: View {
                    
                }
            
+               .onCompatibleChange(of: viewModel.state.initItems){oldValue, newValue in
+                   if !newValue.isEmpty {
+                       
+                       if(cbtViewModel.parentCategoriesData?.isBundleActive == true){
+                           cbtViewModel.numBundleContent = newValue.count
+                       }
+                   }
+               }
            
-           
-               .onChange(of: viewModel.state.searchText){oldValue, newValue in
+               .onCompatibleChange(of: viewModel.state.searchText){oldValue, newValue in
                    if(newValue == ""){
                        viewModel.state.items = viewModel.state.initItems
                    }else{
@@ -237,11 +244,17 @@ struct SubCatScreen: View {
                     examWithTitle: viewModel.state.examWithTitle!,
                     catBundle: viewModel.state.catBundle,
                     premiumExams: viewModel.state.selectExam!.exams.filter { !$0.isProvisioned },
+                    numBundleContent: cbtViewModel.numBundleContent,
                     onViewBundle: {data in
                         if let activeOffer = viewModel.offer{
                             viewModel.state.showPaymentSheet = false
                             viewModel.showBundleBottomSheet(bundleId: data.bundleId, offer: activeOffer)
                         }
+                    }, onBuyBundle: {it in
+                        viewModel.state.showPaymentSheet = false
+                        cbtViewModel.selectedBundles = [UserBundle(item: it.bundleTitle, bundleId: it.bundleId ?? "", price: it.price, originalPrice: it.originalPrice, discountedPrice: it.discountedPrice, sellerEmail: it.sellerEmail ?? "")]
+                        cbtViewModel.offerTitle = viewModel.offer?.title ?? ""
+                        moveToBundleCheckout()
                     },
                     onClose: {
                       viewModel.state.showPaymentSheet = false
@@ -253,7 +266,7 @@ struct SubCatScreen: View {
                   }, onAddToCart: {
                       viewModel.state.showPaymentSheet = false
                       navVm.navigate(route: .cbtCartScreen)
-                  }).presentationDetents([.large])
+                  }).compatiblePresentationDetents([.large])
                   
               }
               
@@ -272,7 +285,7 @@ struct SubCatScreen: View {
                       
                       viewModel.state.showBundleBottomSheet = false
                   })
-                  .presentationDetents([.large])
+                  .compatiblePresentationDetents([.large])
                       
                   
               }
@@ -293,7 +306,7 @@ struct SubCatScreen: View {
                   }
                   
                   
-              }.presentationDetents([.medium])
+              }.compatiblePresentationDetents([.medium])
               
           }
         
@@ -309,7 +322,7 @@ struct SubCatScreen: View {
                       handleQuestionSelection(numQuestion: question)
                       
                       
-                  }).presentationDetents([.large])
+                  }).compatiblePresentationDetents([.large])
               }
               
           }
@@ -334,25 +347,9 @@ struct SubCatScreen: View {
              }
         
           .sheet(isPresented: $viewModel.showExamSelectSheet){
-              
-             if(viewModel.state.selectExam != nil){
-                  ExamSelectBottomSheetView(selectExam: viewModel.state.selectExam!, onExamSelected: {examWithTitle in
-                      
-                      viewModel.showExamSelectSheet = false
-                      
-                      if(examWithTitle.exam.isProvisioned){
-                          handleExamSelection(examWithTitle: examWithTitle)
-                      }else{
-                         handlePaymentIntent(examWithTitle: examWithTitle)
-                      }
-                      
-                      
-                      }
-                  ).presentationDetents([.large])
-              }
-             
+              examSelectionSheet
           }
-          .onChange(of: viewModel.state.multipleExamData){oldValue, newValue in
+          .onCompatibleChange(of: viewModel.state.multipleExamData){oldValue, newValue in
             
               if(!viewModel.state.multipleExamData.isEmpty){
                   
@@ -368,7 +365,7 @@ struct SubCatScreen: View {
           .onAppear{
               setOffer()
           }
-          .onChange(of: viewModel.state.examSelectList){oldValue, newValue in
+          .onCompatibleChange(of: viewModel.state.examSelectList){oldValue, newValue in
               
               if(!viewModel.state.examSelectList.isEmpty && cbtViewModel.parentCategoriesData?.catData?.disablePractice == true){
                   
@@ -385,6 +382,26 @@ struct SubCatScreen: View {
         
     
     
+    @ViewBuilder
+    private var examSelectionSheet: some View {
+        if let selectedExam = viewModel.state.selectExam {
+            ExamSelectBottomSheetView(selectExam: selectedExam, onExamSelected: { examWithTitle in
+                if !selectedExam.exams.isEmpty && selectedExam.isBundleActive {
+                    cbtViewModel.numBundleContent = selectedExam.exams.count
+                }
+
+                viewModel.showExamSelectSheet = false
+
+                if examWithTitle.exam.isProvisioned {
+                    handleExamSelection(examWithTitle: examWithTitle)
+                } else {
+                    handlePaymentIntent(examWithTitle: examWithTitle)
+                }
+            })
+            .compatiblePresentationDetents([.large])
+        }
+    }
+
     private func setExamList(){
         
         cbtViewModel.examSelectList = viewModel.getExamSelectList(category: cbtViewModel.parentCategoriesData?.item ?? "",image: cbtViewModel.parentCategoriesData?.catData?.image)

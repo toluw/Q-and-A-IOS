@@ -140,22 +140,25 @@ struct CatScreen: View {
 
     private var screenWithLifecycle: some View {
         screenWithLoading
-            .onChange(of: viewModel.state.searchText) { _, newValue in
+            .onCompatibleChange(of: viewModel.state.searchText) { _, newValue in
                 search(newValue: newValue)
             }
-            .onChange(of: viewModel.state.initItems) { _, newValue in
+            .onCompatibleChange(of: viewModel.state.initItems) { _, newValue in
                 if !newValue.isEmpty {
                     setOffer()
+                    if(cbtViewModel.parentCategoriesData?.isBundleActive == true){
+                        cbtViewModel.numBundleContent = newValue.count
+                    }
                 }
             }
-            .onChange(of: viewModel.state.examSelectList) { _, items in
+            .onCompatibleChange(of: viewModel.state.examSelectList) { _, items in
                 updateBundleOfferings(for: items)
             }
     }
 
     private var screenWithLoading: some View {
         screenContent
-            .onChange(of: navVm.activeRoute) { _, route in
+            .onCompatibleChange(of: navVm.activeRoute) { _, route in
                 guard route == .examCatScreen else { return }
                 Task {
                     await reloadExams()
@@ -233,12 +236,17 @@ struct CatScreen: View {
                     ExamPayBottomSheetView(
                         examWithTitle: ExamWithTitle(exam: viewModel.premExam!.exam, title: cbtViewModel.parentCategoriesData?.item ?? ""),
                         catBundle: viewModel.state.catBundle,
-                      premiumExams: viewModel.premExam!.premiumExams,
+                        premiumExams: viewModel.premExam!.premiumExams, numBundleContent: cbtViewModel.numBundleContent,
                         onViewBundle: {data in
                             if let activeOffer = viewModel.offer{
                                 viewModel.state.showPaymentSheet = false
                                 viewModel.showBundleBottomSheet(bundleId: data.bundleId, offer: activeOffer)
                             }
+                        }, onBuyBundle: {it in
+                            viewModel.state.showPaymentSheet = false
+                            cbtViewModel.selectedBundles = [UserBundle(item: it.bundleTitle, bundleId: it.bundleId ?? "", price: it.price, originalPrice: it.originalPrice, discountedPrice: it.discountedPrice, sellerEmail: it.sellerEmail ?? "")]
+                            cbtViewModel.offerTitle = viewModel.offer?.title ?? ""
+                            moveToBundleCheckout()
                         },
                       onClose: {
                         viewModel.state.showPaymentSheet = false
@@ -250,7 +258,7 @@ struct CatScreen: View {
                     }, onAddToCart: {
                         viewModel.state.showPaymentSheet = false
                         navVm.navigate(route: .cbtCartScreen)
-                    }).presentationDetents([.large])
+                    }).compatiblePresentationDetents([.large])
                     
                 }
                 
@@ -269,7 +277,7 @@ struct CatScreen: View {
                         
                         viewModel.state.showBundleBottomSheet = false
                     })
-                    .presentationDetents([.large])
+                    .compatiblePresentationDetents([.large])
                         
                     
                 }
@@ -289,7 +297,7 @@ struct CatScreen: View {
                     }
                     
                     
-                }.presentationDetents([.medium])
+                }.compatiblePresentationDetents([.medium])
                 
             }
           
@@ -305,7 +313,7 @@ struct CatScreen: View {
                         handleQuestionSelection(numQuestion: question)
                         
                         
-                    }).presentationDetents([.large])
+                    }).compatiblePresentationDetents([.large])
                 }
                 
             }
@@ -328,7 +336,7 @@ struct CatScreen: View {
                        
                    )
                }
-            .onChange(of: viewModel.state.multipleExamData){oldValue, newValue in
+            .onCompatibleChange(of: viewModel.state.multipleExamData){oldValue, newValue in
               
                 if(!viewModel.state.multipleExamData.isEmpty){
                     

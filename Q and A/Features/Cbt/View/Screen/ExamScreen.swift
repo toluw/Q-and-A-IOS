@@ -319,6 +319,16 @@ struct ExamScreen: View {
     }
     
     private func moveToResult(){
+        
+        if(UserSettings.isLoggedIn){
+            let selectExam = cbtViewModel.examSelectList[cbtViewModel.examIndex]
+            cbtViewModel.communityNotification(examId: selectExam.exam.examId, buyerEmail: UserSettings.email ?? "")
+            
+        }
+        
+        
+        
+        
         if(cbtViewModel.parentCategoriesData?.catData?.isMock == true){
            
             if let cbtId = cbtViewModel.parentCategoriesData?.catData?.cbtId{

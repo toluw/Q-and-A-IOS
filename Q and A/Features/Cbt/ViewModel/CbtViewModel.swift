@@ -33,8 +33,10 @@ class CbtViewModel: ObservableObject{
     var examDuration: TimeInterval = 0
     var remainingTime: TimeInterval = 0
     var endTime: Date? = nil
+    @Published var showLoader: Bool = false
     
     @Published var timerState: TimerResult = .tick
+    @Published var whatsappCommunityState: WhatsappCommunityState = WhatsappCommunityState()
     
     private var timer: Timer?
     
@@ -42,6 +44,7 @@ class CbtViewModel: ObservableObject{
     var offerTitle: String = ""
     var selectedBundles: [UserBundle] = []
     var agent: Agent? = nil
+    var numBundleContent = 0
     
     
     private let cbtService: CbtServiceProtocol
@@ -93,6 +96,52 @@ class CbtViewModel: ObservableObject{
                }
            }
        }
+    
+   
+    
+    func postJoinCommunity(communityJoinBody: CommunityJoinBody){
+        showLoader = true
+        Task{
+            do{
+                let response = try await cbtService.postJoinCommunityClick(communityJoinBody: communityJoinBody)
+                showLoader = false
+                whatsappCommunityState.navigateToCommunity = true
+                
+                
+            }catch{
+               showLoader = false
+                showErrorMessage(message: error.localizedDescription, actionTitle: "Retry", action: {
+                    self.postJoinCommunity(communityJoinBody: communityJoinBody)
+                })
+            }
+        }
+    }
+    
+    func communityNotification(examId: String, buyerEmail: String){
+        
+        if let examIdInt = Int(examId) {
+            
+            let communityNotificationBody = CommunityNotificationBody(exam_id: examIdInt, buyer_email: buyerEmail)
+            Task{
+                
+                do{
+                  
+                    let data = try await cbtService.getCommunityNotification(communityNotificationBody: communityNotificationBody)
+                    if(data.data.show_notification){
+                        whatsappCommunityState = WhatsappCommunityState(showWhatsAppCommunity: true, whatsAppCommunity: data.data)
+                    }
+                    
+                    
+                }catch{
+                    
+                }
+                
+            }
+            
+        }
+        
+    }
+    
     
     func postResult(examResultBody: ExamResultBody){
         

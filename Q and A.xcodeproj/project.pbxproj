@@ -7,6 +7,8 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		A7B829C03100000100000001 /* WhatsappCommunityBottomSheetView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A7B829C03100000100000002 /* WhatsappCommunityBottomSheetView.swift */; };
+		A9D74E1030B4000100010001 /* TakeActionDialogView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A9D74E1030B4000100010002 /* TakeActionDialogView.swift */; };
 		AA9010000000000000000002 /* PortalResponse.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA9010000000000000000001 /* PortalResponse.swift */; };
 		AA9010000000000000000004 /* PortalState.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA9010000000000000000003 /* PortalState.swift */; };
 		AA9010000000000000000006 /* PortalViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA9010000000000000000005 /* PortalViewModel.swift */; };
@@ -18,6 +20,8 @@
 		AB0290000000000000000006 /* EarningsAgencyDetailsScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB0290000000000000000005 /* EarningsAgencyDetailsScreen.swift */; };
 		AB0390000000000000000002 /* CbtPayoutHistoryResponse.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB0390000000000000000001 /* CbtPayoutHistoryResponse.swift */; };
 		AB0390000000000000000004 /* PaymentReceivedCbtViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB0390000000000000000003 /* PaymentReceivedCbtViewModel.swift */; };
+		AD1500000000000000000001 /* CartExam.swift in Sources */ = {isa = PBXBuildFile; fileRef = AD1500000000000000000002 /* CartExam.swift */; };
+		AD1500000000000000000003 /* LegacyExamCartStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = AD1500000000000000000004 /* LegacyExamCartStore.swift */; };
 		B1D1E0012EE0000000000001 /* BundleOfferingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1D1E0012EE0000000000002 /* BundleOfferingView.swift */; };
 		CA289864FC78465298AA6915 /* AccountResponse.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0B2FC8A949940AF8DA56636 /* AccountResponse.swift */; };
 		CE825167BF944AEE986466A3 /* UpdateAccountScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = C35C549D72E04F2EB101F2DD /* UpdateAccountScreen.swift */; };
@@ -158,6 +162,7 @@
 		F56CD1DA2FAB664A0042902F /* ExamPayView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F56CD1D92FAB664A0042902F /* ExamPayView.swift */; };
 		F56CD1DC2FAB92EE0042902F /* SecondaryButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = F56CD1DB2FAB92EE0042902F /* SecondaryButton.swift */; };
 		F56CD1DE2FAB94930042902F /* PaymentButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = F56CD1DD2FAB94930042902F /* PaymentButton.swift */; };
+		F56CD52330B5ACB90012C727 /* RedButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = F56CD52230B5ACB90012C727 /* RedButton.swift */; };
 		F56EA61A302724E00092972D /* Quote.swift in Sources */ = {isa = PBXBuildFile; fileRef = F56EA619302724E00092972D /* Quote.swift */; };
 		F56EA61C302725A70092972D /* Reply.swift in Sources */ = {isa = PBXBuildFile; fileRef = F56EA61B302725A70092972D /* Reply.swift */; };
 		F56EA61E302727E70092972D /* ReplyView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F56EA61D302727E70092972D /* ReplyView.swift */; };
@@ -209,6 +214,9 @@
 		F59645952FA7C10C0052C9A4 /* ExamResultData.swift in Sources */ = {isa = PBXBuildFile; fileRef = F59645942FA7C10C0052C9A4 /* ExamResultData.swift */; };
 		F596A69E2F9F8E60006FAC46 /* SelectExam.swift in Sources */ = {isa = PBXBuildFile; fileRef = F596A69D2F9F8E60006FAC46 /* SelectExam.swift */; };
 		F596A6A02F9F91D1006FAC46 /* SelectQuestion.swift in Sources */ = {isa = PBXBuildFile; fileRef = F596A69F2F9F91D1006FAC46 /* SelectQuestion.swift */; };
+		F597D4FA30AA0A75001EB499 /* CommunityNotificationResponse.swift in Sources */ = {isa = PBXBuildFile; fileRef = F597D4F930AA0A75001EB499 /* CommunityNotificationResponse.swift */; };
+		F597D4FC30AA0AE8001EB499 /* CommunityJoinBody.swift in Sources */ = {isa = PBXBuildFile; fileRef = F597D4FB30AA0AE8001EB499 /* CommunityJoinBody.swift */; };
+		F597D4FE30AA0B91001EB499 /* CommunityNotificationBody.swift in Sources */ = {isa = PBXBuildFile; fileRef = F597D4FD30AA0B91001EB499 /* CommunityNotificationBody.swift */; };
 		F598616C305ACEC70027B33E /* FirebaseAnalytics in Frameworks */ = {isa = PBXBuildFile; productRef = F598616B305ACEC70027B33E /* FirebaseAnalytics */; };
 		F598616E305ACEC70027B33E /* FirebaseAnalyticsCore in Frameworks */ = {isa = PBXBuildFile; productRef = F598616D305ACEC70027B33E /* FirebaseAnalyticsCore */; };
 		F5986170305ACEC70027B33E /* FirebaseAnalyticsIdentitySupport in Frameworks */ = {isa = PBXBuildFile; productRef = F598616F305ACEC70027B33E /* FirebaseAnalyticsIdentitySupport */; };
@@ -243,6 +251,7 @@
 		F5A13C732F8E8BE900B1B22F /* CbtViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = F5A13C722F8E8BE900B1B22F /* CbtViewModel.swift */; };
 		F5A13C752F8FB94000B1B22F /* CbtCategoryBottomSheetView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F5A13C742F8FB94000B1B22F /* CbtCategoryBottomSheetView.swift */; };
 		F5A13C772F8FBA6F00B1B22F /* ItemView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F5A13C762F8FBA6F00B1B22F /* ItemView.swift */; };
+		F5A15E6030AA040A00B8DB4D /* WhatsappCommunity.swift in Sources */ = {isa = PBXBuildFile; fileRef = F5A15E5F30AA040A00B8DB4D /* WhatsappCommunity.swift */; };
 		F5A32EBF2FAF4B3D001023A4 /* ExamCart.swift in Sources */ = {isa = PBXBuildFile; fileRef = F5A32EBE2FAF4B3D001023A4 /* ExamCart.swift */; };
 		F5A32EC22FAF4C43001023A4 /* ExamCartRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = F5A32EC12FAF4C43001023A4 /* ExamCartRepository.swift */; };
 		F5A32EC42FAF5CCA001023A4 /* CbtCartScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = F5A32EC32FAF5CCA001023A4 /* CbtCartScreen.swift */; };
@@ -406,8 +415,6 @@
 		F5E054672FB7C5C50012A9CC /* PaystackMetaData.swift in Sources */ = {isa = PBXBuildFile; fileRef = F5E054662FB7C5C50012A9CC /* PaystackMetaData.swift */; };
 		F5E054692FB7C6B30012A9CC /* PaystackData.swift in Sources */ = {isa = PBXBuildFile; fileRef = F5E054682FB7C6B30012A9CC /* PaystackData.swift */; };
 		F5E0546B2FB7C7F50012A9CC /* InititateTransactionResponse.swift in Sources */ = {isa = PBXBuildFile; fileRef = F5E0546A2FB7C7F50012A9CC /* InititateTransactionResponse.swift */; };
-		F5E0546E2FB7C9B80012A9CC /* PaystackApi.swift in Sources */ = {isa = PBXBuildFile; fileRef = F5E0546D2FB7C9B80012A9CC /* PaystackApi.swift */; };
-		F5E054702FB85CF10012A9CC /* PaystackService.swift in Sources */ = {isa = PBXBuildFile; fileRef = F5E0546F2FB85CF10012A9CC /* PaystackService.swift */; };
 		F5E054742FB89F400012A9CC /* PaystackPaymentScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = F5E054732FB89F400012A9CC /* PaystackPaymentScreen.swift */; };
 		F5E1386B3039A03600863E3D /* ContactUsScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = F5E1386A3039A03100863E3D /* ContactUsScreen.swift */; };
 		F5E144E52F7FB46500C10F3A /* KeychainHelper.swift in Sources */ = {isa = PBXBuildFile; fileRef = F5E144E42F7FB46500C10F3A /* KeychainHelper.swift */; };
@@ -455,6 +462,7 @@
 		F5F7A7752F38833F0097558D /* gilroy_ultralight.ttf in Resources */ = {isa = PBXBuildFile; fileRef = F5F7A7712F38833F0097558D /* gilroy_ultralight.ttf */; };
 		F5F7A7782F388DBE0097558D /* AppFont.swift in Sources */ = {isa = PBXBuildFile; fileRef = F5F7A7772F388DBE0097558D /* AppFont.swift */; };
 		F5F7A77A2F38C8EE0097558D /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = F5F7A7792F38C8EE0097558D /* Localizable.xcstrings */; };
+		F5FB69E130B1A63B00FDBDB0 /* WhatsappCommunityState.swift in Sources */ = {isa = PBXBuildFile; fileRef = F5FB69E030B1A63B00FDBDB0 /* WhatsappCommunityState.swift */; };
 		F5FEC40D2F892B4D004C8D53 /* LocalStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = F5FEC40C2F892B4D004C8D53 /* LocalStore.swift */; };
 		F5FEC40F2F892D30004C8D53 /* ParentCategoriesResponse.swift in Sources */ = {isa = PBXBuildFile; fileRef = F5FEC40E2F892D30004C8D53 /* ParentCategoriesResponse.swift */; };
 		F5FEC4122F8CEB28004C8D53 /* CbtApi.swift in Sources */ = {isa = PBXBuildFile; fileRef = F5FEC4112F8CEB28004C8D53 /* CbtApi.swift */; };
@@ -466,6 +474,8 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		A7B829C03100000100000002 /* WhatsappCommunityBottomSheetView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WhatsappCommunityBottomSheetView.swift; sourceTree = "<group>"; };
+		A9D74E1030B4000100010002 /* TakeActionDialogView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TakeActionDialogView.swift; sourceTree = "<group>"; };
 		AA9010000000000000000001 /* PortalResponse.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PortalResponse.swift; sourceTree = "<group>"; };
 		AA9010000000000000000003 /* PortalState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PortalState.swift; sourceTree = "<group>"; };
 		AA9010000000000000000005 /* PortalViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PortalViewModel.swift; sourceTree = "<group>"; };
@@ -477,6 +487,8 @@
 		AB0290000000000000000005 /* EarningsAgencyDetailsScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EarningsAgencyDetailsScreen.swift; sourceTree = "<group>"; };
 		AB0390000000000000000001 /* CbtPayoutHistoryResponse.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CbtPayoutHistoryResponse.swift; sourceTree = "<group>"; };
 		AB0390000000000000000003 /* PaymentReceivedCbtViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PaymentReceivedCbtViewModel.swift; sourceTree = "<group>"; };
+		AD1500000000000000000002 /* CartExam.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CartExam.swift; sourceTree = "<group>"; };
+		AD1500000000000000000004 /* LegacyExamCartStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LegacyExamCartStore.swift; sourceTree = "<group>"; };
 		B0B2FC8A949940AF8DA56636 /* AccountResponse.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AccountResponse.swift; sourceTree = "<group>"; };
 		B1D1E0012EE0000000000002 /* BundleOfferingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BundleOfferingView.swift; sourceTree = "<group>"; };
 		C35C549D72E04F2EB101F2DD /* UpdateAccountScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UpdateAccountScreen.swift; sourceTree = "<group>"; };
@@ -618,6 +630,7 @@
 		F56CD1D92FAB664A0042902F /* ExamPayView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExamPayView.swift; sourceTree = "<group>"; };
 		F56CD1DB2FAB92EE0042902F /* SecondaryButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SecondaryButton.swift; sourceTree = "<group>"; };
 		F56CD1DD2FAB94930042902F /* PaymentButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PaymentButton.swift; sourceTree = "<group>"; };
+		F56CD52230B5ACB90012C727 /* RedButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RedButton.swift; sourceTree = "<group>"; };
 		F56EA619302724E00092972D /* Quote.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Quote.swift; sourceTree = "<group>"; };
 		F56EA61B302725A70092972D /* Reply.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Reply.swift; sourceTree = "<group>"; };
 		F56EA61D302727E70092972D /* ReplyView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReplyView.swift; sourceTree = "<group>"; };
@@ -670,6 +683,9 @@
 		F59645942FA7C10C0052C9A4 /* ExamResultData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExamResultData.swift; sourceTree = "<group>"; };
 		F596A69D2F9F8E60006FAC46 /* SelectExam.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SelectExam.swift; sourceTree = "<group>"; };
 		F596A69F2F9F91D1006FAC46 /* SelectQuestion.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SelectQuestion.swift; sourceTree = "<group>"; };
+		F597D4F930AA0A75001EB499 /* CommunityNotificationResponse.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CommunityNotificationResponse.swift; sourceTree = "<group>"; };
+		F597D4FB30AA0AE8001EB499 /* CommunityJoinBody.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CommunityJoinBody.swift; sourceTree = "<group>"; };
+		F597D4FD30AA0B91001EB499 /* CommunityNotificationBody.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CommunityNotificationBody.swift; sourceTree = "<group>"; };
 		F59A8F9B2FB61E6300823C77 /* PaymentState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PaymentState.swift; sourceTree = "<group>"; };
 		F59A8F9D2FB61F3000823C77 /* PaymentViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PaymentViewModel.swift; sourceTree = "<group>"; };
 		F59A8F9F2FB6243100823C77 /* CbtPaymentViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CbtPaymentViewModel.swift; sourceTree = "<group>"; };
@@ -685,6 +701,7 @@
 		F5A13C722F8E8BE900B1B22F /* CbtViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CbtViewModel.swift; sourceTree = "<group>"; };
 		F5A13C742F8FB94000B1B22F /* CbtCategoryBottomSheetView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CbtCategoryBottomSheetView.swift; sourceTree = "<group>"; };
 		F5A13C762F8FBA6F00B1B22F /* ItemView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ItemView.swift; sourceTree = "<group>"; };
+		F5A15E5F30AA040A00B8DB4D /* WhatsappCommunity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WhatsappCommunity.swift; sourceTree = "<group>"; };
 		F5A32EBE2FAF4B3D001023A4 /* ExamCart.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExamCart.swift; sourceTree = "<group>"; };
 		F5A32EC12FAF4C43001023A4 /* ExamCartRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExamCartRepository.swift; sourceTree = "<group>"; };
 		F5A32EC32FAF5CCA001023A4 /* CbtCartScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CbtCartScreen.swift; sourceTree = "<group>"; };
@@ -849,8 +866,6 @@
 		F5E054662FB7C5C50012A9CC /* PaystackMetaData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PaystackMetaData.swift; sourceTree = "<group>"; };
 		F5E054682FB7C6B30012A9CC /* PaystackData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PaystackData.swift; sourceTree = "<group>"; };
 		F5E0546A2FB7C7F50012A9CC /* InititateTransactionResponse.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InititateTransactionResponse.swift; sourceTree = "<group>"; };
-		F5E0546D2FB7C9B80012A9CC /* PaystackApi.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PaystackApi.swift; sourceTree = "<group>"; };
-		F5E0546F2FB85CF10012A9CC /* PaystackService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PaystackService.swift; sourceTree = "<group>"; };
 		F5E054732FB89F400012A9CC /* PaystackPaymentScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PaystackPaymentScreen.swift; sourceTree = "<group>"; };
 		F5E1386A3039A03100863E3D /* ContactUsScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContactUsScreen.swift; sourceTree = "<group>"; };
 		F5E144E42F7FB46500C10F3A /* KeychainHelper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeychainHelper.swift; sourceTree = "<group>"; };
@@ -899,6 +914,7 @@
 		F5F7A7762F3887A60097558D /* Q-and-A-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = "Q-and-A-Info.plist"; sourceTree = SOURCE_ROOT; };
 		F5F7A7772F388DBE0097558D /* AppFont.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppFont.swift; sourceTree = "<group>"; };
 		F5F7A7792F38C8EE0097558D /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
+		F5FB69E030B1A63B00FDBDB0 /* WhatsappCommunityState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WhatsappCommunityState.swift; sourceTree = "<group>"; };
 		F5FEC40C2F892B4D004C8D53 /* LocalStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalStore.swift; sourceTree = "<group>"; };
 		F5FEC40E2F892D30004C8D53 /* ParentCategoriesResponse.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ParentCategoriesResponse.swift; sourceTree = "<group>"; };
 		F5FEC4112F8CEB28004C8D53 /* CbtApi.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CbtApi.swift; sourceTree = "<group>"; };
@@ -1125,6 +1141,7 @@
 			isa = PBXGroup;
 			children = (
 				F5A32EC12FAF4C43001023A4 /* ExamCartRepository.swift */,
+				AD1500000000000000000004 /* LegacyExamCartStore.swift */,
 			);
 			path = db;
 			sourceTree = "<group>";
@@ -1370,6 +1387,7 @@
 				F5AF11EA303F0C9A006A95B3 /* CaptureProtectedView.swift */,
 				F544D49030406226007E1CAE /* ClearBackgroundView.swift */,
 				F54F49AF3049575900FA316F /* DragIndicator.swift */,
+				F56CD52230B5ACB90012C727 /* RedButton.swift */,
 			);
 			path = Views;
 			sourceTree = "<group>";
@@ -1486,6 +1504,7 @@
 				F51E11E82FA8F4E900934BF7 /* MultipleExam.swift */,
 				F5BFC2B42FAA401B008A038E /* ExamPay.swift */,
 				F5A32EBE2FAF4B3D001023A4 /* ExamCart.swift */,
+				AD1500000000000000000002 /* CartExam.swift */,
 				F5A32EC72FB0C6FB001023A4 /* CbtCartState.swift */,
 				F59A8FA12FB624DB00823C77 /* CbtPaymentState.swift */,
 				F5E054642FB7C5940012A9CC /* PaymentData.swift */,
@@ -1536,6 +1555,11 @@
 				F5272F3430828E2100233723 /* ValidateCodeResponse.swift */,
 				F5922BB63082CE5100B113E4 /* ValidateCodeBody.swift */,
 				F5D495593084DAE600A832BF /* PostBundleTransactionBody.swift */,
+				F5A15E5F30AA040A00B8DB4D /* WhatsappCommunity.swift */,
+				F597D4F930AA0A75001EB499 /* CommunityNotificationResponse.swift */,
+				F597D4FB30AA0AE8001EB499 /* CommunityJoinBody.swift */,
+				F597D4FD30AA0B91001EB499 /* CommunityNotificationBody.swift */,
+				F5FB69E030B1A63B00FDBDB0 /* WhatsappCommunityState.swift */,
 			);
 			path = Model;
 			sourceTree = "<group>";
@@ -1627,6 +1651,7 @@
 		F5D0BEF43008D1780036E377 /* Component */ = {
 			isa = PBXGroup;
 			children = (
+				A7B829C03100000100000002 /* WhatsappCommunityBottomSheetView.swift */,
 				F5E1D8942F8D4202001F734D /* MainCbtItemView.swift */,
 				F5A13C742F8FB94000B1B22F /* CbtCategoryBottomSheetView.swift */,
 				F59D32872F90E3030045C4AA /* CatItemView.swift */,
@@ -1652,6 +1677,7 @@
 				F54578FC2FCEF367008FF056 /* ExamView.swift */,
 				F5BF8FF62FD16F8900C55E68 /* GoToQuestionItemView.swift */,
 				F5C61BA32FD2EDE60090310A /* GoToQuestionBottomSheetView.swift */,
+				A9D74E1030B4000100010002 /* TakeActionDialogView.swift */,
 				F5B101062FD6D5B100B924EF /* SubmitTestDialog.swift */,
 				F5EB75502FE42D1A002D38AE /* ReviewExamView.swift */,
 				F5EB75522FE51E91002D38AE /* CorrectAnswerView.swift */,
@@ -1728,8 +1754,6 @@
 		F5E0546C2FB7C9600012A9CC /* Network */ = {
 			isa = PBXGroup;
 			children = (
-				F5E0546D2FB7C9B80012A9CC /* PaystackApi.swift */,
-				F5E0546F2FB85CF10012A9CC /* PaystackService.swift */,
 				F5A5A64C303849BA00A64FC6 /* MainApi.swift */,
 				F5A5A6503038515B00A64FC6 /* MainService.swift */,
 			);
@@ -1993,6 +2017,7 @@
 				F5899FEC3010D176005FF391 /* CreatePostBody.swift in Sources */,
 				F5ED7B08308631A10096286A /* PaymentReceivedCbtScreen.swift in Sources */,
 				F56CD1D82FAB618A0042902F /* ExamPayBottomSheetView.swift in Sources */,
+				F597D4FE30AA0B91001EB499 /* CommunityNotificationBody.swift in Sources */,
 				F54578DF2FC9892D008FF056 /* ExamQuestionsResponse.swift in Sources */,
 				F5A8CDBC2FF40B7900D3084C /* PracticeScreenViewModel.swift in Sources */,
 				F5D4955A3084DAE600A832BF /* PostBundleTransactionBody.swift in Sources */,
@@ -2034,7 +2059,6 @@
 				F5C12E8C2F717165000861B6 /* RoleFeature.swift in Sources */,
 				F577822B3080ECE300FE66C6 /* Offer.swift in Sources */,
 				F58360903082276500F90526 /* BundleBottomSheetView.swift in Sources */,
-				F5E0546E2FB7C9B80012A9CC /* PaystackApi.swift in Sources */,
 				F5C12EA12F72A491000861B6 /* OnboardingNavigatorView.swift in Sources */,
 				F5922BB73082CE5100B113E4 /* ValidateCodeBody.swift in Sources */,
 				F5A716C42FFE94A60046D33E /* PDFKitView.swift in Sources */,
@@ -2061,7 +2085,6 @@
 				F5BD4A162F2A51B80020A8A4 /* AppFlow.swift in Sources */,
 				F5A8122E2FEBCD0900EB0496 /* AiCbtScreen.swift in Sources */,
 				F54578EF2FCDF188008FF056 /* SelectedAnswerView.swift in Sources */,
-				F5E054702FB85CF10012A9CC /* PaystackService.swift in Sources */,
 				F54762C02F92E79700BB1366 /* TabSubCatScreen.swift in Sources */,
 				F53268D92FC468000016CD4F /* CatState.swift in Sources */,
 				F56CD1DC2FAB92EE0042902F /* SecondaryButton.swift in Sources */,
@@ -2124,6 +2147,8 @@
 				F5FEC4122F8CEB28004C8D53 /* CbtApi.swift in Sources */,
 				F5E144FD2F7FEF6A00C10F3A /* AppError.swift in Sources */,
 				F59A8F9C2FB61E6300823C77 /* PaymentState.swift in Sources */,
+				F5A15E6030AA040A00B8DB4D /* WhatsappCommunity.swift in Sources */,
+				A7B829C03100000100000001 /* WhatsappCommunityBottomSheetView.swift in Sources */,
 				F5AF11E3303ED04E006A95B3 /* ScreenshotPreventingView.swift in Sources */,
 				F52D7AEC3023406000770425 /* CreateCommentBody.swift in Sources */,
 				F596458B2FA7BD7D0052C9A4 /* ExamDescriptionScreen.swift in Sources */,
@@ -2141,6 +2166,7 @@
 				F55021442F82AFE70057C2F0 /* ToastBannerView.swift in Sources */,
 				F5C12E902F71856D000861B6 /* RoleSelectionViewModel.swift in Sources */,
 				F5239E023046F58300DC1997 /* AppDelegate.swift in Sources */,
+				A9D74E1030B4000100010001 /* TakeActionDialogView.swift in Sources */,
 				F5B101072FD6D5B100B924EF /* SubmitTestDialog.swift in Sources */,
 				F59D328C2F90EBD20045C4AA /* ParentCatState.swift in Sources */,
 				F51C58C92F98F0E900CE9931 /* SubCatExamSelect.swift in Sources */,
@@ -2218,6 +2244,7 @@
 				F58CE9A43029C6DF00D1722B /* CreateReplyBody.swift in Sources */,
 				F5A13C6D2F8E58C900B1B22F /* ExamSubCatScreen.swift in Sources */,
 				F59645932FA7C0BD0052C9A4 /* LiveExam.swift in Sources */,
+				F56CD52330B5ACB90012C727 /* RedButton.swift in Sources */,
 				F5A812322FEBD95200EB0496 /* AskAiCbtResponse.swift in Sources */,
 				F5A5A6513038515B00A64FC6 /* MainService.swift in Sources */,
 				F53268D52FC4656A0016CD4F /* GetCatExamsResponse.swift in Sources */,
@@ -2242,6 +2269,9 @@
 				F5BFC2B52FAA401B008A038E /* ExamPay.swift in Sources */,
 				F5EB75552FE520C5002D38AE /* WrongAnswerView.swift in Sources */,
 				F5A32EBF2FAF4B3D001023A4 /* ExamCart.swift in Sources */,
+				F5FB69E130B1A63B00FDBDB0 /* WhatsappCommunityState.swift in Sources */,
+				AD1500000000000000000001 /* CartExam.swift in Sources */,
+				AD1500000000000000000003 /* LegacyExamCartStore.swift in Sources */,
 				F515E7022F8380F30069DA7B /* ForgotPasswordScreen.swift in Sources */,
 				F54578E72FCABF48008FF056 /* ExamScreen.swift in Sources */,
 				F51C58C52F98ED5200CE9931 /* SubCatExams.swift in Sources */,
@@ -2260,6 +2290,7 @@
 				F5E054652FB7C5940012A9CC /* PaymentData.swift in Sources */,
 				F53268DF2FC5C1860016CD4F /* PremExam.swift in Sources */,
 				F58CE9AE3029D39100D1722B /* ReplyViewModel.swift in Sources */,
+				F597D4FA30AA0A75001EB499 /* CommunityNotificationResponse.swift in Sources */,
 				F5568EE52FFD32BC00C72A55 /* Color.swift in Sources */,
 				F56A46442F79610600B3D2FC /* ProfileImageView.swift in Sources */,
 				F5A716C62FFF98FD0046D33E /* PdfReaderScreen.swift in Sources */,
@@ -2298,6 +2329,7 @@
 				F5B1B3F830062DFB00D7BB57 /* CbtPostView.swift in Sources */,
 				F5AE933A2F85509A0003CAA5 /* ForgotPasswordRequest.swift in Sources */,
 				F5A5A6493037171F00A64FC6 /* Payment.swift in Sources */,
+				F597D4FC30AA0AE8001EB499 /* CommunityJoinBody.swift in Sources */,
 				F59D328A2F90EB330045C4AA /* ParentCatViewModel.swift in Sources */,
 				F50565A12FF6D6D000A89ACB /* ReviewExplanationScreen.swift in Sources */,
 				F56EA61E302727E70092972D /* ReplyView.swift in Sources */,
@@ -2382,7 +2414,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 17.4;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
@@ -2439,7 +2471,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 17.4;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
@@ -2473,7 +2505,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.0.6;
+				MARKETING_VERSION = 1.0.9;
 				OTHER_LDFLAGS = "-ObjC";
 				PRODUCT_BUNDLE_IDENTIFIER = "ng.qanda.Q-and-A";
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -2513,7 +2545,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.0.6;
+				MARKETING_VERSION = 1.0.9;
 				OTHER_LDFLAGS = "-ObjC";
 				PRODUCT_BUNDLE_IDENTIFIER = "ng.qanda.Q-and-A";
 				PRODUCT_NAME = "$(TARGET_NAME)";
