@@ -10,6 +10,8 @@ import Foundation
 protocol CommunityServiceProtocol{
     
     func getPost(examId: String, questionId: String, buyerEmail: String, page: String) async throws -> PostResponse
+    func getParentPost(buyerEmail: String, parentId: String, page: String) async throws -> ForumPostResponse
+    func getCategoryPost(buyerEmail: String, categoryId: String, page: String) async throws -> ForumPostResponse
     func getPostById(id: String, buyerEmail: String) async throws -> SinglePostResponse
     func getCommentById(id: String, buyerEmail: String) async throws -> SingleCommentResponse
     func getComment(postId: String, buyerEmail: String, page: String) async throws -> ForumCommentResponse
@@ -203,6 +205,30 @@ final class CommunityService: CommunityServiceProtocol{
     
         return try await apiClient.request(
             .getPost(examId: examId, questionId: questionId, buyerEmail: buyerEmail, page: page, pageSize: String(PAGE_SIZE)), responseType: PostResponse.self,
+            errorParser: {data in
+                data.jsonString(forKey: "message") ?? "An error occured"
+            }
+        )
+        
+    }
+    
+    func getParentPost(buyerEmail: String, parentId: String, page: String) async throws -> ForumPostResponse {
+        
+        return try await apiClient.request(
+            .getParentPost(buyerEmail: buyerEmail, parentId: parentId, page: page, pageSize: String(PAGE_SIZE)),
+            responseType: ForumPostResponse.self,
+            errorParser: {data in
+                data.jsonString(forKey: "message") ?? "An error occured"
+            }
+        )
+        
+    }
+    
+    func getCategoryPost(buyerEmail: String, categoryId: String, page: String) async throws -> ForumPostResponse {
+        
+        return try await apiClient.request(
+            .getCategoryPost(buyerEmail: buyerEmail, categoryId: categoryId, page: page, pageSize: String(PAGE_SIZE)),
+            responseType: ForumPostResponse.self,
             errorParser: {data in
                 data.jsonString(forKey: "message") ?? "An error occured"
             }

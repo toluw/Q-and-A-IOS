@@ -6,3 +6,12 @@
 //
 
 import Foundation
+
+enum ForumArg{
+    
+    
+    case mainForum
+    case parentForum(ForumParent)
+    case categoryForum(CategoryModel)
+    
+}

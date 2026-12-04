@@ -15,16 +15,13 @@ struct CustomBottomNav: View {
     var body: some View {
         ZStack(){
             
-            // Background Shape
-         /*   CurvedTabBarShape()
+            CurvedTabBarShape()
                 .fill(Color.white)
                 .shadow(radius: 5)
                 .frame(height: 80)
-          */
+          
             
-            Color.white
-                .shadow(radius: 5)
-                .frame(height: 80)
+          
              
             
             HStack {
@@ -39,6 +36,8 @@ struct CustomBottomNav: View {
                 Spacer()
                 Spacer()
                 Spacer()
+                Spacer()
+                Spacer()
                            
                
                            
@@ -47,11 +46,10 @@ struct CustomBottomNav: View {
                 Spacer()
                 Spacer()
                        }
-          
-                    //   .padding(.horizontal, 24)
+            .padding(.horizontal, 24)
             
             // Floating Button
-              /*       VStack {
+                    VStack {
                          Button {
                              onFabClick()
                          } label: {
@@ -66,7 +64,7 @@ struct CustomBottomNav: View {
                          
                          
                      }
-               */
+               
             
         }
         

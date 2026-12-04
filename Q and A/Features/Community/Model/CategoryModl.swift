@@ -6,3 +6,10 @@
 //
 
 import Foundation
+
+struct CategoryModel{
+    
+    let forumParent: ForumParent
+    let forumcategory: ForumCategory
+    
+}

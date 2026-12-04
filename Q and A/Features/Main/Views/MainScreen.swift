@@ -130,7 +130,7 @@ struct MainScreen: View {
                        CustomBottomNav(
                         selectedTab: $selectedTab,
                         onFabClick: {
-                           
+                            navVm.navigate(route: .mainCommunityScreen)
                        })
                    }
                }

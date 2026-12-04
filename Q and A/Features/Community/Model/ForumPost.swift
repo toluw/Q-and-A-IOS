@@ -6,3 +6,11 @@
 //
 
 import Foundation
+
+struct ForumPost: Codable{
+    
+    let post: Post
+    let parent: ForumParent?
+    let category: ForumCategory?
+    
+}

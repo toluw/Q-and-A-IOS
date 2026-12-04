@@ -13,6 +13,10 @@ enum CommunityApi{
     
     case getPost(examId: String, questionId: String, buyerEmail: String, page: String, pageSize: String = String(PAGE_SIZE))
     
+    case getParentPost(buyerEmail: String, parentId: String, page: String, pageSize: String = String(PAGE_SIZE))
+    
+    case getCategoryPost(buyerEmail: String, categoryId: String, page: String, pageSize: String = String(PAGE_SIZE))
+    
     case getPostById(id: String, buyerEmail: String)
     
     case getCommentById(id: String, buyerEmail: String)
@@ -64,6 +68,10 @@ extension CommunityApi: TargetType{
             
         case .getPost:
             return "v2/get_post.php"
+        case .getParentPost:
+            return "v2/get_parent_post.php"
+        case .getCategoryPost:
+            return "v2/get_category_post.php"
         
         case .likePost:
             return "v2/like_post.php"
@@ -104,6 +112,10 @@ extension CommunityApi: TargetType{
         switch self{
             
         case .getPost:
+            .get
+        case .getParentPost:
+            .get
+        case .getCategoryPost:
             .get
         case .likePost:
             .post
@@ -151,6 +163,42 @@ extension CommunityApi: TargetType{
                 params.addOptional(key: "exam_id", value: examId)
                 params.addOptional(key: "question_id", value: questionId)
                 params.addOptional(key: "buyer_email", value: buyerEmail)
+                params.addOptional(key: "page", value: page)
+                params.addOptional(key: "page_size", value: pageSize)
+                
+                
+                return .requestParameters(
+                    parameters: params,
+                    encoding: URLEncoding.queryString
+                )
+                
+            }
+            
+        case .getParentPost(buyerEmail: let buyerEmail, parentId: let parentId, page: let page, pageSize: let pageSize):
+            
+            do {
+                
+                var params: [String: Any] = [:]
+                params.addOptional(key: "buyer_email", value: buyerEmail)
+                params.addOptional(key: "parent_id", value: parentId)
+                params.addOptional(key: "page", value: page)
+                params.addOptional(key: "page_size", value: pageSize)
+                
+                
+                return .requestParameters(
+                    parameters: params,
+                    encoding: URLEncoding.queryString
+                )
+                
+            }
+            
+        case .getCategoryPost(buyerEmail: let buyerEmail, categoryId: let categoryId, page: let page, pageSize: let pageSize):
+            
+            do {
+                
+                var params: [String: Any] = [:]
+                params.addOptional(key: "buyer_email", value: buyerEmail)
+                params.addOptional(key: "category_id", value: categoryId)
                 params.addOptional(key: "page", value: page)
                 params.addOptional(key: "page_size", value: pageSize)
                 
