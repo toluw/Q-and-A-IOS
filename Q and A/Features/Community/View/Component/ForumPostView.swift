@@ -93,6 +93,24 @@ struct ForumPostView: View {
                         FullWidthImageView(url: forumPost.post.image, placeholderHeight: 64).padding(.top,13)
                     }
                     
+                    if(forumPost.parent != nil && forumPost.category != nil){
+                        
+                        HStack{
+                          
+                            if let data = forumPost.parent{
+                                ForumStatusView(colour: data.colour, content: data.content)
+                            }
+                            
+                            if let cat = forumPost.category{
+                                ForumStatusView(colour: cat.colour, content: cat.content).padding(.leading, 10)
+                            }
+                           
+                        }.padding(.top,16)
+                        
+                    }
+                    
+                    
+                    
                     HStack{
                         
                         Button(action: onCommentClicked){
