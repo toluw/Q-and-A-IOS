@@ -9,7 +9,7 @@ import SwiftUI
 
 struct ForumPostView: View {
     
-    @Binding var post: Post
+    @Binding var forumPost: ForumPost
     
     let onClick: () -> Void
     
@@ -20,11 +20,134 @@ struct ForumPostView: View {
     let onLikeClicked: () -> Void
     
     
+   
+    
+    
     var body: some View {
         Button(action: onClick){
             
             VStack(alignment: .leading){
                 
+                HStack{
+                    
+                    if(forumPost.post.user.image.isEmpty){
+                        AvartarView(name: forumPost.post.user.name)
+                    }else{
+                        LoadCircularImageView(url: forumPost.post.user.image, width: 36, height: 36)
+                    }
+                    
+                    Text(forumPost.post.user.name)
+                        .font(AppFont.semi_bold(14))
+                        .padding(.leading, 8)
+                    
+                    Circle()
+                        .frame(width: 3, height: 3)
+                        .foregroundColor(Color("GreyText"))
+                        .padding(.leading, 6)
+                    
+                    Text(getTimeDifference(pastTime: forumPost.post.createdAt))
+                        .foregroundColor(Color("faint"))
+                        .font(AppFont.regular(15))
+                        .padding(.leading, 6)
+                    
+                    
+                    Spacer()
+                    
+                
+                    Button(action: onOptionClicked){
+                            
+                          Image("horizontal_menu")
+                        }.buttonStyle(.plain)
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                }.frame(maxWidth: .infinity)
+                  .padding(.top, 17)
+                
+                
+                
+                VStack(alignment: .leading){
+                    
+                    if(!forumPost.post.title.isEmpty){
+                        Text(forumPost.post.title)
+                            .font(AppFont.semi_bold(14))
+                            .padding(.top, 8)
+                    }
+                   
+                    ExpandableText(content: forumPost.post.content, postLimit: POST_NUM, isLinkify: true)
+                    
+                    if(forumPost.post.isEdited){
+                        Text("(Edited)")
+                            .font(AppFont.medium(12))
+                            .foregroundColor(Color("FaintGrey"))
+                    }
+                    
+                    if(!(forumPost.post.image?.isEmpty ?? true)){
+                        FullWidthImageView(url: forumPost.post.image, placeholderHeight: 64).padding(.top,13)
+                    }
+                    
+                    HStack{
+                        
+                        Button(action: onCommentClicked){
+                            HStack{
+                               Image("comment")
+                                Text(forumPost.post.numComment > 1 ? "\(forumPost.post.numComment) Comments" : "\(forumPost.post.numComment) Comment")
+                                    .foregroundColor(Color("faint"))
+                                    .font(AppFont.regular(14))
+                            }.contentShape(Rectangle())
+                        }.buttonStyle(.plain)
+                        
+                        
+                        
+                        Button(action: {
+                            if(forumPost.post.hasLiked){
+                                forumPost.post.numLikes -= 1
+                            }else{
+                                forumPost.post.numLikes += 1
+                            }
+                            forumPost.post.hasLiked = !forumPost.post.hasLiked
+                            onLikeClicked()
+                        }){
+                            HStack{
+                                Image(forumPost.post.hasLiked ? "active_like" : "in_active_like")
+                                
+                                Text(String(forumPost.post.numLikes))
+                                    .foregroundColor(Color(forumPost.post.hasLiked ? "SecColor" : "faint"))
+                                    .font(AppFont.regular(14))
+                                
+                            }.contentShape(Rectangle())
+                        }.buttonStyle(.plain)
+                            .padding(.leading, 15)
+                        
+                        
+                        Image("eye")
+                            .renderingMode(.template)
+                            .foregroundStyle(Color("like_blue"))
+                            .padding(.leading, 15)
+                        
+                        Text(String(forumPost.post.numViews))
+                            .foregroundColor(Color("faint"))
+                            .font(AppFont.regular(14))
+                            
+                        
+                    }.padding(.top, 12)
+                    
+                    
+                   
+                        
+                    
+                }.padding(.leading, 50)
+                 .padding(.trailing, 16)
+                
+                
+               
                 
                 
             }.frame(maxWidth: .infinity)
@@ -40,18 +163,18 @@ struct ForumPostView: View {
 
 
 #Preview {
-    ForumPostPreviewWrapper(post: Post.preview)
+    ForumPostPreviewWrapper(post: ForumPost.preview)
 }
 
 struct ForumPostPreviewWrapper: View{
     
-    @State var post: Post
+    @State var post: ForumPost
     
-    init(post: Post) {
+    init(post: ForumPost) {
         self.post = post
     }
     
     var body: some View{
-        ForumPostView(post: $post, onClick: {}, onOptionClicked: {}, onCommentClicked: {}, onLikeClicked: {})
+        ForumPostView(forumPost: $post, onClick: {}, onOptionClicked: {}, onCommentClicked: {}, onLikeClicked: {})
     }
 }
