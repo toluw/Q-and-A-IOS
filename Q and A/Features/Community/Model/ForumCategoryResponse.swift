@@ -6,3 +6,14 @@
 //
 
 import Foundation
+
+
+struct ForumCategoryResponse: Codable{
+   
+    let status: Bool
+    let message: String
+    let data: [ForumCategory]
+    
+}
+
+

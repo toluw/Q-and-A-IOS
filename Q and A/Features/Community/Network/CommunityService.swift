@@ -12,6 +12,9 @@ protocol CommunityServiceProtocol{
     func getPost(examId: String, questionId: String, buyerEmail: String, page: String) async throws -> PostResponse
     func getParentPost(buyerEmail: String, parentId: String, page: String) async throws -> ForumPostResponse
     func getCategoryPost(buyerEmail: String, categoryId: String, page: String) async throws -> ForumPostResponse
+    func getDefaultPost(buyerEmail: String, page: String, mine: String) async throws -> ForumPostResponse
+    func getForumParent() async throws -> ForumParentResponse
+    func getForumCategory(parentId: String) async throws -> ForumCategoryResponse
     func getPostById(id: String, buyerEmail: String) async throws -> SinglePostResponse
     func getCommentById(id: String, buyerEmail: String) async throws -> SingleCommentResponse
     func getComment(postId: String, buyerEmail: String, page: String) async throws -> ForumCommentResponse
@@ -29,6 +32,12 @@ protocol CommunityServiceProtocol{
     func deleteReply(deleteReplyBody: DeleteReplyBody) async throws -> GeneralResponse
     func likeReply(likeReplyBody: LikeReplyBody) async throws -> GeneralResponse
     
+}
+
+extension CommunityServiceProtocol {
+    func getDefaultPost(buyerEmail: String, page: String) async throws -> ForumPostResponse {
+        return try await getDefaultPost(buyerEmail: buyerEmail, page: page, mine: "0")
+    }
 }
 
 
@@ -229,6 +238,42 @@ final class CommunityService: CommunityServiceProtocol{
         return try await apiClient.request(
             .getCategoryPost(buyerEmail: buyerEmail, categoryId: categoryId, page: page, pageSize: String(PAGE_SIZE)),
             responseType: ForumPostResponse.self,
+            errorParser: {data in
+                data.jsonString(forKey: "message") ?? "An error occured"
+            }
+        )
+        
+    }
+    
+    func getDefaultPost(buyerEmail: String, page: String, mine: String) async throws -> ForumPostResponse {
+        
+        return try await apiClient.request(
+            .getDefaultPost(buyerEmail: buyerEmail, page: page, pageSize: String(PAGE_SIZE), mine: mine),
+            responseType: ForumPostResponse.self,
+            errorParser: {data in
+                data.jsonString(forKey: "message") ?? "An error occured"
+            }
+        )
+        
+    }
+    
+    func getForumParent() async throws -> ForumParentResponse {
+        
+        return try await apiClient.request(
+            .getForumParent(isActive: "1"),
+            responseType: ForumParentResponse.self,
+            errorParser: {data in
+                data.jsonString(forKey: "message") ?? "An error occured"
+            }
+        )
+        
+    }
+    
+    func getForumCategory(parentId: String) async throws -> ForumCategoryResponse {
+        
+        return try await apiClient.request(
+            .getForumCategory(isActive: "1", parentId: parentId),
+            responseType: ForumCategoryResponse.self,
             errorParser: {data in
                 data.jsonString(forKey: "message") ?? "An error occured"
             }

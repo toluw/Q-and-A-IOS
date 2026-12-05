@@ -184,6 +184,7 @@
 		F58360903082276500F90526 /* BundleBottomSheetView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F583608F3082276500F90526 /* BundleBottomSheetView.swift */; };
 		F585480F300BD82C00D0FDB3 /* DiscussionNoticeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F585480E300BD82C00D0FDB3 /* DiscussionNoticeView.swift */; };
 		F5854813300BE1D400D0FDB3 /* NumPostResponse.swift in Sources */ = {isa = PBXBuildFile; fileRef = F5854812300BE1D400D0FDB3 /* NumPostResponse.swift */; };
+		F587A87A30C41259009E6289 /* ForumPostView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F587A87930C41259009E6289 /* ForumPostView.swift */; };
 		F5899FE0300F6BF3005FF391 /* PostBody.swift in Sources */ = {isa = PBXBuildFile; fileRef = F5899FDF300F6BF3005FF391 /* PostBody.swift */; };
 		F5899FE4300F82F7005FF391 /* OptionBottomSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = F5899FE3300F82F7005FF391 /* OptionBottomSheet.swift */; };
 		F5899FE6300FA229005FF391 /* DeletePostBody.swift in Sources */ = {isa = PBXBuildFile; fileRef = F5899FE5300FA229005FF391 /* DeletePostBody.swift */; };
@@ -456,6 +457,8 @@
 		F5F29F852FDB0559003A876B /* CalculatorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F5F29F842FDB0559003A876B /* CalculatorView.swift */; };
 		F5F6BBD130C2E4CC00904E6C /* ForumPost.swift in Sources */ = {isa = PBXBuildFile; fileRef = F5F6BBD030C2E4CC00904E6C /* ForumPost.swift */; };
 		F5F6BBD330C2E63700904E6C /* ForumPostResponse.swift in Sources */ = {isa = PBXBuildFile; fileRef = F5F6BBD230C2E63700904E6C /* ForumPostResponse.swift */; };
+		F5F6BBD730C2F44700904E6C /* ForumParentResponse.swift in Sources */ = {isa = PBXBuildFile; fileRef = F5F6BBD630C2F44700904E6C /* ForumParentResponse.swift */; };
+		F5F6BBD930C2F53B00904E6C /* ForumCategoryResponse.swift in Sources */ = {isa = PBXBuildFile; fileRef = F5F6BBD830C2F53B00904E6C /* ForumCategoryResponse.swift */; };
 		F5F7A7632F3882F70097558D /* gilroy_100.ttf in Resources */ = {isa = PBXBuildFile; fileRef = F5F7A7622F3882F70097558D /* gilroy_100.ttf */; };
 		F5F7A7692F3883260097558D /* gilroy_200.ttf in Resources */ = {isa = PBXBuildFile; fileRef = F5F7A7642F3883260097558D /* gilroy_200.ttf */; };
 		F5F7A76A2F3883260097558D /* gilroy_600.ttf in Resources */ = {isa = PBXBuildFile; fileRef = F5F7A7652F3883260097558D /* gilroy_600.ttf */; };
@@ -658,6 +661,7 @@
 		F583608F3082276500F90526 /* BundleBottomSheetView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BundleBottomSheetView.swift; sourceTree = "<group>"; };
 		F585480E300BD82C00D0FDB3 /* DiscussionNoticeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DiscussionNoticeView.swift; sourceTree = "<group>"; };
 		F5854812300BE1D400D0FDB3 /* NumPostResponse.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NumPostResponse.swift; sourceTree = "<group>"; };
+		F587A87930C41259009E6289 /* ForumPostView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ForumPostView.swift; sourceTree = "<group>"; };
 		F5899FDF300F6BF3005FF391 /* PostBody.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PostBody.swift; sourceTree = "<group>"; };
 		F5899FE3300F82F7005FF391 /* OptionBottomSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OptionBottomSheet.swift; sourceTree = "<group>"; };
 		F5899FE5300FA229005FF391 /* DeletePostBody.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeletePostBody.swift; sourceTree = "<group>"; };
@@ -913,6 +917,8 @@
 		F5F29F842FDB0559003A876B /* CalculatorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalculatorView.swift; sourceTree = "<group>"; };
 		F5F6BBD030C2E4CC00904E6C /* ForumPost.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ForumPost.swift; sourceTree = "<group>"; };
 		F5F6BBD230C2E63700904E6C /* ForumPostResponse.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ForumPostResponse.swift; sourceTree = "<group>"; };
+		F5F6BBD630C2F44700904E6C /* ForumParentResponse.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ForumParentResponse.swift; sourceTree = "<group>"; };
+		F5F6BBD830C2F53B00904E6C /* ForumCategoryResponse.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ForumCategoryResponse.swift; sourceTree = "<group>"; };
 		F5F7A7622F3882F70097558D /* gilroy_100.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = gilroy_100.ttf; sourceTree = "<group>"; };
 		F5F7A7642F3883260097558D /* gilroy_200.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = gilroy_200.ttf; sourceTree = "<group>"; };
 		F5F7A7652F3883260097558D /* gilroy_600.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = gilroy_600.ttf; sourceTree = "<group>"; };
@@ -1069,6 +1075,8 @@
 				F558053230C1B5C7003FBD95 /* CategoryModl.swift */,
 				F5F6BBD030C2E4CC00904E6C /* ForumPost.swift */,
 				F5F6BBD230C2E63700904E6C /* ForumPostResponse.swift */,
+				F5F6BBD630C2F44700904E6C /* ForumParentResponse.swift */,
+				F5F6BBD830C2F53B00904E6C /* ForumCategoryResponse.swift */,
 			);
 			path = Model;
 			sourceTree = "<group>";
@@ -1651,6 +1659,7 @@
 				F56EA61D302727E70092972D /* ReplyView.swift */,
 				F5394D933027529200187254 /* ReplyCommentView.swift */,
 				F58CE9B3302A01FB00D1722B /* QuoteView.swift */,
+				F587A87930C41259009E6289 /* ForumPostView.swift */,
 			);
 			path = Component;
 			sourceTree = "<group>";
@@ -2143,6 +2152,7 @@
 				F5E0546B2FB7C7F50012A9CC /* InititateTransactionResponse.swift in Sources */,
 				F5D0BF04300A27A40036E377 /* PostState.swift in Sources */,
 				F5A801B63020BFD100005296 /* CommentPostView.swift in Sources */,
+				F5F6BBD730C2F44700904E6C /* ForumParentResponse.swift in Sources */,
 				F5C12E962F728E92000861B6 /* RoleSelectionScreen.swift in Sources */,
 				F54578E12FC99315008FF056 /* ExamDescriptionState.swift in Sources */,
 				F5B100FD2FD5D32F00B924EF /* MockExamResult.swift in Sources */,
@@ -2195,6 +2205,7 @@
 				F54578FB2FCEECA3008FF056 /* MultiAnswerView.swift in Sources */,
 				F535C2F1302DF3950055E168 /* SocialLoginBody.swift in Sources */,
 				F5F7A7782F388DBE0097558D /* AppFont.swift in Sources */,
+				F5F6BBD930C2F53B00904E6C /* ForumCategoryResponse.swift in Sources */,
 				F5CA68FD2F93B209005010AE /* Exam.swift in Sources */,
 				F526A8032F70374600BF414A /* IntroStackView.swift in Sources */,
 				F5E144F22F7FC5E800C10F3A /* LoginResponse.swift in Sources */,
@@ -2337,6 +2348,7 @@
 				F5E1D8912F8D2DA7001F734D /* BaseCat.swift in Sources */,
 				F5E9B3C02FEAC52100B98FCB /* GoToReviewViewModel.swift in Sources */,
 				F51E11E32FA8EAAE00934BF7 /* ExamData.swift in Sources */,
+				F587A87A30C41259009E6289 /* ForumPostView.swift in Sources */,
 				F58CE9AC3029D14800D1722B /* ForumReplyResponse.swift in Sources */,
 				F57F779C3046E2CF00018918 /* UpdateTokenBody.swift in Sources */,
 				F5E144E52F7FB46500C10F3A /* KeychainHelper.swift in Sources */,

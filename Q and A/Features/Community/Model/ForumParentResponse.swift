@@ -6,3 +6,12 @@
 //
 
 import Foundation
+
+
+struct ForumParentResponse: Codable{
+   
+    let status: Bool
+    let message: String
+    let data: [ForumParent]
+    
+}

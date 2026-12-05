@@ -17,6 +17,12 @@ enum CommunityApi{
     
     case getCategoryPost(buyerEmail: String, categoryId: String, page: String, pageSize: String = String(PAGE_SIZE))
     
+    case getDefaultPost(buyerEmail: String, page: String, pageSize: String = String(PAGE_SIZE), mine: String = "0")
+    
+    case getForumParent(isActive: String = "1")
+    
+    case getForumCategory(isActive: String = "1", parentId: String)
+    
     case getPostById(id: String, buyerEmail: String)
     
     case getCommentById(id: String, buyerEmail: String)
@@ -72,6 +78,12 @@ extension CommunityApi: TargetType{
             return "v2/get_parent_post.php"
         case .getCategoryPost:
             return "v2/get_category_post.php"
+        case .getDefaultPost:
+            return "v2/get_default_post.php"
+        case .getForumParent:
+            return "v2/get_forum_parent.php"
+        case .getForumCategory:
+            return "v2/get_forum_category.php"
         
         case .likePost:
             return "v2/like_post.php"
@@ -116,6 +128,12 @@ extension CommunityApi: TargetType{
         case .getParentPost:
             .get
         case .getCategoryPost:
+            .get
+        case .getDefaultPost:
+            .get
+        case .getForumParent:
+            .get
+        case .getForumCategory:
             .get
         case .likePost:
             .post
@@ -202,6 +220,53 @@ extension CommunityApi: TargetType{
                 params.addOptional(key: "page", value: page)
                 params.addOptional(key: "page_size", value: pageSize)
                 
+                
+                return .requestParameters(
+                    parameters: params,
+                    encoding: URLEncoding.queryString
+                )
+                
+            }
+            
+        case .getDefaultPost(buyerEmail: let buyerEmail, page: let page, pageSize: let pageSize, mine: let mine):
+            
+            do {
+                
+                var params: [String: Any] = [:]
+                params.addOptional(key: "buyer_email", value: buyerEmail)
+                params.addOptional(key: "page", value: page)
+                params.addOptional(key: "page_size", value: pageSize)
+                params.addOptional(key: "mine", value: mine)
+                
+                
+                return .requestParameters(
+                    parameters: params,
+                    encoding: URLEncoding.queryString
+                )
+                
+            }
+            
+        case .getForumParent(isActive: let isActive):
+            
+            do {
+                
+                var params: [String: Any] = [:]
+                params.addOptional(key: "is_active", value: isActive)
+                
+                return .requestParameters(
+                    parameters: params,
+                    encoding: URLEncoding.queryString
+                )
+                
+            }
+            
+        case .getForumCategory(isActive: let isActive, parentId: let parentId):
+            
+            do {
+                
+                var params: [String: Any] = [:]
+                params.addOptional(key: "is_active", value: isActive)
+                params.addOptional(key: "parent_id", value: parentId)
                 
                 return .requestParameters(
                     parameters: params,
