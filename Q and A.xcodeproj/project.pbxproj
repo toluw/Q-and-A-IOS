@@ -185,6 +185,7 @@
 		F585480F300BD82C00D0FDB3 /* DiscussionNoticeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F585480E300BD82C00D0FDB3 /* DiscussionNoticeView.swift */; };
 		F5854813300BE1D400D0FDB3 /* NumPostResponse.swift in Sources */ = {isa = PBXBuildFile; fileRef = F5854812300BE1D400D0FDB3 /* NumPostResponse.swift */; };
 		F587A87A30C41259009E6289 /* ForumPostView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F587A87930C41259009E6289 /* ForumPostView.swift */; };
+		F587A87C30C4616A009E6289 /* ForumStatusView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F587A87B30C4616A009E6289 /* ForumStatusView.swift */; };
 		F5899FE0300F6BF3005FF391 /* PostBody.swift in Sources */ = {isa = PBXBuildFile; fileRef = F5899FDF300F6BF3005FF391 /* PostBody.swift */; };
 		F5899FE4300F82F7005FF391 /* OptionBottomSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = F5899FE3300F82F7005FF391 /* OptionBottomSheet.swift */; };
 		F5899FE6300FA229005FF391 /* DeletePostBody.swift in Sources */ = {isa = PBXBuildFile; fileRef = F5899FE5300FA229005FF391 /* DeletePostBody.swift */; };
@@ -662,6 +663,7 @@
 		F585480E300BD82C00D0FDB3 /* DiscussionNoticeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DiscussionNoticeView.swift; sourceTree = "<group>"; };
 		F5854812300BE1D400D0FDB3 /* NumPostResponse.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NumPostResponse.swift; sourceTree = "<group>"; };
 		F587A87930C41259009E6289 /* ForumPostView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ForumPostView.swift; sourceTree = "<group>"; };
+		F587A87B30C4616A009E6289 /* ForumStatusView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ForumStatusView.swift; sourceTree = "<group>"; };
 		F5899FDF300F6BF3005FF391 /* PostBody.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PostBody.swift; sourceTree = "<group>"; };
 		F5899FE3300F82F7005FF391 /* OptionBottomSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OptionBottomSheet.swift; sourceTree = "<group>"; };
 		F5899FE5300FA229005FF391 /* DeletePostBody.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeletePostBody.swift; sourceTree = "<group>"; };
@@ -1660,6 +1662,7 @@
 				F5394D933027529200187254 /* ReplyCommentView.swift */,
 				F58CE9B3302A01FB00D1722B /* QuoteView.swift */,
 				F587A87930C41259009E6289 /* ForumPostView.swift */,
+				F587A87B30C4616A009E6289 /* ForumStatusView.swift */,
 			);
 			path = Component;
 			sourceTree = "<group>";
@@ -2172,6 +2175,7 @@
 				F5A5A6473036EF2300A64FC6 /* LiveExamResponse.swift in Sources */,
 				F58CAF6E30874D9F00DB508A /* EarningsCbtDetailsScreen.swift in Sources */,
 				F5A8CDB22FF2C63C00D3084C /* IncorrectOptionView.swift in Sources */,
+				F587A87C30C4616A009E6289 /* ForumStatusView.swift in Sources */,
 				F55DDC3830811878000039F6 /* GetUserBundleResponse.swift in Sources */,
 				F5FEC4122F8CEB28004C8D53 /* CbtApi.swift in Sources */,
 				F5E144FD2F7FEF6A00C10F3A /* AppError.swift in Sources */,

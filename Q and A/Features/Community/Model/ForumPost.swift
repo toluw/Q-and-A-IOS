@@ -14,6 +14,6 @@ struct ForumPost: Codable{
     let category: ForumCategory?
     
     
-    static let preview = ForumPost(post: Post.preview, parent: ForumParent(id: "2", content: "Bag", colour: "#3A9503", isActive: true), category: ForumCategory(id: "2", content: "Bag", colour: "#3A9503", isActive: true, parentId: "3"))
+    static let preview = ForumPost(post: Post.preview, parent: ForumParent(id: "2", content: "Bag", colour: "#3A9503", isActive: true), category: ForumCategory(id: "2", content: "Bag", colour: "3A9503", isActive: true, parentId: "3"))
     
 }
