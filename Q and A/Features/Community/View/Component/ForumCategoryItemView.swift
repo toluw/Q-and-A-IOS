@@ -20,9 +20,11 @@ struct ForumCategoryItemView: View {
                Spacer()
                 
                 Text(content)
-                    .font(AppFont.medium(12))
+                    .font(AppFont.semi_bold(12))
                     .foregroundColor(Color.white)
                     .padding(.horizontal,6)
+                
+                Spacer()
                 
             }.frame(maxWidth: .infinity, minHeight: 50)
                 .background(Color(hex: colour))

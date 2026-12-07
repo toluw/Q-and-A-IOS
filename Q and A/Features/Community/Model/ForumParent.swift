@@ -20,4 +20,6 @@ struct ForumParent: Codable, Equatable, Identifiable, Hashable {
         case colour
         case isActive = "is_active"
     }
+    
+    static let preview = ForumParent(id: "3", content: "Integration", colour: "345A6E", isActive: true)
 }
