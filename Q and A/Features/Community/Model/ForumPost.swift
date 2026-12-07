@@ -7,8 +7,9 @@
 
 import Foundation
 
-struct ForumPost: Codable{
+struct ForumPost: Codable, Identifiable {
     
+    var id: String { post.id }
     var post: Post
     let parent: ForumParent?
     let category: ForumCategory?

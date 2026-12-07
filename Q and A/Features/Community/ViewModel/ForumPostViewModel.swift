@@ -30,10 +30,21 @@ class ForumPostViewModel: ObservableObject{
         await fetch(forumArg: forumArg, buyerEmail: buyerEmail, page: 1, isRefresh: false)
     }
     
+    func likePost(postBody: PostBody){
+    
+        Task{
+            do{
+                let response =   try await service.likePost(postBody: postBody)
+            } catch {
+                
+            }
+    }
+}
+    
     
     private func fetch(forumArg: ForumArg, buyerEmail: String, page: Int, isRefresh: Bool) async {
         let isLoadMore = page > 1
-
+        
         if isLoadMore {
             state.isLoadingMore = true
             state.loadMoreErrorMessage = nil
@@ -41,7 +52,7 @@ class ForumPostViewModel: ObservableObject{
             state.isLoading = true
             state.errorMessage = nil
         }
-
+        
         do {
             
             let response =
@@ -58,16 +69,16 @@ class ForumPostViewModel: ObservableObject{
             
             state.currentPage = response.data.page
             state.totalPages = response.data.totalPages
-
+            
             if isLoadMore {
                 state.items.append(contentsOf: response.data.items)
             } else {
                 state.items = response.data.items
             }
-
+            
             state.isLoading = false
             state.isLoadingMore = false
-
+            
         } catch {
             if isLoadMore {
                 state.isLoadingMore = false
@@ -84,19 +95,69 @@ class ForumPostViewModel: ObservableObject{
     func refresh(forumArg: ForumArg, buyerEmail: String) async {
         await fetch(forumArg: forumArg, buyerEmail: buyerEmail,page: 1, isRefresh: true)
     }
-
+    
     /// Triggered automatically as the user scrolls near the end of the list.
     func loadMoreIfNeeded(forumArg: ForumArg, buyerEmail: String, currentItem: ForumPost) async {
         guard let last = state.items.last, last.post.id == currentItem.post.id else { return }
         await loadMore(forumArg:forumArg, buyerEmail: buyerEmail)
     }
-
+    
     /// Also callable directly from a "Retry" button in the footer.
     func loadMore(forumArg: ForumArg, buyerEmail: String) async {
         guard !state.isLoading, !state.isLoadingMore else { return }
         guard state.hasMorePages else { return }
         await fetch(forumArg: forumArg, buyerEmail: buyerEmail, page: state.currentPage + 1, isRefresh: false)
     }
+    
+    
+    func getCategories(forumArg: ForumArg){
+        
+        switch forumArg {
+            
+            
+        case .mainForum:
+            getForumParent()
+        case .parentForum(forumParent: let forumParent):
+            getForumCategory(parentId: forumParent.id)
+        case .categoryForum(_):
+            
+                return
+            
+        }
+        
+    }
+    
+    
+    func getForumParent(){
+        Task{
+            do{
+                
+                let data = try await service.getForumParent()
+                state.forumParentList = data.data
+                
+            }catch{
+                
+            }
+        }
+    }
+    
+    func getForumCategory(parentId: String){
+        Task{
+            
+            do{
+                
+                let data = try await service.getForumCategory(parentId: parentId)
+                state.forumCategoryList = data.data
+                
+            }catch{
+                
+            }
+            
+        }
+    }
+    
+    
+   
     
     
     

@@ -8,9 +8,8 @@
 import SwiftUI
 
 struct ForumCategoryView: View {
-    
-    let data: [ForumParent]
-    let onItemClicked: (ForumParent) -> Void
+    let data: [ForumCategory]
+    let onItemClicked: (ForumCategory) -> Void
     let columns = [
             GridItem(.flexible(), spacing: 8),
             GridItem(.flexible(), spacing: 8),
@@ -33,15 +32,14 @@ struct ForumCategoryView: View {
 }
 
 #Preview {
-    ForumCategoryView(
-        data: (1...7).map { index in
-            ForumParent(
-                id: "\(index)",
-                content: ForumParent.preview.content,
-                colour: ForumParent.preview.colour,
-                isActive: true
-            )
-        },
-        onItemClicked: { _ in }
-    )
+    ForumCategoryView( data: (1...7).map { index in
+        ForumCategory(
+            id: "\(index)",
+            content: ForumParent.preview.content,
+            colour: ForumParent.preview.colour,
+            isActive: true,
+            parentId: "2"
+        )
+    },
+    onItemClicked: { _ in })
 }

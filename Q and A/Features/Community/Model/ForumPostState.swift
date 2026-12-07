@@ -38,7 +38,8 @@ struct ForumPostState{
            currentPage < totalPages
        }
     
-       var categoryList: [ForumParent] = []
+       var forumParentList: [ForumParent] = []
+      var forumCategoryList: [ForumCategory] = []
 
        var isEmpty: Bool {
            items.isEmpty && !isLoading && errorMessage == nil
