@@ -37,7 +37,6 @@ struct ForumCategoryView: View {
             id: "\(index)",
             content: ForumParent.preview.content,
             colour: ForumParent.preview.colour,
-            isActive: true,
             parentId: "2"
         )
     },

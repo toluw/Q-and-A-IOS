@@ -16,6 +16,8 @@ struct ForumView: View {
     let onForumParentClicked: (ForumParent) -> Void
     let onForumCategoryClicked: (ForumCategory) -> Void
     let onCreatePost: () -> Void
+    let onReportPost: (ForumPost) -> Void
+    let onEditPost: (ForumPost) -> Void
     
     
     
@@ -54,7 +56,6 @@ struct ForumView: View {
                 Spacer()
                 
             }.frame(maxWidth: .infinity)
-             .background(Color("post_bg"))
              .padding(.top, 2)
             
             if(viewModel.state.showBlockedLoader){
@@ -67,7 +68,54 @@ struct ForumView: View {
                     .cornerRadius(10)
             }
             
+            if(viewModel.state.showOptionSheet){
+                Color.black.opacity(0.4)
+                    .ignoresSafeArea()
+                    .onTapGesture {
+                        viewModel.state.showOptionSheet = false
+                    }
+                
+                VStack{
+                    
+                   Spacer()
+                    
+                    if let forumPost = viewModel.forumPost{
+                        
+                        let items: [String] = if((UserSettings.email ?? "") == forumPost.post.user.email){
+                            [REPORT,EDIT,DELETE]
+                        }  else{
+                            [REPORT]
+                        }
+                        
+                        OptionBottomSheet(items: items, onItemClicked: {option in
+                            viewModel.state.showOptionSheet = false
+                            if(option == EDIT){
+                                onEditPost(forumPost)
+                            }else if(option == DELETE){
+                                
+                                deletePost()
+                            }else if(option == REPORT){
+                                onReportPost(forumPost)
+                            }
+                        
+                            
+                            
+                        })
+                        .transition(.scale)
+                        
+                    }
+                    
+                    
+                    
+                    
+                    
+                }
+
+                
+            }
+            
         }.frame(maxWidth: .infinity, maxHeight: .infinity)
+        .background(Color("post_bg"))
             .refreshable {
                 await viewModel.refresh(forumArg: forumArg, buyerEmail: UserSettings.email ?? "")
             }
@@ -78,15 +126,7 @@ struct ForumView: View {
                 viewModel.getCategories(forumArg: forumArg)
             }
             .toastBanner(toast: $viewModel.state.responseMessage)
-            .toolbar {
-                
-                // Title
-                ToolbarItem(placement: .principal) {
-                    Text("Discussion").font(AppFont.regular(18))
-                }
-                
-                
-            }
+            
     }
     
     
@@ -129,7 +169,8 @@ struct ForumView: View {
             ForumPostView(forumPost: $forumPost, onClick: {
                 onPostClicked(forumPost)
             }, onOptionClicked: {
-                
+                viewModel.forumPost = forumPost
+                viewModel.state.showOptionSheet = true
             }, onCommentClicked: {
                 onCommentClicked(forumPost)
             }, onLikeClicked:{
@@ -138,6 +179,7 @@ struct ForumView: View {
                 viewModel.likePost(postBody: postBody)
             }
             )
+            .padding(.horizontal,16)
                 .task {
                     await viewModel.loadMoreIfNeeded(forumArg: forumArg, buyerEmail: UserSettings.email ?? "", currentItem: forumPost)
                 }
@@ -151,6 +193,19 @@ struct ForumView: View {
         ProgressView()
             .padding(.top, 24)
             .frame(maxWidth: .infinity)
+    }
+    
+    private func deletePost(){
+        showErrorMessage(message: "Are you sure you want to delete this post" , actionTitle: "Delete", showCancel: true, action: {
+            
+            if let post = viewModel.forumPost?.post{
+                
+                let deletePostBody = DeletePostBody(post_id: post.id)
+                viewModel.deletePost(deletePostBody: deletePostBody, forumArg: forumArg, buyerEmail: UserSettings.email ?? "")
+                
+            }
+            
+        })
     }
     
     @ViewBuilder
@@ -184,5 +239,5 @@ struct ForumView: View {
 
 
 #Preview {
-    ForumView(forumArg: .mainForum, onPostClicked: {dt in}, onCommentClicked: {dt in}, onForumParentClicked: {dt in}, onForumCategoryClicked: {dt in}, onCreatePost: {})
+    ForumView(forumArg: .mainForum, onPostClicked: {dt in}, onCommentClicked: {dt in}, onForumParentClicked: {dt in}, onForumCategoryClicked: {dt in}, onCreatePost: {}, onReportPost: {dt in}, onEditPost: {dt in})
 }

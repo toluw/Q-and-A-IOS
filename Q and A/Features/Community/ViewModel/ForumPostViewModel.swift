@@ -17,6 +17,8 @@ class ForumPostViewModel: ObservableObject{
     
     private let service: CommunityServiceProtocol
     
+    var forumPost: ForumPost? = nil
+    
     
     init(service: CommunityServiceProtocol = CommunityService()) {
         self.service = service
@@ -40,6 +42,31 @@ class ForumPostViewModel: ObservableObject{
             }
     }
 }
+    
+    
+    func deletePost(deletePostBody: DeletePostBody, forumArg: ForumArg, buyerEmail: String){
+        
+        state.showBlockedLoader = true
+        
+        Task{
+            
+            do{
+                let response = try await service.deletePost(deletePostBody: deletePostBody)
+                state.showBlockedLoader = false
+                state.responseMessage = ToastData(message: "Post Deleted Successfully", type: .success)
+                await refresh(forumArg: forumArg, buyerEmail: buyerEmail)
+                
+            } catch{
+                state.showBlockedLoader = false
+                showErrorMessage(message: error.localizedDescription, actionTitle: "Retry", action: {
+                    self.deletePost(deletePostBody: deletePostBody, forumArg: forumArg, buyerEmail: buyerEmail)
+                })
+                
+            }
+            
+        }
+        
+    }
     
     
     private func fetch(forumArg: ForumArg, buyerEmail: String, page: Int, isRefresh: Bool) async {

@@ -70,6 +70,7 @@ struct ForumPostView: View {
                     
                 }.frame(maxWidth: .infinity)
                   .padding(.top, 17)
+                  .padding(.horizontal, 16)
                 
                 
                 
@@ -156,6 +157,7 @@ struct ForumPostView: View {
                             
                         
                     }.padding(.top, 12)
+                     .padding(.bottom, 12)
                     
                     
                    

@@ -38,8 +38,7 @@ struct ForumParentView: View {
             ForumParent(
                 id: "\(index)",
                 content: ForumParent.preview.content,
-                colour: ForumParent.preview.colour,
-                isActive: true
+                colour: ForumParent.preview.colour
             )
         },
         onItemClicked: { _ in }

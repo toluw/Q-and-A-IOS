@@ -8,8 +8,42 @@
 import SwiftUI
 
 struct MainCommunityScreen: View {
+    
+    
     var body: some View {
-        Text(/*@START_MENU_TOKEN@*/"Hello, World!"/*@END_MENU_TOKEN@*/)
+        
+        ZStack{
+            ForumView(forumArg: .mainForum,
+                      onPostClicked: {forumPost in
+                
+            }, onCommentClicked: {forumPost in
+                
+            }, onForumParentClicked:{forumPost in
+                
+            }, onForumCategoryClicked: {forumCategory in
+                
+            }, onCreatePost: {
+                
+            }, onReportPost: {forumPost in
+                
+            }, onEditPost: {forumPost in
+                
+            }
+            )
+            
+        }.frame(maxWidth: .infinity, maxHeight: .infinity)
+        .background(Color("post_bg"))
+        .toolbar {
+                
+                // Title
+                ToolbarItem(placement: .principal) {
+                    Text("Community").font(AppFont.regular(18))
+                }
+                
+                
+            }
+        
+       
     }
 }
 

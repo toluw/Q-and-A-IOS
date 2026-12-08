@@ -20,6 +20,7 @@ let PAGE_SIZE = 10
 
 let EDIT = "Edit"
 let DELETE = "Delete"
+let REPORT = "Report"
 let termsUrl = "https://qanda.ng/terms-and-conditions/"
 let privacyUrl = "https://qanda.ng/privacy-policy-2/"
 let aboutApp = "Q and A App is a knowledge sharing market place that provides Study Materials, Past Questions and Scholarship resources to students; connect knowledge seekers with experts and provides individuals with career and personal development resources "
