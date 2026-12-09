@@ -462,6 +462,8 @@
 		F5ED7B0E308632330096286A /* EarningsAgencyScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = F5ED7B0D308632330096286A /* EarningsAgencyScreen.swift */; };
 		F5EF482D3011FC6E00F5B823 /* LinkifiedText.swift in Sources */ = {isa = PBXBuildFile; fileRef = F5EF482C3011FC6E00F5B823 /* LinkifiedText.swift */; };
 		F5F29F852FDB0559003A876B /* CalculatorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F5F29F842FDB0559003A876B /* CalculatorView.swift */; };
+		F5F44B5F30C9529100A5E08F /* ParentForumScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = F5F44B5E30C9529100A5E08F /* ParentForumScreen.swift */; };
+		F5F44B6130C96E6D00A5E08F /* CategoryForumScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = F5F44B6030C96E6D00A5E08F /* CategoryForumScreen.swift */; };
 		F5F6BBD130C2E4CC00904E6C /* ForumPost.swift in Sources */ = {isa = PBXBuildFile; fileRef = F5F6BBD030C2E4CC00904E6C /* ForumPost.swift */; };
 		F5F6BBD330C2E63700904E6C /* ForumPostResponse.swift in Sources */ = {isa = PBXBuildFile; fileRef = F5F6BBD230C2E63700904E6C /* ForumPostResponse.swift */; };
 		F5F6BBD730C2F44700904E6C /* ForumParentResponse.swift in Sources */ = {isa = PBXBuildFile; fileRef = F5F6BBD630C2F44700904E6C /* ForumParentResponse.swift */; };
@@ -929,6 +931,8 @@
 		F5ED7B0D308632330096286A /* EarningsAgencyScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EarningsAgencyScreen.swift; sourceTree = "<group>"; };
 		F5EF482C3011FC6E00F5B823 /* LinkifiedText.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LinkifiedText.swift; sourceTree = "<group>"; };
 		F5F29F842FDB0559003A876B /* CalculatorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalculatorView.swift; sourceTree = "<group>"; };
+		F5F44B5E30C9529100A5E08F /* ParentForumScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ParentForumScreen.swift; sourceTree = "<group>"; };
+		F5F44B6030C96E6D00A5E08F /* CategoryForumScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CategoryForumScreen.swift; sourceTree = "<group>"; };
 		F5F6BBD030C2E4CC00904E6C /* ForumPost.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ForumPost.swift; sourceTree = "<group>"; };
 		F5F6BBD230C2E63700904E6C /* ForumPostResponse.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ForumPostResponse.swift; sourceTree = "<group>"; };
 		F5F6BBD630C2F44700904E6C /* ForumParentResponse.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ForumParentResponse.swift; sourceTree = "<group>"; };
@@ -1692,6 +1696,8 @@
 				F5D0BF07300A2CDF0036E377 /* CbtPostScreen.swift */,
 				F5285A063021E7DF002268D5 /* CommentScreen.swift */,
 				F58CE9A13029C5A900D1722B /* ReplyScreen.swift */,
+				F5F44B5E30C9529100A5E08F /* ParentForumScreen.swift */,
+				F5F44B6030C96E6D00A5E08F /* CategoryForumScreen.swift */,
 			);
 			path = Screen;
 			sourceTree = "<group>";
@@ -2062,6 +2068,7 @@
 				F5A883A32FEFAA4F008C85EC /* PracticeView.swift in Sources */,
 				F5B728FE30877F5900C2B4BE /* BanksResponse.swift in Sources */,
 				F5AF11E9303F0C6A006A95B3 /* ScreenCaptureMonitor.swift in Sources */,
+				F5F44B6130C96E6D00A5E08F /* CategoryForumScreen.swift in Sources */,
 				F529E88D2FE28BD9007C3494 /* TabItem.swift in Sources */,
 				F5BAF9C530051BCB005785BF /* Post.swift in Sources */,
 				F5E144E92F7FB70900C10F3A /* Constants.swift in Sources */,
@@ -2252,6 +2259,7 @@
 				F54578F52FCEC309008FF056 /* DeselectedAnswerView.swift in Sources */,
 				F5A5A65D3038628800A64FC6 /* PaymentDetailsState.swift in Sources */,
 				AA9010000000000000000004 /* PortalState.swift in Sources */,
+				F5F44B5F30C9529100A5E08F /* ParentForumScreen.swift in Sources */,
 				F5B0025E3032FE2F005DC0C9 /* WebViewScreen.swift in Sources */,
 				F5A32ED12FB0D3FB001023A4 /* EmptyCartView.swift in Sources */,
 				F5E144F52F7FC67C00C10F3A /* AuthApi.swift in Sources */,

@@ -19,4 +19,7 @@ struct ForumCategory: Codable, Equatable, Identifiable, Hashable {
         case colour
         case parentId = "parent_id"
     }
+    
+    
+    static let preview = ForumCategory(id: "3", content: "Integration", colour: "345A6E", parentId: "3")
 }

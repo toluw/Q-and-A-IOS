@@ -39,6 +39,8 @@ enum MainRoute: Hashable{
     case studyNoteScreen(title: String, passage: String, passageImage: String?, passageBook: String?, passageVideo: String?)
     case cbtPostScreen(examId: String, liveExam: LiveExam?)
     case commentScreen(post: Post?, postId: String, showKeyPad: Bool)
+    case forumParentScreen(forumParent: ForumParent)
+    case forumCategoryScreen(forumParent: ForumParent, forumCategory: ForumCategory)
     case replyScreen(comment: Comment?, commentId: String, showKeyPad: Bool)
     case webviewScreen(url: URL)
     case cbtHistoryScreen

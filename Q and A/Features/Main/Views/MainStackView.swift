@@ -82,7 +82,7 @@ struct MainStackView: View {
     private func destinationView(for route: MainRoute) -> some View{
         switch route{
         
-        case .mainCommunityScreen : MainCommunityScreen()
+        case .mainCommunityScreen : MainCommunityScreen(navVm: navVM)
             
             
         case .forgotPasswordScreen: ForgotPasswordScreen(navVm: navVM)
@@ -173,6 +173,11 @@ struct MainStackView: View {
             PaymentRecievedAgencyScreen(navVm: navVM)
         case .paymentRecievedCbt:
             PaymentReceivedCbtScreen(navVm: navVM)
+        case .forumParentScreen(forumParent: let forumParent):
+            ParentForumScreen(forumParent: forumParent, navVm: navVM)
+        case .forumCategoryScreen(forumParent: let forumParent, forumCategory: let forumCategory):
+            CategoryForumScreen(forumParent: forumParent, forumCategory: forumCategory, navVm: navVM)
+            
         }
         
     }

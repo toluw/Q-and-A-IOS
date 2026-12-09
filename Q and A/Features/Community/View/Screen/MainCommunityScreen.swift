@@ -9,6 +9,8 @@ import SwiftUI
 
 struct MainCommunityScreen: View {
     
+    @ObservedObject var navVm: MainNavViewModel
+    
     
     var body: some View {
         
@@ -18,7 +20,9 @@ struct MainCommunityScreen: View {
                 
             }, onCommentClicked: {forumPost in
                 
-            }, onForumParentClicked:{forumPost in
+            }, onForumParentClicked:{forumParent in
+                
+                navVm.navigate(route: .forumParentScreen(forumParent: forumParent))
                 
             }, onForumCategoryClicked: {forumCategory in
                 
@@ -48,5 +52,5 @@ struct MainCommunityScreen: View {
 }
 
 #Preview {
-    MainCommunityScreen()
+    MainCommunityScreen(navVm: MainNavViewModel())
 }
