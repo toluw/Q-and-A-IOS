@@ -176,7 +176,7 @@ struct CbtPostScreen: View {
     private var postItems: some View {
         ForEach($viewModel.state.items) { $post in
             CbtPostView(post: $post, onClick: {
-                moveToComments(post: post, showKeypad: true)
+                moveToComments(post: post, showKeypad: false)
             }, onOptionClicked: {
                 viewModel.post = post
                 viewModel.state.showOptionSheet = true

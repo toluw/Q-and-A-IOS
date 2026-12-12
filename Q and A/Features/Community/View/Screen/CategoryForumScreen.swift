@@ -18,9 +18,9 @@ struct CategoryForumScreen: View {
         ZStack{
             ForumView(forumArg: .categoryForum(CategoryModel(forumParent: forumParent, forumcategory: forumCategory)),
             onPostClicked: {forumPost in
-                
+                moveToComments(post: forumPost.post, showKeypad: false)
             }, onCommentClicked: {forumPost in
-                
+                moveToComments(post: forumPost.post, showKeypad: true)
             }, onForumParentClicked:{forumPost in
                 
             }, onForumCategoryClicked: {forumCategory in
@@ -45,6 +45,10 @@ struct CategoryForumScreen: View {
                 
                 
             }
+    }
+    
+    private func moveToComments(post: Post, showKeypad: Bool){
+        navVm.navigate(route: .commentScreen(post: post, postId: post.id, showKeyPad: showKeypad))
     }
 }
 
