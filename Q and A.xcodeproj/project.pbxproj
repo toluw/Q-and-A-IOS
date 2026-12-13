@@ -94,6 +94,7 @@
 		F535C2F1302DF3950055E168 /* SocialLoginBody.swift in Sources */ = {isa = PBXBuildFile; fileRef = F535C2F0302DF3950055E168 /* SocialLoginBody.swift */; };
 		F535C2F3302DF92F0055E168 /* AppleUser.swift in Sources */ = {isa = PBXBuildFile; fileRef = F535C2F2302DF92F0055E168 /* AppleUser.swift */; };
 		F5394D943027529200187254 /* ReplyCommentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F5394D933027529200187254 /* ReplyCommentView.swift */; };
+		F53ABF2530CE6805001BE1D6 /* ImageUploadView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F53ABF2430CE6805001BE1D6 /* ImageUploadView.swift */; };
 		F544D48730405D61007E1CAE /* UpdateStatus.swift in Sources */ = {isa = PBXBuildFile; fileRef = F544D48630405D60007E1CAE /* UpdateStatus.swift */; };
 		F544D48930405DA0007E1CAE /* UpdateManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = F544D48830405DA0007E1CAE /* UpdateManager.swift */; };
 		F544D48D30405E3D007E1CAE /* UpdateDialogView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F544D48C30405E3D007E1CAE /* UpdateDialogView.swift */; };
@@ -585,6 +586,7 @@
 		F535C2F0302DF3950055E168 /* SocialLoginBody.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SocialLoginBody.swift; sourceTree = "<group>"; };
 		F535C2F2302DF92F0055E168 /* AppleUser.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppleUser.swift; sourceTree = "<group>"; };
 		F5394D933027529200187254 /* ReplyCommentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReplyCommentView.swift; sourceTree = "<group>"; };
+		F53ABF2430CE6805001BE1D6 /* ImageUploadView.swift */ = {isa = PBXFileReference; path = ImageUploadView.swift; sourceTree = "<group>"; };
 		F544D48630405D60007E1CAE /* UpdateStatus.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UpdateStatus.swift; sourceTree = "<group>"; };
 		F544D48830405DA0007E1CAE /* UpdateManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UpdateManager.swift; sourceTree = "<group>"; };
 		F544D48C30405E3D007E1CAE /* UpdateDialogView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UpdateDialogView.swift; sourceTree = "<group>"; };
@@ -834,7 +836,7 @@
 		F5B729033087887E00C2B4BE /* BankBottomSheetView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BankBottomSheetView.swift; sourceTree = "<group>"; };
 		F5BA492230CD8EA1005EDEDA /* InputField.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InputField.swift; sourceTree = "<group>"; };
 		F5BA492430CD9CB3005EDEDA /* SelectionInputField.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SelectionInputField.swift; sourceTree = "<group>"; };
-		F5BA492630CD9E57005EDEDA /* TextInputField.swift */ = {isa = PBXFileReference; path = TextInputField.swift; sourceTree = "<group>"; };
+		F5BA492630CD9E57005EDEDA /* TextInputField.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TextInputField.swift; sourceTree = "<group>"; };
 		F5BAF9C13004E5F0005785BF /* Q and A.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = "Q and A.entitlements"; sourceTree = "<group>"; };
 		F5BAF9C230051B62005785BF /* User.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = User.swift; sourceTree = "<group>"; };
 		F5BAF9C430051BCB005785BF /* Post.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Post.swift; sourceTree = "<group>"; };
@@ -1702,6 +1704,7 @@
 				F5681D9030C6D17F00569844 /* ForumParentView.swift */,
 				F5681D9230C7019300569844 /* ForumView.swift */,
 				F5681D9C30C75FC400569844 /* ForumCategoryView.swift */,
+				F53ABF2430CE6805001BE1D6 /* ImageUploadView.swift */,
 			);
 			path = Component;
 			sourceTree = "<group>";
@@ -2256,6 +2259,7 @@
 				F51C58C92F98F0E900CE9931 /* SubCatExamSelect.swift in Sources */,
 				F5A716BD2FFE93F30046D33E /* PDFRepository.swift in Sources */,
 				F5BD4A182F2A55370020A8A4 /* AppViewModel.swift in Sources */,
+				F53ABF2530CE6805001BE1D6 /* ImageUploadView.swift in Sources */,
 				F55021372F812BCF0057C2F0 /* MainScreenViewModel.swift in Sources */,
 				F54578FB2FCEECA3008FF056 /* MultiAnswerView.swift in Sources */,
 				F535C2F1302DF3950055E168 /* SocialLoginBody.swift in Sources */,
