@@ -10,6 +10,7 @@ import UIKit
 
 struct ImageUploadView: View {
     @Binding var image: UIImage?
+    @Binding var convertingImage: Bool
     let buttonTitle: String
     let onUpload: () -> Void
 
@@ -19,10 +20,12 @@ struct ImageUploadView: View {
 
     init(
         image: Binding<UIImage?>,
+        convertingImage: Binding<Bool> = .constant(false),
         buttonTitle: String = "Upload",
         onUpload: @escaping () -> Void
     ) {
         self._image = image
+        self._convertingImage = convertingImage
         self.buttonTitle = buttonTitle
         self.onUpload = onUpload
     }
@@ -44,23 +47,30 @@ struct ImageUploadView: View {
                 }
                 .clipShape(RoundedRectangle(cornerRadius: 8))
                 .contentShape(RoundedRectangle(cornerRadius: 8))
+            
+            if(convertingImage){
+                ProgressView()
+                    .frame(width: 32, height: 32)
+            }else{
+                Button(action: onUpload) {
+                    HStack(spacing: 6) {
+                        Image(systemName: "icloud.and.arrow.up")
+                            .font(.system(size: 13, weight: .medium))
 
-            Button(action: onUpload) {
-                HStack(spacing: 6) {
-                    Image(systemName: "icloud.and.arrow.up")
-                        .font(.system(size: 13, weight: .medium))
-
-                    Text(buttonTitle)
-                        .font(AppFont.regular(12))
+                        Text(buttonTitle)
+                            .font(AppFont.regular(12))
+                    }
+                    .foregroundStyle(accentBlue)
+                    .padding(.horizontal, 14)
+                    .padding(.vertical, 10)
+                    .background(buttonBackground, in: RoundedRectangle(cornerRadius: 10))
+                    .contentShape(RoundedRectangle(cornerRadius: 10))
                 }
-                .foregroundStyle(accentBlue)
-                .padding(.horizontal, 14)
-                .padding(.vertical, 10)
-                .background(buttonBackground, in: RoundedRectangle(cornerRadius: 10))
-                .contentShape(RoundedRectangle(cornerRadius: 10))
+                .buttonStyle(.plain)
+                .accessibilityLabel(buttonTitle)
             }
-            .buttonStyle(.plain)
-            .accessibilityLabel(buttonTitle)
+
+           
         }
         .frame(maxWidth: .infinity)
     }
@@ -69,11 +79,14 @@ struct ImageUploadView: View {
 private struct ImageUploadViewPreview: View {
     @State private var emptyImage: UIImage?
     @State private var sampleImage: UIImage? = Self.makeSampleImage()
+    @State private var isConverting = false
+    @State private var isConvertingActive = true
 
     var body: some View {
         VStack(spacing: 20) {
-            ImageUploadView(image: $emptyImage, onUpload: {})
-            ImageUploadView(image: $sampleImage, onUpload: {})
+            ImageUploadView(image: $emptyImage, convertingImage: $isConverting, onUpload: {})
+            ImageUploadView(image: $sampleImage, convertingImage: $isConverting, onUpload: {})
+            ImageUploadView(image: $emptyImage, convertingImage: $isConvertingActive, onUpload: {})
         }
         .padding(16)
         .background(Color.white)

@@ -18,6 +18,10 @@ struct CreatePostState{
     var forumCategory: ForumCategory? = nil
     var content: String = ""
     var link: String = ""
+    var base64Image: String? = nil
+    var showSourcePicker = false
+    var showImagePicker = false
+    var sourceType: UIImagePickerController.SourceType = .photoLibrary
     
     
 }

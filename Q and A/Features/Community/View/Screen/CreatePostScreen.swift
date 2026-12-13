@@ -30,7 +30,7 @@ struct CreatePostScreen: View {
         VStack{
             
             ScrollView{
-                VStack{
+                VStack(alignment: .leading){
                    
                     SelectionInputField(title: "Category", value: viewModel.state.forumParent?.content, placeholder: "Select",isRequired: true,
                                         action: {
@@ -66,6 +66,14 @@ struct CreatePostScreen: View {
                     }
                     
                     
+                    Text("Image (Optional)")
+                        .font(AppFont.regular(14))
+                        .padding(.top, 30)
+                    
+                    ImageUploadView(image: $viewModel.state.selectedImage, convertingImage: $viewModel.state.convertingImage, buttonTitle: "Upload", onUpload: selectImage)
+                        .padding(.top,8)
+                    
+                    
                 
                     
                 }.padding(.horizontal, 16)
@@ -76,7 +84,7 @@ struct CreatePostScreen: View {
             
             ZStack{
                 
-                if(viewModel.canCreatePost){
+                if(viewModel.canCreatePost && !viewModel.state.convertingImage){
                     PrimaryButton(buttonText: "Publish", action: {
                         selectExpiryDate()
                     }).frame(maxWidth: .infinity)
@@ -94,6 +102,68 @@ struct CreatePostScreen: View {
         }.frame(maxWidth: .infinity, maxHeight: .infinity)
         .sheet(isPresented: $showExpiryDatePicker) {
             expiryDatePickerSheet
+        }
+        .confirmationDialog(
+                    "Choose Image",
+                    isPresented: $viewModel.state.showSourcePicker
+                ) {
+
+                    if UIImagePickerController.isSourceTypeAvailable(.camera) {
+
+                        Button("Camera") {
+
+                            viewModel.state.sourceType = .camera
+                            viewModel.state.showImagePicker = true
+
+                        }
+
+                    }
+
+                    Button("Photo Library") {
+
+                        viewModel.state.sourceType = .photoLibrary
+                        viewModel.state.showImagePicker = true
+
+                    }
+
+                }
+                .sheet(isPresented: $viewModel.state.showImagePicker) {
+
+                    ImagePicker(
+                        sourceType: viewModel.state.sourceType
+                    ) { image in
+
+                        guard let image else {
+                            return
+                        }
+
+                        convertToBase64(image)
+
+                    }
+
+                }
+    }
+    
+    private func selectImage(){
+        viewModel.state.showSourcePicker = true
+    }
+    
+    private func convertToBase64(_ image: UIImage) {
+
+        viewModel.state.convertingImage = true
+
+        Task.detached {
+
+            // Compress to 50% quality
+            let imageData = image.jpegData(compressionQuality: 0.5)
+
+            let base64 = imageData?.base64EncodedString()
+
+            await MainActor.run {
+                viewModel.state.selectedImage = image
+                viewModel.state.base64Image = base64
+                viewModel.state.convertingImage = false
+            }
         }
     }
     
