@@ -39,6 +39,8 @@ struct ForumParentSheet: View {
             
             Spacer()
             
+        }.onAppear{
+            viewModel.getForumParent()
         }
     }
 }

@@ -13,11 +13,6 @@ struct ForumParentList: View {
     let onItemClicked: (ForumParent) -> Void
     
     var body: some View {
-        
-        
-        
-        
-            
             
             ScrollView(){
                 
