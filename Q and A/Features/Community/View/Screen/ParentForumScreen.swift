@@ -27,7 +27,7 @@ struct ParentForumScreen: View {
             }, onForumCategoryClicked: {forumCategory in
                 navVm.navigate(route: .forumCategoryScreen(forumParent: forumParent, forumCategory: forumCategory))
             }, onCreatePost: {
-        
+                 
             }, onReportPost: {forumPost in
                 
             }, onEditPost: {forumPost in

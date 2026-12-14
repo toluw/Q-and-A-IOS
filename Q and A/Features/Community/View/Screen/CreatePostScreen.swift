@@ -103,6 +103,10 @@ struct CreatePostScreen: View {
         .sheet(isPresented: $showExpiryDatePicker) {
             expiryDatePickerSheet
         }
+        .onAppear{
+            viewModel.state.forumParent = forumParent
+            viewModel.state.forumCategory = forumCategory
+        }
         .confirmationDialog(
                     "Choose Image",
                     isPresented: $viewModel.state.showSourcePicker
