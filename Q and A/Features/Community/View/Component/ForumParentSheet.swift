@@ -19,7 +19,7 @@ struct ForumParentSheet: View {
             DragIndicator()
             
             Text("Select Category")
-                .font(AppFont.medium(16))
+                .font(AppFont.regular(16))
                 .padding(.top,24)
           
             switch viewModel.state{

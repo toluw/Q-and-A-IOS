@@ -22,6 +22,7 @@ protocol CommunityServiceProtocol{
     func likePost(postBody: PostBody) async throws -> GeneralResponse
     func deletePost(deletePostBody: DeletePostBody) async throws -> GeneralResponse
     func createPost(createPostBody: CreatePostBody) async throws -> GeneralResponse
+    func createForumPost(createForumPostBody: CreateForumPostBody) async throws -> GeneralResponse
     func updatePost(updatePostBody: UpdatePostBody) async throws -> GeneralResponse
     func createComment(createCommentBody: CreateCommentBody) async throws -> GeneralResponse
     func updateComment(updateCommentBody: UpdateCommentBody) async throws -> GeneralResponse
@@ -123,6 +124,16 @@ final class CommunityService: CommunityServiceProtocol{
                 data.jsonString(forKey: "message") ?? "An error occured"
             }
             
+        )
+    }
+    
+    func createForumPost(createForumPostBody: CreateForumPostBody) async throws -> GeneralResponse {
+        return try await apiClient.request(
+            .createForumPost(createForumPostBody: createForumPostBody),
+            responseType: GeneralResponse.self,
+            errorParser: { data in
+                data.jsonString(forKey: "message") ?? "An error occured"
+            }
         )
     }
     

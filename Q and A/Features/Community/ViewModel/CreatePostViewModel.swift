@@ -19,8 +19,17 @@ class CreatePostViewModel: ObservableObject {
     
     @Published private(set) var canCreatePost: Bool = false
     
-    init(state: CreatePostState = CreatePostState()) {
+    private let service: CommunityServiceProtocol
+    
+    
+      
+     
+    
+    
+    
+    init(state: CreatePostState = CreatePostState(), service: CommunityServiceProtocol = CommunityService()) {
         self.state = state
+        self.service = service
         updateCanCreatePost()
     }
     
@@ -32,4 +41,33 @@ class CreatePostViewModel: ObservableObject {
             canCreatePost = isValid
         }
     }
+    
+    func createForumPost(){
+        
+        let createForumPostBody = CreateForumPostBody(category_id: state.forumCategory?.id ?? "1", parent_id: state.forumParent?.id ?? "", email: UserSettings.email ?? "", content: state.content, title: state.title, expiry: state.expiry, link: state.link)
+        
+        state.showBlockedLoader = true
+        
+        Task{
+            
+            do{
+                let response = try await service.createForumPost(createForumPostBody: createForumPostBody)
+                state.showBlockedLoader = false
+                showSuccessMessage(message: "Your post was successfully submitted", actionTitle: "Continue", showCancel: false, action: {
+                    self.state.popBackStack = true
+                })
+            }catch{
+                state.showBlockedLoader = false
+                showErrorMessage(message: error.localizedDescription, actionTitle: "Retry", action: {
+                    self.createForumPost()
+                })
+            }
+            
+        }
+        
+        
+        
+    }
+    
+   
 }

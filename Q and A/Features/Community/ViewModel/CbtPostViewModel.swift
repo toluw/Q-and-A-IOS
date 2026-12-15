@@ -42,6 +42,8 @@ class CbtPostViewModel: ObservableObject{
     }
     
     
+   
+    
     
     func createPost(createPostBody: CreatePostBody, examId: String, questionId: String, buyerEmail: String){
         state.showBlockedLoader = true

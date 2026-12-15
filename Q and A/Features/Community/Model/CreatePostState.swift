@@ -22,6 +22,10 @@ struct CreatePostState{
     var showSourcePicker = false
     var showImagePicker = false
     var sourceType: UIImagePickerController.SourceType = .photoLibrary
-    
+    var showForumParentSheet = false
+    var showForumCategorySheet = false
+    var toastMessage: ToastData? = nil
+    var showBlockedLoader = false
+    var popBackStack = false
     
 }
