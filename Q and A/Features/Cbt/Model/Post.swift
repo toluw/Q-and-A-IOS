@@ -25,7 +25,7 @@ struct Post: Codable, Equatable, Identifiable, Hashable  {
     let reason: String
     let status: String
     let user: User
-    let parent: ForumParent?
+    let parent: String?
     let category: ForumCategory?
     let parentId: String?
     let categoryId: String?

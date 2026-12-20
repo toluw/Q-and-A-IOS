@@ -32,6 +32,7 @@ protocol CommunityServiceProtocol{
     func updateReply(updateReplyBody: UpdateReplyBody) async throws -> GeneralResponse
     func deleteReply(deleteReplyBody: DeleteReplyBody) async throws -> GeneralResponse
     func likeReply(likeReplyBody: LikeReplyBody) async throws -> GeneralResponse
+    func initiateReport(initiateReportBody: InitiateReportBody) async throws -> InitiateReportResponse
     
 }
 
@@ -311,6 +312,16 @@ final class CommunityService: CommunityServiceProtocol{
             .getReply(commentId: commentId, buyerEmail: buyerEmail, page: page, pageSize: String(PAGE_SIZE)),
             responseType: ForumReplyResponse.self,
             errorParser: {data in
+                data.jsonString(forKey: "message") ?? "An error occured"
+            }
+        )
+    }
+    
+    func initiateReport(initiateReportBody: InitiateReportBody) async throws -> InitiateReportResponse {
+        return try await apiClient.request(
+            .initiateReport(initiateReportBody: initiateReportBody),
+            responseType: InitiateReportResponse.self,
+            errorParser: { data in
                 data.jsonString(forKey: "message") ?? "An error occured"
             }
         )

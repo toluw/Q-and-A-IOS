@@ -277,6 +277,10 @@
 		F5A13C752F8FB94000B1B22F /* CbtCategoryBottomSheetView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F5A13C742F8FB94000B1B22F /* CbtCategoryBottomSheetView.swift */; };
 		F5A13C772F8FBA6F00B1B22F /* ItemView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F5A13C762F8FBA6F00B1B22F /* ItemView.swift */; };
 		F5A15E6030AA040A00B8DB4D /* WhatsappCommunity.swift in Sources */ = {isa = PBXBuildFile; fileRef = F5A15E5F30AA040A00B8DB4D /* WhatsappCommunity.swift */; };
+		F5A2D9D130D81E5600590FC3 /* InitiateReportBody.swift in Sources */ = {isa = PBXBuildFile; fileRef = F5A2D9D030D81E5600590FC3 /* InitiateReportBody.swift */; };
+		F5A2D9D330D81E5700590FC3 /* InitiateReportResponse.swift in Sources */ = {isa = PBXBuildFile; fileRef = F5A2D9D230D81E5700590FC3 /* InitiateReportResponse.swift */; };
+		F5A2D9D530D81E5800590FC3 /* ReportState.swift in Sources */ = {isa = PBXBuildFile; fileRef = F5A2D9D430D81E5800590FC3 /* ReportState.swift */; };
+		F5A2D9D730D81E6500590FC3 /* ReportViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = F5A2D9D630D81E6500590FC3 /* ReportViewModel.swift */; };
 		F5A32EBF2FAF4B3D001023A4 /* ExamCart.swift in Sources */ = {isa = PBXBuildFile; fileRef = F5A32EBE2FAF4B3D001023A4 /* ExamCart.swift */; };
 		F5A32EC22FAF4C43001023A4 /* ExamCartRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = F5A32EC12FAF4C43001023A4 /* ExamCartRepository.swift */; };
 		F5A32EC42FAF5CCA001023A4 /* CbtCartScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = F5A32EC32FAF5CCA001023A4 /* CbtCartScreen.swift */; };
@@ -763,6 +767,10 @@
 		F5A13C742F8FB94000B1B22F /* CbtCategoryBottomSheetView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CbtCategoryBottomSheetView.swift; sourceTree = "<group>"; };
 		F5A13C762F8FBA6F00B1B22F /* ItemView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ItemView.swift; sourceTree = "<group>"; };
 		F5A15E5F30AA040A00B8DB4D /* WhatsappCommunity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WhatsappCommunity.swift; sourceTree = "<group>"; };
+		F5A2D9D030D81E5600590FC3 /* InitiateReportBody.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InitiateReportBody.swift; sourceTree = "<group>"; };
+		F5A2D9D230D81E5700590FC3 /* InitiateReportResponse.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InitiateReportResponse.swift; sourceTree = "<group>"; };
+		F5A2D9D430D81E5800590FC3 /* ReportState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReportState.swift; sourceTree = "<group>"; };
+		F5A2D9D630D81E6500590FC3 /* ReportViewModel.swift */ = {isa = PBXFileReference; path = ReportViewModel.swift; sourceTree = "<group>"; };
 		F5A32EBE2FAF4B3D001023A4 /* ExamCart.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExamCart.swift; sourceTree = "<group>"; };
 		F5A32EC12FAF4C43001023A4 /* ExamCartRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExamCartRepository.swift; sourceTree = "<group>"; };
 		F5A32EC32FAF5CCA001023A4 /* CbtCartScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CbtCartScreen.swift; sourceTree = "<group>"; };
@@ -1137,6 +1145,9 @@
 				F55FE11430D02AA400DFB2DB /* ForumCategoryState.swift */,
 				F5EED86230D13243003F18BD /* CreateForumPostBody.swift */,
 				F520F82830D6FB510035C6AF /* ReportType.swift */,
+				F5A2D9D030D81E5600590FC3 /* InitiateReportBody.swift */,
+				F5A2D9D230D81E5700590FC3 /* InitiateReportResponse.swift */,
+				F5A2D9D430D81E5800590FC3 /* ReportState.swift */,
 			);
 			path = Model;
 			sourceTree = "<group>";
@@ -1160,6 +1171,7 @@
 				F525055030CD8502001602C1 /* CreatePostViewModel.swift */,
 				F55FE10C30CFFFE300DFB2DB /* ForumParentSheetViewModel.swift */,
 				F55FE11630D02AEA00DFB2DB /* ForumCategorySheetViewModel.swift */,
+				F5A2D9D630D81E6500590FC3 /* ReportViewModel.swift */,
 			);
 			path = ViewModel;
 			sourceTree = "<group>";
@@ -2036,6 +2048,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				CE825167BF944AEE986466A3 /* UpdateAccountScreen.swift in Sources */,
+				F5A2D9D330D81E5700590FC3 /* InitiateReportResponse.swift in Sources */,
 				FAF5E68818304115832528B0 /* UpdateAccountViewModel.swift in Sources */,
 				CA289864FC78465298AA6915 /* AccountResponse.swift in Sources */,
 				F5FEE8622FA2342D005D25E8 /* ExamWithTitle.swift in Sources */,
@@ -2103,6 +2116,7 @@
 				F56831EC30330C1200D0B62D /* TermsView.swift in Sources */,
 				F5B1B3FA300638EA00D7BB57 /* AvartarView.swift in Sources */,
 				F5820CFE2F9BC59F008B84E2 /* CheckBox.swift in Sources */,
+				F5A2D9D530D81E5800590FC3 /* ReportState.swift in Sources */,
 				F56CD1DA2FAB664A0042902F /* ExamPayView.swift in Sources */,
 				F5B1B3FC300656CB00D7BB57 /* ExpandableText.swift in Sources */,
 				F5E144E72F7FB50C00C10F3A /* DeviceManager.swift in Sources */,
@@ -2115,6 +2129,7 @@
 				F500CBB52F87CA3900111B77 /* ChangePasswordState.swift in Sources */,
 				F5CE826530346636005D1903 /* CbtHistoryScreen.swift in Sources */,
 				F53268D12FC464940016CD4F /* CatViewModel.swift in Sources */,
+				F5A2D9D730D81E6500590FC3 /* ReportViewModel.swift in Sources */,
 				F5AE93342F854AFD0003CAA5 /* ForgotPasswordViewModel.swift in Sources */,
 				F5D0BF08300A2CDF0036E377 /* CbtPostScreen.swift in Sources */,
 				F5899FE0300F6BF3005FF391 /* PostBody.swift in Sources */,
@@ -2463,6 +2478,7 @@
 				F5ED7B04308625750096286A /* PortalItem.swift in Sources */,
 				F5C12E992F728FCC000861B6 /* PrimaryButton.swift in Sources */,
 				F55021462F82B07E0057C2F0 /* ToastBannerModifier.swift in Sources */,
+				F5A2D9D130D81E5600590FC3 /* InitiateReportBody.swift in Sources */,
 				F58CE9A83029C97600D1722B /* DeleteReplyBody.swift in Sources */,
 				F5272F2F3082859900233723 /* BundleCheckoutState.swift in Sources */,
 				F58A26913039C24E004A1B27 /* AboutScreen.swift in Sources */,
