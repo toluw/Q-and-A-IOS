@@ -86,7 +86,13 @@ struct CbtPostScreen: View {
                     
                    Spacer()
                     
-                    OptionBottomSheet(items: [EDIT,DELETE], onItemClicked: {option in
+                    let items: [String] = if((UserSettings.email ?? "") == viewModel.post?.user.email){
+                        [REPORT,EDIT,DELETE]
+                    }  else{
+                        [REPORT]
+                    }
+                    
+                    OptionBottomSheet(items: items, onItemClicked: {option in
                         viewModel.state.showOptionSheet = false
                         if(option == EDIT){
                             viewModel.state.isEdit = true
@@ -96,6 +102,16 @@ struct CbtPostScreen: View {
                         }else if(option == DELETE){
                             
                             deletePost()
+                        }else if(option == REPORT){
+                            
+                            if let postId = viewModel.post?.id{
+                            
+                                navVm.navigate(route: .reportScreen(reportType: .post(postId)))
+                                
+                            }
+                            
+                            
+                            
                         }
                         
                         

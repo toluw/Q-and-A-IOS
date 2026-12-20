@@ -50,12 +50,12 @@ struct CbtPostView: View {
                     Spacer()
                     
                     
-                    if((UserSettings.email ?? "") == post.user.email){
+                   
                         Button(action: onOptionClicked){
                             
                           Image("horizontal_menu")
                         }.buttonStyle(.plain)
-                    }
+                    
                     
                     
                     
