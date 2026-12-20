@@ -126,6 +126,15 @@ struct CreatePostScreen: View {
         .sheet(isPresented: $showExpiryDatePicker) {
             expiryDatePickerSheet
         }
+        .toolbar {
+                
+                // Title
+                ToolbarItem(placement: .principal) {
+                    Text("Create Post").font(AppFont.regular(18))
+                }
+                
+                
+            }
         .toastBanner(toast: $viewModel.state.toastMessage)
         .onAppear{
             viewModel.state.forumParent = forumParent
@@ -141,6 +150,7 @@ struct CreatePostScreen: View {
                
                 viewModel.state.forumParent = forumParent
                 viewModel.state.forumCategory = nil
+                viewModel.state.showForumParentSheet = false
                 
                 
             }.compatiblePresentationDetents([.large])
@@ -152,6 +162,7 @@ struct CreatePostScreen: View {
                 ForumCategorySheet(forumParent: forumParent){forumCategory in
                     
                     viewModel.state.forumCategory = forumCategory
+                    viewModel.state.showForumCategorySheet = false
                     
                 }
                 

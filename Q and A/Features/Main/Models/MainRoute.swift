@@ -57,4 +57,5 @@ enum MainRoute: Hashable{
     case paymentRecievedAgency
     case paymentRecievedCbt
     case createPostScreen(forumParent: ForumParent?, forumCategory: ForumCategory?)
+    case reportScreen(reportType: ReportType)
 }

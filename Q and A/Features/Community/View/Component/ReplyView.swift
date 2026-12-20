@@ -44,12 +44,12 @@ struct ReplyView: View {
                 Spacer()
                 
                 
-                if((UserSettings.email ?? "") == reply.user.email){
+                
                     Button(action: onOptionClicked){
                         
                       Image("horizontal_menu")
                     }.buttonStyle(.plain)
-                }
+                
                 
                 
             }.frame(maxWidth: .infinity)

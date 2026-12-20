@@ -48,6 +48,8 @@
 		F51E11E52FA8EB8600934BF7 /* MultipleExamsResponse.swift in Sources */ = {isa = PBXBuildFile; fileRef = F51E11E42FA8EB8600934BF7 /* MultipleExamsResponse.swift */; };
 		F51E11E72FA8EC4D00934BF7 /* MultipleExamsBody.swift in Sources */ = {isa = PBXBuildFile; fileRef = F51E11E62FA8EC4D00934BF7 /* MultipleExamsBody.swift */; };
 		F51E11E92FA8F4E900934BF7 /* MultipleExam.swift in Sources */ = {isa = PBXBuildFile; fileRef = F51E11E82FA8F4E900934BF7 /* MultipleExam.swift */; };
+		F520F82730D6F6760035C6AF /* ReportScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = F520F82630D6F6760035C6AF /* ReportScreen.swift */; };
+		F520F82930D6FB510035C6AF /* ReportType.swift in Sources */ = {isa = PBXBuildFile; fileRef = F520F82830D6FB510035C6AF /* ReportType.swift */; };
 		F522B2923024ACBF008F4D3A /* LikeCommentBody.swift in Sources */ = {isa = PBXBuildFile; fileRef = F522B2913024ACBF008F4D3A /* LikeCommentBody.swift */; };
 		F522B2943024AFED008F4D3A /* SinglePostResponse.swift in Sources */ = {isa = PBXBuildFile; fileRef = F522B2933024AFED008F4D3A /* SinglePostResponse.swift */; };
 		F5239DFD3046EA5300DC1997 /* NotificationManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = F5239DFC3046EA5200DC1997 /* NotificationManager.swift */; };
@@ -549,6 +551,8 @@
 		F51E11E42FA8EB8600934BF7 /* MultipleExamsResponse.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MultipleExamsResponse.swift; sourceTree = "<group>"; };
 		F51E11E62FA8EC4D00934BF7 /* MultipleExamsBody.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MultipleExamsBody.swift; sourceTree = "<group>"; };
 		F51E11E82FA8F4E900934BF7 /* MultipleExam.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MultipleExam.swift; sourceTree = "<group>"; };
+		F520F82630D6F6760035C6AF /* ReportScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReportScreen.swift; sourceTree = "<group>"; };
+		F520F82830D6FB510035C6AF /* ReportType.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReportType.swift; sourceTree = "<group>"; };
 		F522B2913024ACBF008F4D3A /* LikeCommentBody.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LikeCommentBody.swift; sourceTree = "<group>"; };
 		F522B2933024AFED008F4D3A /* SinglePostResponse.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SinglePostResponse.swift; sourceTree = "<group>"; };
 		F5239DFC3046EA5200DC1997 /* NotificationManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationManager.swift; sourceTree = "<group>"; };
@@ -1132,6 +1136,7 @@
 				F55FE10830CFFEBF00DFB2DB /* ForumParentState.swift */,
 				F55FE11430D02AA400DFB2DB /* ForumCategoryState.swift */,
 				F5EED86230D13243003F18BD /* CreateForumPostBody.swift */,
+				F520F82830D6FB510035C6AF /* ReportType.swift */,
 			);
 			path = Model;
 			sourceTree = "<group>";
@@ -1746,6 +1751,7 @@
 				F5F44B5E30C9529100A5E08F /* ParentForumScreen.swift */,
 				F5F44B6030C96E6D00A5E08F /* CategoryForumScreen.swift */,
 				F57B3CFB30CD6F8000C705F1 /* CreatePostScreen.swift */,
+				F520F82630D6F6760035C6AF /* ReportScreen.swift */,
 			);
 			path = Screen;
 			sourceTree = "<group>";
@@ -2230,6 +2236,7 @@
 				F5A13C772F8FBA6F00B1B22F /* ItemView.swift in Sources */,
 				F5285A0D3021F109002268D5 /* CommentViewModel.swift in Sources */,
 				F59A8FA22FB624DB00823C77 /* CbtPaymentState.swift in Sources */,
+				F520F82730D6F6760035C6AF /* ReportScreen.swift in Sources */,
 				F5BAF9C330051B62005785BF /* User.swift in Sources */,
 				F5A812372FEC055400EB0496 /* MathView.swift in Sources */,
 				F5272F3530828E2100233723 /* ValidateCodeResponse.swift in Sources */,
@@ -2404,6 +2411,7 @@
 				F51C58C52F98ED5200CE9931 /* SubCatExams.swift in Sources */,
 				F596458D2FA7BDD00052C9A4 /* ExamPracticeScreen.swift in Sources */,
 				F558053330C1B5C7003FBD95 /* CategoryModl.swift in Sources */,
+				F520F82930D6FB510035C6AF /* ReportType.swift in Sources */,
 				F5AAC9E62FBB474B003977CA /* PaystackVerifyResponse.swift in Sources */,
 				F5E144F92F7FEE2A00C10F3A /* JsonExtractor.swift in Sources */,
 				F585480F300BD82C00D0FDB3 /* DiscussionNoticeView.swift in Sources */,

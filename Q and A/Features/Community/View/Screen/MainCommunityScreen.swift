@@ -10,6 +10,7 @@ import SwiftUI
 struct MainCommunityScreen: View {
     
     @ObservedObject var navVm: MainNavViewModel
+    @StateObject  var viewModel: ForumPostViewModel = .init()
     
     
     var body: some View {
@@ -27,9 +28,9 @@ struct MainCommunityScreen: View {
             }, onForumCategoryClicked: {forumCategory in
                 
             }, onCreatePost: {
-                
+                moveToCreatePost(forumParent: nil, forumCategory: nil)
             }, onReportPost: {forumPost in
-                
+                navVm.navigate(route: .reportScreen(reportType: .post(forumPost.post.id)))
             }, onEditPost: {forumPost in
                 
             }
@@ -37,6 +38,24 @@ struct MainCommunityScreen: View {
             
         }.frame(maxWidth: .infinity, maxHeight: .infinity)
         .background(Color("post_bg"))
+        .sheet(isPresented: $viewModel.showLogin){
+               LoginScreen(
+                   onDismiss: {
+                       viewModel.showLogin = false
+                   }, onForgotpassword: {
+                       viewModel.showLogin = false
+                       navVm.navigate(route: .forgotPasswordScreen)
+                   }, onLoginSuccess: {userProfile in
+                       viewModel.showLogin = false
+                       showSuccessMessage(message: "Thanks \(userProfile.name)! You are now logged in", actionTitle: "Continue", showCancel: false){
+                           moveToCreatePost(forumParent: nil, forumCategory: nil)
+                       }
+                      
+                   },
+                   navVM: navVm
+                   
+               )
+           }
         .toolbar {
                 
                 // Title
@@ -48,6 +67,20 @@ struct MainCommunityScreen: View {
             }
         
        
+    }
+    
+    private func moveToCreatePost(forumParent: ForumParent?, forumCategory: ForumCategory?){
+        
+        if(UserSettings.isLoggedIn){
+            
+            navVm.navigate(route: .createPostScreen(forumParent: forumParent, forumCategory: forumCategory))
+            
+        }else{
+            showNoticeMessage(message:  "You must be logged in to proceed", actionTitle: "Login", showCancel: true){
+                viewModel.showLogin = true
+            }
+        }
+        
     }
     
     private func moveToComments(post: Post, showKeypad: Bool){

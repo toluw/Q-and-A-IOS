@@ -44,7 +44,7 @@ class CreatePostViewModel: ObservableObject {
     
     func createForumPost(){
         
-        let createForumPostBody = CreateForumPostBody(category_id: state.forumCategory?.id ?? "1", parent_id: state.forumParent?.id ?? "", email: UserSettings.email ?? "", content: state.content, title: state.title, expiry: state.expiry, link: state.link)
+        let createForumPostBody = CreateForumPostBody(category_id: state.forumCategory?.id ?? "1", parent_id: state.forumParent?.id ?? "", email: UserSettings.email ?? "", content: state.content, image: state.base64Image, title: state.title, expiry: state.expiry, link: state.link)
         
         state.showBlockedLoader = true
         

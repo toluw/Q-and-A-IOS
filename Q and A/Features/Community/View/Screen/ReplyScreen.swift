@@ -116,7 +116,14 @@ struct ReplyScreen: View {
                     
                    Spacer()
                     
-                    OptionBottomSheet(items: [EDIT,DELETE], onItemClicked: {option in
+                    let items: [String] = if((UserSettings.email ?? "") == viewModel.reply?.user.email){
+                        [REPORT,EDIT,DELETE]
+                    }  else{
+                        [REPORT]
+                    }
+                    
+                    
+                    OptionBottomSheet(items: items, onItemClicked: {option in
                         viewModel.state.showOptionSheet = false
                         if(option == EDIT){
                             viewModel.state.isEdit = true
@@ -128,6 +135,17 @@ struct ReplyScreen: View {
                         }else if(option == DELETE){
                             
                             deleteReply()
+                        }
+                        else if (option == REPORT){
+                            
+                            if let replyId = viewModel.reply?.id{
+                                
+                                navVm.navigate(route: .reportScreen(reportType: .reply(replyId)))
+                                
+                            }
+                            
+                            
+                            
                         }
                         
                         

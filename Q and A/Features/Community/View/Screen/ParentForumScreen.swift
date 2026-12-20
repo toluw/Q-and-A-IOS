@@ -11,6 +11,7 @@ struct ParentForumScreen: View {
     
     let forumParent: ForumParent
     @ObservedObject var navVm: MainNavViewModel
+    @StateObject  var viewModel: ForumPostViewModel = .init()
     
     
     
@@ -27,15 +28,33 @@ struct ParentForumScreen: View {
             }, onForumCategoryClicked: {forumCategory in
                 navVm.navigate(route: .forumCategoryScreen(forumParent: forumParent, forumCategory: forumCategory))
             }, onCreatePost: {
-                 
+                moveToCreatePost(forumParent: forumParent, forumCategory: nil)
             }, onReportPost: {forumPost in
-                
+                navVm.navigate(route: .reportScreen(reportType: .post(forumPost.post.id)))
             }, onEditPost: {forumPost in
                 
             }
             )
             
         }.frame(maxWidth: .infinity, maxHeight: .infinity)
+            .sheet(isPresented: $viewModel.showLogin){
+                   LoginScreen(
+                       onDismiss: {
+                           viewModel.showLogin = false
+                       }, onForgotpassword: {
+                           viewModel.showLogin = false
+                           navVm.navigate(route: .forgotPasswordScreen)
+                       }, onLoginSuccess: {userProfile in
+                           viewModel.showLogin = false
+                           showSuccessMessage(message: "Thanks \(userProfile.name)! You are now logged in", actionTitle: "Continue", showCancel: false){
+                               moveToCreatePost(forumParent: nil, forumCategory: nil)
+                           }
+                          
+                       },
+                       navVM: navVm
+                       
+                   )
+               }
         .background(Color("post_bg"))
         .toolbar {
                 
@@ -52,6 +71,20 @@ struct ParentForumScreen: View {
     
     private func moveToComments(post: Post, showKeypad: Bool){
         navVm.navigate(route: .commentScreen(post: post, postId: post.id, showKeyPad: showKeypad))
+    }
+    
+    private func moveToCreatePost(forumParent: ForumParent?, forumCategory: ForumCategory?){
+        
+        if(UserSettings.isLoggedIn){
+            
+            navVm.navigate(route: .createPostScreen(forumParent: forumParent, forumCategory: forumCategory))
+            
+        }else{
+            showNoticeMessage(message:  "You must be logged in to proceed", actionTitle: "Login", showCancel: true){
+                viewModel.showLogin = true
+            }
+        }
+        
     }
 }
 

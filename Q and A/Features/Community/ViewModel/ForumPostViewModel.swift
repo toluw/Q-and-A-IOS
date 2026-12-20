@@ -13,6 +13,7 @@ class ForumPostViewModel: ObservableObject{
     
     
     @Published var state = ForumPostState()
+    @Published var showLogin = false
     
     
     private let service: CommunityServiceProtocol

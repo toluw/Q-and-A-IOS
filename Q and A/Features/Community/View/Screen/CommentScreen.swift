@@ -130,7 +130,14 @@ struct CommentScreen: View {
                         
                        Spacer()
                         
-                        OptionBottomSheet(items: [EDIT,DELETE], onItemClicked: {option in
+                        let items: [String] = if((UserSettings.email ?? "") == viewModel.comment?.user.email){
+                            [REPORT,EDIT,DELETE]
+                        }  else{
+                            [REPORT]
+                        }
+                        
+                        
+                        OptionBottomSheet(items: items, onItemClicked: {option in
                             viewModel.state.showOptionSheet = false
                             if(option == EDIT){
                                 viewModel.state.isEdit = true
@@ -140,7 +147,16 @@ struct CommentScreen: View {
                             }else if(option == DELETE){
                                 
                                 deleteComment()
+                            }else if(option == REPORT){
+                                
+                                if let commentId  = viewModel.comment?.id{
+                                   
+                                    navVm.navigate(route: .reportScreen(reportType: .comment(commentId)))
+                                    
+                                }
+                                
                             }
+                            
                             
                             
                         })

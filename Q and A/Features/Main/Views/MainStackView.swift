@@ -180,6 +180,8 @@ struct MainStackView: View {
             
         case .createPostScreen(forumParent: let forumParent, forumCategory: let forumCategory):
             CreatePostScreen(forumParent: forumParent, forumCategory: forumCategory, navVm: navVM)
+        case .reportScreen(reportType: let reportType):
+            ReportScreen(reportType: reportType, navVm: navVM)
         }
         
     }

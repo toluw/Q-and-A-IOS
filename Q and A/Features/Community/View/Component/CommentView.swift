@@ -46,12 +46,12 @@ struct CommentView: View {
                     Spacer()
                     
                     
-                    if((UserSettings.email ?? "") == comment.user.email){
+                   
                         Button(action: onOptionClicked){
                             
                           Image("horizontal_menu")
                         }.buttonStyle(.plain)
-                    }
+                    
                     
                     
                 }.frame(maxWidth: .infinity)
