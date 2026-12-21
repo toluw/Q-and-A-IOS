@@ -19,11 +19,12 @@ struct ReportState: Equatable {
     var loadState: ReportLoadState = .loading
     var selectedOption: ReportOption? = nil
     var toastMessage: ToastData? = nil
-    var isSubmitting: Bool = false
+    var showBlockedLoader: Bool = false
+    var popBackStack: Bool = false
 
     var canProceed: Bool {
         if case .options = loadState {
-            return selectedOption != nil && !isSubmitting
+            return selectedOption != nil && !showBlockedLoader
         }
         return false
     }

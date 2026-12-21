@@ -410,6 +410,7 @@
 		F5C12EB92F72C5C7000861B6 /* MainVideoScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = F5C12EB82F72C5C7000861B6 /* MainVideoScreen.swift */; };
 		F5C12EBB2F72C625000861B6 /* MainBookScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = F5C12EBA2F72C625000861B6 /* MainBookScreen.swift */; };
 		F5C12EBD2F73CF77000861B6 /* MainTab.swift in Sources */ = {isa = PBXBuildFile; fileRef = F5C12EBC2F73CF77000861B6 /* MainTab.swift */; };
+		F5C4157C30D90315003A2065 /* CreateReportBody.swift in Sources */ = {isa = PBXBuildFile; fileRef = F5C4157B30D90315003A2065 /* CreateReportBody.swift */; };
 		F5C583DC30C6C3E6009CA3A4 /* ForumCategoryItemView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F5C583DB30C6C3E6009CA3A4 /* ForumCategoryItemView.swift */; };
 		F5C61BA42FD2EDE60090310A /* GoToQuestionBottomSheetView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F5C61BA32FD2EDE60090310A /* GoToQuestionBottomSheetView.swift */; };
 		F5C61BA62FD2EEC40090310A /* GoToQuestionViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = F5C61BA52FD2EEC30090310A /* GoToQuestionViewModel.swift */; };
@@ -770,7 +771,7 @@
 		F5A2D9D030D81E5600590FC3 /* InitiateReportBody.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InitiateReportBody.swift; sourceTree = "<group>"; };
 		F5A2D9D230D81E5700590FC3 /* InitiateReportResponse.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InitiateReportResponse.swift; sourceTree = "<group>"; };
 		F5A2D9D430D81E5800590FC3 /* ReportState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReportState.swift; sourceTree = "<group>"; };
-		F5A2D9D630D81E6500590FC3 /* ReportViewModel.swift */ = {isa = PBXFileReference; path = ReportViewModel.swift; sourceTree = "<group>"; };
+		F5A2D9D630D81E6500590FC3 /* ReportViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReportViewModel.swift; sourceTree = "<group>"; };
 		F5A32EBE2FAF4B3D001023A4 /* ExamCart.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExamCart.swift; sourceTree = "<group>"; };
 		F5A32EC12FAF4C43001023A4 /* ExamCartRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExamCartRepository.swift; sourceTree = "<group>"; };
 		F5A32EC32FAF5CCA001023A4 /* CbtCartScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CbtCartScreen.swift; sourceTree = "<group>"; };
@@ -901,6 +902,7 @@
 		F5C12EB82F72C5C7000861B6 /* MainVideoScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainVideoScreen.swift; sourceTree = "<group>"; };
 		F5C12EBA2F72C625000861B6 /* MainBookScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainBookScreen.swift; sourceTree = "<group>"; };
 		F5C12EBC2F73CF77000861B6 /* MainTab.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainTab.swift; sourceTree = "<group>"; };
+		F5C4157B30D90315003A2065 /* CreateReportBody.swift */ = {isa = PBXFileReference; path = CreateReportBody.swift; sourceTree = "<group>"; };
 		F5C583DB30C6C3E6009CA3A4 /* ForumCategoryItemView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ForumCategoryItemView.swift; sourceTree = "<group>"; };
 		F5C61BA32FD2EDE60090310A /* GoToQuestionBottomSheetView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GoToQuestionBottomSheetView.swift; sourceTree = "<group>"; };
 		F5C61BA52FD2EEC30090310A /* GoToQuestionViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GoToQuestionViewModel.swift; sourceTree = "<group>"; };
@@ -1148,6 +1150,7 @@
 				F5A2D9D030D81E5600590FC3 /* InitiateReportBody.swift */,
 				F5A2D9D230D81E5700590FC3 /* InitiateReportResponse.swift */,
 				F5A2D9D430D81E5800590FC3 /* ReportState.swift */,
+				F5C4157B30D90315003A2065 /* CreateReportBody.swift */,
 			);
 			path = Model;
 			sourceTree = "<group>";
@@ -2152,6 +2155,7 @@
 				F54578DF2FC9892D008FF056 /* ExamQuestionsResponse.swift in Sources */,
 				F5A8CDBC2FF40B7900D3084C /* PracticeScreenViewModel.swift in Sources */,
 				F5D4955A3084DAE600A832BF /* PostBundleTransactionBody.swift in Sources */,
+				F5C4157C30D90315003A2065 /* CreateReportBody.swift in Sources */,
 				F529E88F2FE29753007C3494 /* CustomTabBar.swift in Sources */,
 				F5A13C6F2F8E595F00B1B22F /* ExamCatScreen.swift in Sources */,
 				F5AAC9E02FBA6E82003977CA /* PaystackPaymentState.swift in Sources */,

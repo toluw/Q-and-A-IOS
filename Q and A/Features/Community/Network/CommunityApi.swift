@@ -58,6 +58,7 @@ enum CommunityApi{
     case likeReply(likeReplyBody: LikeReplyBody)
     
     case initiateReport(initiateReportBody: InitiateReportBody)
+    case createReport(createReportBody: CreateReportBody)
     
     
     
@@ -125,6 +126,8 @@ extension CommunityApi: TargetType{
             return "v2/get_comment_by_id.php"
         case .initiateReport:
             return "v2/init_report.php"
+        case .createReport:
+            return "v2/create_report.php"
         }
     }
     
@@ -178,6 +181,8 @@ extension CommunityApi: TargetType{
         case .getCommentById:
             .get
         case .initiateReport:
+            .post
+        case .createReport:
             .post
         }
     }
@@ -376,6 +381,8 @@ extension CommunityApi: TargetType{
             return .requestJSONEncodable(likeReplyBody)
         case .initiateReport(initiateReportBody: let initiateReportBody):
             return .requestJSONEncodable(initiateReportBody)
+        case .createReport(createReportBody: let createReportBody):
+            return .requestJSONEncodable(createReportBody)
        
         }
     }

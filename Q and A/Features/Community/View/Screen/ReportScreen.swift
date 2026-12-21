@@ -31,6 +31,16 @@ struct ReportScreen: View {
                 .ignoresSafeArea()
 
             content
+
+            if viewModel.state.showBlockedLoader {
+                Color.black.opacity(0.4)
+                    .ignoresSafeArea()
+
+                ProgressView()
+                    .padding()
+                    .background(Color.white)
+                    .cornerRadius(10)
+            }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .toolbar {
@@ -42,6 +52,11 @@ struct ReportScreen: View {
         .toastBanner(toast: $viewModel.state.toastMessage)
         .onAppear {
             viewModel.initiateReportIfNeeded()
+        }
+        .onCompatibleChange(of: viewModel.state.popBackStack) { _, shouldPop in
+            if shouldPop {
+                navVm.pop()
+            }
         }
     }
 
