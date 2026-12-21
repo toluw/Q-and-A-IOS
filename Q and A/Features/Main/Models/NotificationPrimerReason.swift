@@ -15,6 +15,7 @@ enum NotificationPrimerReason: String, Identifiable {
     case newPost
     case newComment
     case portal
+    case community
 
     var id: String { rawValue }
 
@@ -26,6 +27,8 @@ enum NotificationPrimerReason: String, Identifiable {
             return "Get notified about replies"
         case .portal:
             return "Get notified about earnings"
+        case .community:
+            return "Get notified about community updates"
         }
     }
 
@@ -37,6 +40,8 @@ enum NotificationPrimerReason: String, Identifiable {
             return "Turn on notifications to know as soon as someone replies to your comment."
         case .portal:
             return "Turn on notifications to know as soon as you receive a new payment."
+        case .community:
+            return "Turn on notifications to stay updated on new posts, discussions, and replies in the community."
         }
     }
 

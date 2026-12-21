@@ -33,6 +33,8 @@ struct MainCommunityScreen: View {
                 navVm.navigate(route: .reportScreen(reportType: .post(forumPost.post.id)))
             }, onEditPost: {forumPost in
                 
+            }, onPostsLoaded: {
+                NotificationManager.shared.presentPrimerIfNeeded(for: .community)
             }
             )
             

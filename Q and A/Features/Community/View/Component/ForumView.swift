@@ -18,6 +18,7 @@ struct ForumView: View {
     let onCreatePost: () -> Void
     let onReportPost: (ForumPost) -> Void
     let onEditPost: (ForumPost) -> Void
+    var onPostsLoaded: (() -> Void)? = nil
     
     
     
@@ -82,7 +83,7 @@ struct ForumView: View {
                     if let forumPost = viewModel.forumPost{
                         
                         let items: [String] = if((UserSettings.email ?? "") == forumPost.post.user.email){
-                            [REPORT,EDIT,DELETE]
+                            [EDIT,DELETE]
                         }  else{
                             [REPORT]
                         }
@@ -121,6 +122,11 @@ struct ForumView: View {
             }
             .onAppear{
                 viewModel.getCategories(forumArg: forumArg)
+            }
+            .onCompatibleChange(of: viewModel.state.hasLoadedPosts) { _, hasLoaded in
+                if hasLoaded {
+                    onPostsLoaded?()
+                }
             }
             .toastBanner(toast: $viewModel.state.responseMessage)
             

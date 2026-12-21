@@ -87,7 +87,7 @@ struct CbtPostScreen: View {
                    Spacer()
                     
                     let items: [String] = if((UserSettings.email ?? "") == viewModel.post?.user.email){
-                        [REPORT,EDIT,DELETE]
+                        [EDIT,DELETE]
                     }  else{
                         [REPORT]
                     }

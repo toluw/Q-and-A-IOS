@@ -22,6 +22,7 @@ struct ForumPostState{
 
        // Initial load / pull-to-refresh
        var isLoading: Bool = false
+       var hasLoadedPosts: Bool = false
        var errorMessage: String? = nil
        
        var isEdit: Bool = false

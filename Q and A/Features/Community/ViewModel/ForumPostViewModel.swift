@@ -107,6 +107,9 @@ class ForumPostViewModel: ObservableObject{
             
             state.isLoading = false
             state.isLoadingMore = false
+            if !isLoadMore {
+                state.hasLoadedPosts = true
+            }
             
         } catch {
             if isLoadMore {
