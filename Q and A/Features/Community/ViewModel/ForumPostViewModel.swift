@@ -79,6 +79,7 @@ class ForumPostViewModel: ObservableObject{
         } else {
             state.isLoading = true
             state.errorMessage = nil
+            state.loadMoreErrorMessage = nil
         }
         
         do {

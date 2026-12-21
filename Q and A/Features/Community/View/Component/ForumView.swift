@@ -25,38 +25,38 @@ struct ForumView: View {
     var body: some View {
         ZStack{
             
-            VStack{
-                
-                ScrollView {
-                    LazyVStack(spacing: 15) {
+            ScrollView {
+                LazyVStack(spacing: 15) {
+                    
+                    if(!viewModel.state.forumParentList.isEmpty){
                         
-                        if(!viewModel.state.forumParentList.isEmpty){
-                            
-                            ForumParentView(data: viewModel.state.forumParentList, onItemClicked: onForumParentClicked)
-                            
-                        }else if(!viewModel.state.forumCategoryList.isEmpty){
-                            ForumCategoryView(data: viewModel.state.forumCategoryList, onItemClicked: onForumCategoryClicked)
-                        }
+                        ForumParentView(data: viewModel.state.forumParentList, onItemClicked: onForumParentClicked)
                         
-                        Rectangle()
-                            .fill(Color(hex: "#C4C4C4"))
-                            .frame(maxWidth: .infinity)
-                            .frame(height: 1)
-                            .padding(.top, 6)
-                        
-                        PrimaryButton(buttonText: "Create Post", action: onCreatePost)
-                            .padding(.top, 29)
-                            .padding(.horizontal, 16)
-
-                        content
+                    }else if(!viewModel.state.forumCategoryList.isEmpty){
+                        ForumCategoryView(data: viewModel.state.forumCategoryList, onItemClicked: onForumCategoryClicked)
                     }
-                    .padding(.top, 16)
+                    
+                    Rectangle()
+                        .fill(Color(hex: "#C4C4C4"))
+                        .frame(maxWidth: .infinity)
+                        .frame(height: 1)
+                        .padding(.top, 6)
+                    
+                    PrimaryButton(buttonText: "Create Post", action: onCreatePost)
+                        .padding(.top, 29)
+                        .padding(.horizontal, 16)
+
+                    content
                 }
-                
-                Spacer()
-                
-            }.frame(maxWidth: .infinity)
-             .padding(.top, 2)
+                .padding(.top, 18)
+            }
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .refreshable {
+                await Task {
+                    viewModel.getCategories(forumArg: forumArg)
+                    await viewModel.refresh(forumArg: forumArg, buyerEmail: UserSettings.email ?? "")
+                }.value
+            }
             
             if(viewModel.state.showBlockedLoader){
                 Color.black.opacity(0.4)
@@ -116,9 +116,6 @@ struct ForumView: View {
             
         }.frame(maxWidth: .infinity, maxHeight: .infinity)
         .background(Color("post_bg"))
-            .refreshable {
-                await viewModel.refresh(forumArg: forumArg, buyerEmail: UserSettings.email ?? "")
-            }
             .task {
                 await viewModel.loadInitial(forumArg: forumArg, buyerEmail: UserSettings.email ?? "")
             }
