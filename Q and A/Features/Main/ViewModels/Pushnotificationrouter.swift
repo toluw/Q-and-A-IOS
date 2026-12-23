@@ -57,6 +57,8 @@ final class PushNotificationRouter: ObservableObject {
             pendingDestination = .earningsAgencyScreen
         case "portal":
             pendingDestination = .portalScreen
+        case "announce":
+            pendingDestination = .mainCommunityScreen
         default:
             pendingDestination = .none
         }

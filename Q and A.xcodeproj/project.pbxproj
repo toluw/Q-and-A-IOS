@@ -52,6 +52,10 @@
 		F520F82930D6FB510035C6AF /* ReportType.swift in Sources */ = {isa = PBXBuildFile; fileRef = F520F82830D6FB510035C6AF /* ReportType.swift */; };
 		F522B2923024ACBF008F4D3A /* LikeCommentBody.swift in Sources */ = {isa = PBXBuildFile; fileRef = F522B2913024ACBF008F4D3A /* LikeCommentBody.swift */; };
 		F522B2943024AFED008F4D3A /* SinglePostResponse.swift in Sources */ = {isa = PBXBuildFile; fileRef = F522B2933024AFED008F4D3A /* SinglePostResponse.swift */; };
+		F52329E330DBBE3200A5EA4A /* EditPostScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = F52329E230DBBE3200A5EA4A /* EditPostScreen.swift */; };
+		F52329E530DBC0EA00A5EA4A /* UpdateForumPostBody.swift in Sources */ = {isa = PBXBuildFile; fileRef = F52329E430DBC0EA00A5EA4A /* UpdateForumPostBody.swift */; };
+		F52329E730DBC3D500A5EA4A /* EditPostState.swift in Sources */ = {isa = PBXBuildFile; fileRef = F52329E630DBC3D500A5EA4A /* EditPostState.swift */; };
+		F52329E930DBC3DF00A5EA4A /* EditPostViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = F52329E830DBC3DF00A5EA4A /* EditPostViewModel.swift */; };
 		F5239DFD3046EA5300DC1997 /* NotificationManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = F5239DFC3046EA5200DC1997 /* NotificationManager.swift */; };
 		F5239DFF3046F25300DC1997 /* Pushnotificationrouter.swift in Sources */ = {isa = PBXBuildFile; fileRef = F5239DFE3046F25300DC1997 /* Pushnotificationrouter.swift */; };
 		F5239E023046F58300DC1997 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = F5239E013046F58300DC1997 /* AppDelegate.swift */; };
@@ -560,6 +564,10 @@
 		F520F82830D6FB510035C6AF /* ReportType.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReportType.swift; sourceTree = "<group>"; };
 		F522B2913024ACBF008F4D3A /* LikeCommentBody.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LikeCommentBody.swift; sourceTree = "<group>"; };
 		F522B2933024AFED008F4D3A /* SinglePostResponse.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SinglePostResponse.swift; sourceTree = "<group>"; };
+		F52329E230DBBE3200A5EA4A /* EditPostScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditPostScreen.swift; sourceTree = "<group>"; };
+		F52329E430DBC0EA00A5EA4A /* UpdateForumPostBody.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UpdateForumPostBody.swift; sourceTree = "<group>"; };
+		F52329E630DBC3D500A5EA4A /* EditPostState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditPostState.swift; sourceTree = "<group>"; };
+		F52329E830DBC3DF00A5EA4A /* EditPostViewModel.swift */ = {isa = PBXFileReference; path = EditPostViewModel.swift; sourceTree = "<group>"; };
 		F5239DFC3046EA5200DC1997 /* NotificationManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationManager.swift; sourceTree = "<group>"; };
 		F5239DFE3046F25300DC1997 /* Pushnotificationrouter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Pushnotificationrouter.swift; sourceTree = "<group>"; };
 		F5239E013046F58300DC1997 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
@@ -902,7 +910,7 @@
 		F5C12EB82F72C5C7000861B6 /* MainVideoScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainVideoScreen.swift; sourceTree = "<group>"; };
 		F5C12EBA2F72C625000861B6 /* MainBookScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainBookScreen.swift; sourceTree = "<group>"; };
 		F5C12EBC2F73CF77000861B6 /* MainTab.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainTab.swift; sourceTree = "<group>"; };
-		F5C4157B30D90315003A2065 /* CreateReportBody.swift */ = {isa = PBXFileReference; path = CreateReportBody.swift; sourceTree = "<group>"; };
+		F5C4157B30D90315003A2065 /* CreateReportBody.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CreateReportBody.swift; sourceTree = "<group>"; };
 		F5C583DB30C6C3E6009CA3A4 /* ForumCategoryItemView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ForumCategoryItemView.swift; sourceTree = "<group>"; };
 		F5C61BA32FD2EDE60090310A /* GoToQuestionBottomSheetView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GoToQuestionBottomSheetView.swift; sourceTree = "<group>"; };
 		F5C61BA52FD2EEC30090310A /* GoToQuestionViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GoToQuestionViewModel.swift; sourceTree = "<group>"; };
@@ -1151,6 +1159,8 @@
 				F5A2D9D230D81E5700590FC3 /* InitiateReportResponse.swift */,
 				F5A2D9D430D81E5800590FC3 /* ReportState.swift */,
 				F5C4157B30D90315003A2065 /* CreateReportBody.swift */,
+				F52329E430DBC0EA00A5EA4A /* UpdateForumPostBody.swift */,
+				F52329E630DBC3D500A5EA4A /* EditPostState.swift */,
 			);
 			path = Model;
 			sourceTree = "<group>";
@@ -1175,6 +1185,7 @@
 				F55FE10C30CFFFE300DFB2DB /* ForumParentSheetViewModel.swift */,
 				F55FE11630D02AEA00DFB2DB /* ForumCategorySheetViewModel.swift */,
 				F5A2D9D630D81E6500590FC3 /* ReportViewModel.swift */,
+				F52329E830DBC3DF00A5EA4A /* EditPostViewModel.swift */,
 			);
 			path = ViewModel;
 			sourceTree = "<group>";
@@ -1767,6 +1778,7 @@
 				F5F44B6030C96E6D00A5E08F /* CategoryForumScreen.swift */,
 				F57B3CFB30CD6F8000C705F1 /* CreatePostScreen.swift */,
 				F520F82630D6F6760035C6AF /* ReportScreen.swift */,
+				F52329E230DBBE3200A5EA4A /* EditPostScreen.swift */,
 			);
 			path = Screen;
 			sourceTree = "<group>";
@@ -2100,6 +2112,7 @@
 				F535C2EF302DF0AC0055E168 /* SocialLoginResponse.swift in Sources */,
 				F5FEC41C2F8D012F004C8D53 /* MainCbtViewModel.swift in Sources */,
 				F558053130C1B2F4003FBD95 /* ForumArg.swift in Sources */,
+				F52329E930DBC3DF00A5EA4A /* EditPostViewModel.swift in Sources */,
 				F54579012FCF14D1008FF056 /* ExamNavView.swift in Sources */,
 				F5681D9930C7033E00569844 /* ForumPostState.swift in Sources */,
 				F529E88B2FE19150007C3494 /* ReviewExamScreen.swift in Sources */,
@@ -2182,6 +2195,7 @@
 				F5BF8FF72FD16F8900C55E68 /* GoToQuestionItemView.swift in Sources */,
 				F5A5A65B3038624900A64FC6 /* ItemsLoadState.swift in Sources */,
 				F5ED7B0E308632330096286A /* EarningsAgencyScreen.swift in Sources */,
+				F52329E530DBC0EA00A5EA4A /* UpdateForumPostBody.swift in Sources */,
 				AB0290000000000000000006 /* EarningsAgencyDetailsScreen.swift in Sources */,
 				F59D32882F90E3030045C4AA /* CatItemView.swift in Sources */,
 				F5B101012FD5D9C500B924EF /* MultipleResultScreen.swift in Sources */,
@@ -2197,6 +2211,7 @@
 				F577822B3080ECE300FE66C6 /* Offer.swift in Sources */,
 				F58360903082276500F90526 /* BundleBottomSheetView.swift in Sources */,
 				F5C12EA12F72A491000861B6 /* OnboardingNavigatorView.swift in Sources */,
+				F52329E730DBC3D500A5EA4A /* EditPostState.swift in Sources */,
 				F5922BB73082CE5100B113E4 /* ValidateCodeBody.swift in Sources */,
 				F5A716C42FFE94A60046D33E /* PDFKitView.swift in Sources */,
 				F59645912FA7C0590052C9A4 /* ExamResult.swift in Sources */,
@@ -2446,6 +2461,7 @@
 				F53268DF2FC5C1860016CD4F /* PremExam.swift in Sources */,
 				F58CE9AE3029D39100D1722B /* ReplyViewModel.swift in Sources */,
 				F597D4FA30AA0A75001EB499 /* CommunityNotificationResponse.swift in Sources */,
+				F52329E330DBBE3200A5EA4A /* EditPostScreen.swift in Sources */,
 				F5568EE52FFD32BC00C72A55 /* Color.swift in Sources */,
 				F56A46442F79610600B3D2FC /* ProfileImageView.swift in Sources */,
 				F5A716C62FFF98FD0046D33E /* PdfReaderScreen.swift in Sources */,

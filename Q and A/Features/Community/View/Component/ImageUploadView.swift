@@ -11,6 +11,7 @@ import UIKit
 struct ImageUploadView: View {
     @Binding var image: UIImage?
     @Binding var convertingImage: Bool
+    let imageUrl: String?
     let buttonTitle: String
     let onUpload: () -> Void
 
@@ -21,11 +22,13 @@ struct ImageUploadView: View {
     init(
         image: Binding<UIImage?>,
         convertingImage: Binding<Bool> = .constant(false),
+        imageUrl: String? = nil,
         buttonTitle: String = "Upload",
         onUpload: @escaping () -> Void
     ) {
         self._image = image
         self._convertingImage = convertingImage
+        self.imageUrl = imageUrl
         self.buttonTitle = buttonTitle
         self.onUpload = onUpload
     }
@@ -43,6 +46,17 @@ struct ImageUploadView: View {
                             .resizable()
                             .scaledToFill()
                             .frame(maxWidth: .infinity, maxHeight: .infinity)
+                    } else if let urlString = imageUrl,
+                              !urlString.isEmpty,
+                              let url = URL(string: urlString) {
+                        AsyncImage(url: url) { phase in
+                            if case .success(let remoteImage) = phase {
+                                remoteImage
+                                    .resizable()
+                                    .scaledToFill()
+                                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                            }
+                        }
                     }
                 }
                 .clipShape(RoundedRectangle(cornerRadius: 8))

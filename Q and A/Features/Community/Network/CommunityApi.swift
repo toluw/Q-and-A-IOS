@@ -42,6 +42,8 @@ enum CommunityApi{
     
     case updatePost(updatePostBody: UpdatePostBody)
     
+    case updateForumPost(updateForumPostBody: UpdateForumPostBody)
+    
     
     case createComment(createCommentBody: CreateCommentBody)
     
@@ -100,6 +102,8 @@ extension CommunityApi: TargetType{
             return "v2/create_forum_post.php"
         case .updatePost:
             return "v2/update_cbt_post.php"
+        case .updateForumPost:
+            return "v2/update_cbt_post.php"
         case .getComment:
             return "v2/get_cbt_comment.php"
         case .createComment:
@@ -155,6 +159,8 @@ extension CommunityApi: TargetType{
         case .createForumPost:
             .post
         case .updatePost:
+            .post
+        case .updateForumPost:
             .post
         case .getComment:
             .get
@@ -360,6 +366,8 @@ extension CommunityApi: TargetType{
             return .requestJSONEncodable(createForumPostBody)
         case .updatePost(updatePostBody: let updatePostBody):
             return .requestJSONEncodable(updatePostBody)
+        case .updateForumPost(updateForumPostBody: let updateForumPostBody):
+            return .requestJSONEncodable(updateForumPostBody)
         
         case .createComment(createCommentBody: let createCommentBody):
             return .requestJSONEncodable(createCommentBody)

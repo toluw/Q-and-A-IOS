@@ -32,7 +32,7 @@ struct ParentForumScreen: View {
             }, onReportPost: {forumPost in
                 navVm.navigate(route: .reportScreen(reportType: .post(forumPost.post.id)))
             }, onEditPost: {forumPost in
-                
+                navVm.navigate(route: .editPostScreen(post: forumPost.post))
             }
             )
             

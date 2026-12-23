@@ -32,7 +32,7 @@ struct MainCommunityScreen: View {
             }, onReportPost: {forumPost in
                 navVm.navigate(route: .reportScreen(reportType: .post(forumPost.post.id)))
             }, onEditPost: {forumPost in
-                
+                navVm.navigate(route: .editPostScreen(post: forumPost.post))
             }, onPostsLoaded: {
                 NotificationManager.shared.presentPrimerIfNeeded(for: .community)
             }

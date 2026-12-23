@@ -182,6 +182,8 @@ struct MainStackView: View {
             CreatePostScreen(forumParent: forumParent, forumCategory: forumCategory, navVm: navVM)
         case .reportScreen(reportType: let reportType):
             ReportScreen(reportType: reportType, navVm: navVM)
+        case .editPostScreen(post: let post):
+            EditPostScreen(post: post, navVm: navVM)
         }
         
     }
