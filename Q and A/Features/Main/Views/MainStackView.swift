@@ -184,6 +184,12 @@ struct MainStackView: View {
             ReportScreen(reportType: reportType, navVm: navVM)
         case .editPostScreen(post: let post):
             EditPostScreen(post: post, navVm: navVM)
+        case .profileScreen:
+            ProfileScreen(navVm: navVM)
+        case .editCommentScreen(comment: let comment):
+            EditCommentScreen(comment: comment, navVm: navVM)
+        case .editReply(reply: let reply):
+            EditReplyScreen(reply: reply, navVm: navVM)
         }
         
     }

@@ -59,16 +59,28 @@ struct MainCommunityScreen: View {
                )
            }
         .toolbar {
-                
-                // Title
-                ToolbarItem(placement: .principal) {
-                    Text("Community").font(AppFont.regular(18))
-                }
-                
-                
+            // Title
+            ToolbarItem(placement: .principal) {
+                Text("Community").font(AppFont.regular(18))
             }
+
+            // Trailing Profile Image
+            ToolbarItem(placement: .navigationBarTrailing) {
+                if UserSettings.isLoggedIn {
+                    Button(action: onProfileClicked) {
+                        ForumProfileImageView(imageUrl: UserSettings.profileImage)
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityLabel("Profile")
+                }
+            }
+        }
         
        
+    }
+
+    private func onProfileClicked() {
+        navVm.navigate(route: .profileScreen)
     }
     
     private func moveToCreatePost(forumParent: ForumParent?, forumCategory: ForumCategory?){

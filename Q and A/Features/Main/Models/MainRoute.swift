@@ -59,4 +59,7 @@ enum MainRoute: Hashable{
     case createPostScreen(forumParent: ForumParent?, forumCategory: ForumCategory?)
     case reportScreen(reportType: ReportType)
     case editPostScreen(post: Post)
+    case profileScreen
+    case editCommentScreen(comment: Comment)
+    case editReply(reply: Reply)
 }

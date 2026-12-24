@@ -29,7 +29,11 @@ enum CommunityApi{
     
     case getComment(postId: String, buyerEmail: String, page: String, pageSize: String = String(PAGE_SIZE))
     
+    case getAllComment(buyerEmail: String, page: String, mine: String = "1", pageSize: String = String(PAGE_SIZE))
+    
     case getReply(commentId: String, buyerEmail: String, page: String, pageSize: String = String(PAGE_SIZE))
+    
+    case getAllReply(buyerEmail: String, page: String, mine: String = "1", pageSize: String = String(PAGE_SIZE))
     
     case likePost(postBody: PostBody)
     
@@ -106,6 +110,8 @@ extension CommunityApi: TargetType{
             return "v2/update_cbt_post.php"
         case .getComment:
             return "v2/get_cbt_comment.php"
+        case .getAllComment:
+            return "v2/get_all_comment.php"
         case .createComment:
            return "v2/create_cbt_comment.php"
         case .updateComment:
@@ -118,6 +124,8 @@ extension CommunityApi: TargetType{
             return "v2/get_post_by_id.php"
         case .getReply:
             return "v2/get_cbt_reply.php"
+        case .getAllReply:
+            return "v2/get_all_reply.php"
         case .createReply:
            return "v2/create_cbt_reply.php"
         case .updateReply:
@@ -164,6 +172,8 @@ extension CommunityApi: TargetType{
             .post
         case .getComment:
             .get
+        case .getAllComment:
+            .get
         case .createComment:
             .post
         case .updateComment:
@@ -175,6 +185,8 @@ extension CommunityApi: TargetType{
         case .getPostById:
             .get
         case .getReply:
+            .get
+        case .getAllReply:
             .get
         case .createReply:
                 .post
@@ -339,6 +351,20 @@ extension CommunityApi: TargetType{
                 
             }
             
+        case .getAllReply(buyerEmail: let buyerEmail, page: let page, mine: let mine, pageSize: let pageSize):
+            do {
+                var params: [String: Any] = [:]
+                params.addOptional(key: "buyer_email", value: buyerEmail)
+                params.addOptional(key: "page", value: page)
+                params.addOptional(key: "mine", value: mine)
+                params.addOptional(key: "page_size", value: pageSize)
+                
+                return .requestParameters(
+                    parameters: params,
+                    encoding: URLEncoding.queryString
+                )
+            }
+            
         case .getComment(postId: let postId, buyerEmail: let buyerEmail, page: let page, pageSize: let pageSize):
             do {
                 
@@ -354,6 +380,20 @@ extension CommunityApi: TargetType{
                     encoding: URLEncoding.queryString
                 )
                 
+            }
+            
+        case .getAllComment(buyerEmail: let buyerEmail, page: let page, mine: let mine, pageSize: let pageSize):
+            do {
+                var params: [String: Any] = [:]
+                params.addOptional(key: "buyer_email", value: buyerEmail)
+                params.addOptional(key: "page", value: page)
+                params.addOptional(key: "mine", value: mine)
+                params.addOptional(key: "page_size", value: pageSize)
+                
+                return .requestParameters(
+                    parameters: params,
+                    encoding: URLEncoding.queryString
+                )
             }
             
         case .likePost(postBody: let postBody):

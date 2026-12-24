@@ -18,7 +18,9 @@ protocol CommunityServiceProtocol{
     func getPostById(id: String, buyerEmail: String) async throws -> SinglePostResponse
     func getCommentById(id: String, buyerEmail: String) async throws -> SingleCommentResponse
     func getComment(postId: String, buyerEmail: String, page: String) async throws -> ForumCommentResponse
+    func getAllComment(buyerEmail: String, page: String, mine: String) async throws -> ForumCommentResponse
     func getReply(commentId: String, buyerEmail: String, page: String) async throws -> ForumReplyResponse
+    func getAllReply(buyerEmail: String, page: String, mine: String) async throws -> ForumReplyResponse
     func likePost(postBody: PostBody) async throws -> GeneralResponse
     func deletePost(deletePostBody: DeletePostBody) async throws -> GeneralResponse
     func createPost(createPostBody: CreatePostBody) async throws -> GeneralResponse
@@ -41,6 +43,14 @@ protocol CommunityServiceProtocol{
 extension CommunityServiceProtocol {
     func getDefaultPost(buyerEmail: String, page: String) async throws -> ForumPostResponse {
         return try await getDefaultPost(buyerEmail: buyerEmail, page: page, mine: "0")
+    }
+    
+    func getAllComment(buyerEmail: String, page: String) async throws -> ForumCommentResponse {
+        return try await getAllComment(buyerEmail: buyerEmail, page: page, mine: "1")
+    }
+    
+    func getAllReply(buyerEmail: String, page: String) async throws -> ForumReplyResponse {
+        return try await getAllReply(buyerEmail: buyerEmail, page: page, mine: "1")
     }
 }
 
@@ -317,13 +327,31 @@ final class CommunityService: CommunityServiceProtocol{
         
     }
     
-    
+    func getAllComment(buyerEmail: String, page: String, mine: String) async throws -> ForumCommentResponse {
+        return try await apiClient.request(
+            .getAllComment(buyerEmail: buyerEmail, page: page, mine: mine, pageSize: String(PAGE_SIZE)),
+            responseType: ForumCommentResponse.self,
+            errorParser: { data in
+                data.jsonString(forKey: "message") ?? "An error occured"
+            }
+        )
+    }
     
     func getReply(commentId: String, buyerEmail: String, page: String) async throws -> ForumReplyResponse {
         return try await apiClient.request(
             .getReply(commentId: commentId, buyerEmail: buyerEmail, page: page, pageSize: String(PAGE_SIZE)),
             responseType: ForumReplyResponse.self,
             errorParser: {data in
+                data.jsonString(forKey: "message") ?? "An error occured"
+            }
+        )
+    }
+    
+    func getAllReply(buyerEmail: String, page: String, mine: String) async throws -> ForumReplyResponse {
+        return try await apiClient.request(
+            .getAllReply(buyerEmail: buyerEmail, page: page, mine: mine, pageSize: String(PAGE_SIZE)),
+            responseType: ForumReplyResponse.self,
+            errorParser: { data in
                 data.jsonString(forKey: "message") ?? "An error occured"
             }
         )

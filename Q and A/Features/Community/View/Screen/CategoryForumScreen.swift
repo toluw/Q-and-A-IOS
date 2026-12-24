@@ -61,6 +61,18 @@ struct CategoryForumScreen: View {
                 ToolbarItem(placement: .principal) {
                     Text(forumCategory.content).font(AppFont.regular(18))
                 }
+            
+            
+            // Trailing Profile Image
+            ToolbarItem(placement: .navigationBarTrailing) {
+                if UserSettings.isLoggedIn {
+                    Button(action: onProfileClicked) {
+                        ForumProfileImageView(imageUrl: UserSettings.profileImage)
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityLabel("Profile")
+                }
+            }
                 
                 
             }
@@ -68,6 +80,10 @@ struct CategoryForumScreen: View {
     
     private func moveToComments(post: Post, showKeypad: Bool){
         navVm.navigate(route: .commentScreen(post: post, postId: post.id, showKeyPad: showKeypad))
+    }
+    
+    private func onProfileClicked() {
+        navVm.navigate(route: .profileScreen)
     }
     
     private func moveToCreatePost(forumParent: ForumParent?, forumCategory: ForumCategory?){

@@ -62,10 +62,25 @@ struct ParentForumScreen: View {
                 ToolbarItem(placement: .principal) {
                     Text(forumParent.content).font(AppFont.regular(18))
                 }
+            
+            // Trailing Profile Image
+            ToolbarItem(placement: .navigationBarTrailing) {
+                if UserSettings.isLoggedIn {
+                    Button(action: onProfileClicked) {
+                        ForumProfileImageView(imageUrl: UserSettings.profileImage)
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityLabel("Profile")
+                }
+            }
                 
                 
             }
         
+    }
+    
+    private func onProfileClicked() {
+        navVm.navigate(route: .profileScreen)
     }
     
     
