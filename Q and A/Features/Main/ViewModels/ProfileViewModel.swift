@@ -6,6 +6,7 @@
 //
 
 import Foundation
+import UIKit
 
 enum ProfileTab: Int, CaseIterable, Identifiable {
     case posts
@@ -50,17 +51,42 @@ final class ProfileViewModel: ObservableObject {
     @Published var commentState = CommentState()
     @Published var replyState = ReplyState()
 
+    @Published var isRefreshing = false
     @Published var showBlockedLoader = false
     @Published var responseMessage: ToastData? = nil
     @Published var activeOptionSheet: ProfileOptionTarget? = nil
 
+    @Published var profileImageUrl: String? = UserSettings.profileImage
+    @Published var updatedProfileImage: UIImage? = nil
+    @Published var showImageSourcePicker = false
+    @Published var showImagePicker = false
+    @Published var imagePickerSourceType: UIImagePickerController.SourceType = .photoLibrary
+    @Published var pendingProfileImage: UIImage? = nil
+    @Published var pendingProfileImageBase64: String? = nil
+    @Published var isConvertingImage = false
+
+    var isShowingSaveImageState: Bool {
+        pendingProfileImage != nil
+    }
+
+    var canSaveProfileImage: Bool {
+        pendingProfileImage != nil && pendingProfileImageBase64 != nil && !isConvertingImage && !showBlockedLoader
+    }
+
     private let service: CommunityServiceProtocol
+    private let mainService: MainServiceProtocol
     private var hasLoadedPostsOnce = false
     private var hasLoadedCommentsOnce = false
     private var hasLoadedRepliesOnce = false
+    private var activeRefreshTask: Task<Void, Never>?
+    private var imageConversionTask: Task<Void, Never>?
 
-    init(service: CommunityServiceProtocol = CommunityService()) {
+    init(
+        service: CommunityServiceProtocol = CommunityService(),
+        mainService: MainServiceProtocol = MainService()
+    ) {
         self.service = service
+        self.mainService = mainService
     }
 
     // MARK: - Tab Coordination
@@ -87,10 +113,57 @@ final class ProfileViewModel: ObservableObject {
         }
     }
 
+    /// Pull-to-refresh handler that refreshes Posts, Comments, and Replies concurrently.
+    func refreshAll(buyerEmail: String, activeTab: ProfileTab? = nil) async {
+        if let existingTask = activeRefreshTask {
+            await existingTask.value
+            return
+        }
+
+        let task = Task { [weak self] in
+            guard let self else { return }
+            self.isRefreshing = true
+            defer {
+                self.isRefreshing = false
+                self.activeRefreshTask = nil
+            }
+
+            async let postsError = self.fetchPosts(buyerEmail: buyerEmail, page: 1, isRefresh: true)
+            async let commentsError = self.fetchComments(buyerEmail: buyerEmail, page: 1, isRefresh: true)
+            async let repliesError = self.fetchReplies(buyerEmail: buyerEmail, page: 1, isRefresh: true)
+
+            let (postErr, commentErr, replyErr) = await (postsError, commentsError, repliesError)
+
+            if let activeTab {
+                let activeError: String?
+                let activeHasItems: Bool
+
+                switch activeTab {
+                case .posts:
+                    activeError = postErr
+                    activeHasItems = !self.postState.items.isEmpty
+                case .comments:
+                    activeError = commentErr
+                    activeHasItems = !self.commentState.items.isEmpty
+                case .replies:
+                    activeError = replyErr
+                    activeHasItems = !self.replyState.items.isEmpty
+                }
+
+                if let activeError, activeHasItems {
+                    self.responseMessage = ToastData(message: activeError, type: .error)
+                }
+            }
+        }
+
+        activeRefreshTask = task
+        await task.value
+    }
+
     // MARK: - Posts (v2/get_default_post.php?mine=1)
 
     func loadInitialPosts(buyerEmail: String) async {
-        guard !hasLoadedPostsOnce, !postState.isLoading else { return }
+        guard !hasLoadedPostsOnce, !postState.isLoading, !isRefreshing else { return }
         await fetchPosts(buyerEmail: buyerEmail, page: 1)
     }
 
@@ -104,12 +177,13 @@ final class ProfileViewModel: ObservableObject {
     }
 
     func loadMorePosts(buyerEmail: String) async {
-        guard !postState.isLoading, !postState.isLoadingMore else { return }
+        guard !postState.isLoading, !postState.isLoadingMore, !isRefreshing else { return }
         guard postState.hasMorePages else { return }
         await fetchPosts(buyerEmail: buyerEmail, page: postState.currentPage + 1)
     }
 
-    private func fetchPosts(buyerEmail: String, page: Int) async {
+    @discardableResult
+    private func fetchPosts(buyerEmail: String, page: Int, isRefresh: Bool = false) async -> String? {
         let isLoadMore = page > 1
 
         if isLoadMore {
@@ -117,7 +191,9 @@ final class ProfileViewModel: ObservableObject {
             postState.loadMoreErrorMessage = nil
         } else {
             postState.isLoading = true
-            postState.errorMessage = nil
+            if !isRefresh || postState.items.isEmpty {
+                postState.errorMessage = nil
+            }
             postState.loadMoreErrorMessage = nil
         }
 
@@ -135,20 +211,25 @@ final class ProfileViewModel: ObservableObject {
                 postState.items.append(contentsOf: response.data.items)
             } else {
                 postState.items = response.data.items
+                postState.errorMessage = nil
                 hasLoadedPostsOnce = true
                 postState.hasLoadedPosts = true
             }
 
             postState.isLoading = false
             postState.isLoadingMore = false
+            return nil
         } catch {
             if isLoadMore {
                 postState.isLoadingMore = false
                 postState.loadMoreErrorMessage = error.localizedDescription
             } else {
                 postState.isLoading = false
-                postState.errorMessage = error.localizedDescription
+                if !isRefresh || postState.items.isEmpty {
+                    postState.errorMessage = error.localizedDescription
+                }
             }
+            return error.localizedDescription
         }
     }
 
@@ -182,7 +263,7 @@ final class ProfileViewModel: ObservableObject {
     // MARK: - Comments (v2/get_all_comment.php?mine=1)
 
     func loadInitialComments(buyerEmail: String) async {
-        guard !hasLoadedCommentsOnce, !commentState.isLoading else { return }
+        guard !hasLoadedCommentsOnce, !commentState.isLoading, !isRefreshing else { return }
         await fetchComments(buyerEmail: buyerEmail, page: 1)
     }
 
@@ -196,12 +277,13 @@ final class ProfileViewModel: ObservableObject {
     }
 
     func loadMoreComments(buyerEmail: String) async {
-        guard !commentState.isLoading, !commentState.isLoadingMore else { return }
+        guard !commentState.isLoading, !commentState.isLoadingMore, !isRefreshing else { return }
         guard commentState.hasMorePages else { return }
         await fetchComments(buyerEmail: buyerEmail, page: commentState.currentPage + 1)
     }
 
-    private func fetchComments(buyerEmail: String, page: Int) async {
+    @discardableResult
+    private func fetchComments(buyerEmail: String, page: Int, isRefresh: Bool = false) async -> String? {
         let isLoadMore = page > 1
 
         if isLoadMore {
@@ -209,7 +291,9 @@ final class ProfileViewModel: ObservableObject {
             commentState.loadMoreErrorMessage = nil
         } else {
             commentState.isLoading = true
-            commentState.errorMessage = nil
+            if !isRefresh || commentState.items.isEmpty {
+                commentState.errorMessage = nil
+            }
             commentState.loadMoreErrorMessage = nil
         }
 
@@ -227,19 +311,24 @@ final class ProfileViewModel: ObservableObject {
                 commentState.items.append(contentsOf: response.data.items)
             } else {
                 commentState.items = response.data.items
+                commentState.errorMessage = nil
                 hasLoadedCommentsOnce = true
             }
 
             commentState.isLoading = false
             commentState.isLoadingMore = false
+            return nil
         } catch {
             if isLoadMore {
                 commentState.isLoadingMore = false
                 commentState.loadMoreErrorMessage = error.localizedDescription
             } else {
                 commentState.isLoading = false
-                commentState.errorMessage = error.localizedDescription
+                if !isRefresh || commentState.items.isEmpty {
+                    commentState.errorMessage = error.localizedDescription
+                }
             }
+            return error.localizedDescription
         }
     }
 
@@ -273,7 +362,7 @@ final class ProfileViewModel: ObservableObject {
     // MARK: - Replies (v2/get_all_reply.php?mine=1)
 
     func loadInitialReplies(buyerEmail: String) async {
-        guard !hasLoadedRepliesOnce, !replyState.isLoading else { return }
+        guard !hasLoadedRepliesOnce, !replyState.isLoading, !isRefreshing else { return }
         await fetchReplies(buyerEmail: buyerEmail, page: 1)
     }
 
@@ -287,12 +376,13 @@ final class ProfileViewModel: ObservableObject {
     }
 
     func loadMoreReplies(buyerEmail: String) async {
-        guard !replyState.isLoading, !replyState.isLoadingMore else { return }
+        guard !replyState.isLoading, !replyState.isLoadingMore, !isRefreshing else { return }
         guard replyState.hasMorePages else { return }
         await fetchReplies(buyerEmail: buyerEmail, page: replyState.currentPage + 1)
     }
 
-    private func fetchReplies(buyerEmail: String, page: Int) async {
+    @discardableResult
+    private func fetchReplies(buyerEmail: String, page: Int, isRefresh: Bool = false) async -> String? {
         let isLoadMore = page > 1
 
         if isLoadMore {
@@ -300,7 +390,9 @@ final class ProfileViewModel: ObservableObject {
             replyState.loadMoreErrorMessage = nil
         } else {
             replyState.isLoading = true
-            replyState.errorMessage = nil
+            if !isRefresh || replyState.items.isEmpty {
+                replyState.errorMessage = nil
+            }
             replyState.loadMoreErrorMessage = nil
         }
 
@@ -318,19 +410,24 @@ final class ProfileViewModel: ObservableObject {
                 replyState.items.append(contentsOf: response.data.items)
             } else {
                 replyState.items = response.data.items
+                replyState.errorMessage = nil
                 hasLoadedRepliesOnce = true
             }
 
             replyState.isLoading = false
             replyState.isLoadingMore = false
+            return nil
         } catch {
             if isLoadMore {
                 replyState.isLoadingMore = false
                 replyState.loadMoreErrorMessage = error.localizedDescription
             } else {
                 replyState.isLoading = false
-                replyState.errorMessage = error.localizedDescription
+                if !isRefresh || replyState.items.isEmpty {
+                    replyState.errorMessage = error.localizedDescription
+                }
             }
+            return error.localizedDescription
         }
     }
 
@@ -356,6 +453,106 @@ final class ProfileViewModel: ObservableObject {
                 showBlockedLoader = false
                 showErrorMessage(message: error.localizedDescription, actionTitle: "Retry") {
                     self.deleteReply(deleteReplyBody: deleteReplyBody, buyerEmail: buyerEmail)
+                }
+            }
+        }
+    }
+
+    // MARK: - Profile Image Update
+
+    func selectImageSource() {
+        showImageSourcePicker = true
+    }
+
+    func chooseImageSource(_ sourceType: UIImagePickerController.SourceType) {
+        imagePickerSourceType = sourceType
+        showImagePicker = true
+    }
+
+    func handleSelectedImage(_ image: UIImage) {
+        imageConversionTask?.cancel()
+        pendingProfileImage = image
+        pendingProfileImageBase64 = nil
+        isConvertingImage = true
+
+        imageConversionTask = Task { [weak self] in
+            // Compress to 50% quality, matching CreatePostScreen image handling.
+            let base64 = await Task.detached(priority: .userInitiated) {
+                image.jpegData(compressionQuality: 0.5)?.base64EncodedString()
+            }.value
+
+            guard !Task.isCancelled else { return }
+            guard let self, self.pendingProfileImage === image else { return }
+
+            self.pendingProfileImageBase64 = base64
+            self.isConvertingImage = false
+
+            if base64 == nil {
+                self.responseMessage = ToastData(
+                    message: "Unable to process selected image. Please try another photo.",
+                    type: .error
+                )
+            }
+        }
+    }
+
+    func cancelImageUpdate() {
+        imageConversionTask?.cancel()
+        imageConversionTask = nil
+        pendingProfileImage = nil
+        pendingProfileImageBase64 = nil
+        isConvertingImage = false
+    }
+
+    func saveProfileImage(email: String) {
+        guard !showBlockedLoader,
+              !isConvertingImage,
+              let selectedImage = pendingProfileImage,
+              let base64Image = pendingProfileImageBase64 else {
+            return
+        }
+
+        let updateImageBody = UpdateImageBody(image: base64Image, email: email)
+        showBlockedLoader = true
+
+        Task { [weak self] in
+            guard let self else { return }
+
+            do {
+                let response = try await mainService.updateImage(updateImageBody: updateImageBody)
+                showBlockedLoader = false
+
+                let trimmedMessage = response.message.trimmingCharacters(in: .whitespacesAndNewlines)
+
+                guard response.status else {
+                    showErrorMessage(
+                        message: trimmedMessage.isEmpty ? "Unable to update profile image. Please try again." : trimmedMessage,
+                        actionTitle: "Retry"
+                    ) { [weak self] in
+                        self?.saveProfileImage(email: email)
+                    }
+                    return
+                }
+
+                let uploadedImageUrl = response.data?.image.trimmingCharacters(in: .whitespacesAndNewlines)
+                if let uploadedImageUrl, !uploadedImageUrl.isEmpty {
+                    UserSettings.profileImage = uploadedImageUrl
+                    profileImageUrl = uploadedImageUrl
+                    if let url = URL(string: uploadedImageUrl) {
+                        URLCache.shared.removeCachedResponse(for: URLRequest(url: url))
+                    }
+                }
+
+                updatedProfileImage = selectedImage
+                cancelImageUpdate()
+                responseMessage = ToastData(
+                    message: trimmedMessage.isEmpty ? "Profile image updated successfully" : trimmedMessage,
+                    type: .success
+                )
+            } catch {
+                showBlockedLoader = false
+                showErrorMessage(message: error.localizedDescription, actionTitle: "Retry") { [weak self] in
+                    self?.saveProfileImage(email: email)
                 }
             }
         }

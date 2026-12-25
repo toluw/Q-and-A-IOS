@@ -26,6 +26,7 @@ enum MainApi {
     case initiateTransaction(paystackData: PaystackData)
     case verifyPayment(reference: String)
     case getBank
+    case updateImage(updateImageBody: UpdateImageBody)
     
 }
 
@@ -65,6 +66,8 @@ extension MainApi: TargetType{
             return "v2/verify.php"
         case .getBank:
            return  "v2/bank.php"
+        case .updateImage:
+            return "v2/update_image.php"
         }
         
     }
@@ -97,6 +100,8 @@ extension MainApi: TargetType{
                 .get
         case .getBank:
                 .get
+        case .updateImage:
+                .post
         }
     }
     
@@ -158,6 +163,8 @@ extension MainApi: TargetType{
             }
         case .getBank:
             return .requestPlain
+        case .updateImage(let updateImageBody):
+            return .requestJSONEncodable(updateImageBody)
         }
         
     }

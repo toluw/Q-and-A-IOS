@@ -54,10 +54,15 @@ struct ForumPostView: View {
                     Spacer()
                     
                 
-                    Button(action: onOptionClicked){
-                            
-                          Image("horizontal_menu")
-                        }.buttonStyle(.plain)
+                    if(UserSettings.isLoggedIn){
+                        
+                        Button(action: onOptionClicked){
+                                
+                              Image("horizontal_menu")
+                            }.buttonStyle(.plain)
+                        
+                    }
+               
                     
                     
                     
@@ -108,6 +113,8 @@ struct ForumPostView: View {
                            
                         }.padding(.top,16)
                         
+                    }else{
+                        ForumStatusView(colour: "CD0000", content: "CBT")
                     }
                     
                     

@@ -31,29 +31,35 @@ struct ProfileScreen: View {
     }
 
     private var profileImageUrl: String? {
-        let trimmed = UserSettings.profileImage?.trimmingCharacters(in: .whitespacesAndNewlines)
+        let trimmed = viewModel.profileImageUrl?.trimmingCharacters(in: .whitespacesAndNewlines)
         return (trimmed?.isEmpty == false) ? trimmed : nil
     }
 
     var body: some View {
         ZStack {
-            ScrollView {
-                LazyVStack(spacing: 0, pinnedViews: [.sectionHeaders]) {
-                    profileHeader
+            if let pendingImage = viewModel.pendingProfileImage {
+                saveProfileImageView(image: pendingImage)
+            } else {
+                ScrollView {
+                    LazyVStack(spacing: 0, pinnedViews: [.sectionHeaders]) {
+                        profileHeader
 
-                    Section {
-                        tabContent
-                    } header: {
-                        profileTabBar
+                        Section {
+                            tabContent
+                        } header: {
+                            profileTabBar
+                        }
                     }
+                    .padding(.bottom, 24)
                 }
-                .padding(.bottom, 24)
-            }
-            .frame(maxWidth: .infinity, maxHeight: .infinity)
-            .refreshable {
-                await Task {
-                    await viewModel.refresh(for: selectedTab, buyerEmail: buyerEmail)
-                }.value
+                .refreshable {
+                    let currentTab = selectedTab
+                    let email = buyerEmail
+                    await Task { @MainActor in
+                        await viewModel.refreshAll(buyerEmail: email, activeTab: currentTab)
+                    }.value
+                }
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
             }
 
             if viewModel.showBlockedLoader {
@@ -71,14 +77,16 @@ struct ProfileScreen: View {
             }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .background(Color("post_bg"))
+        .background(Color("post_bg").ignoresSafeArea())
         .navigationBarTitleDisplayMode(.inline)
-        .compatibleNavigationBarBackground(.white)
+        .modifier(ProfileNavigationBarModifier(isHidden: viewModel.isShowingSaveImageState))
         .toolbar {
             ToolbarItem(placement: .principal) {
-                Text("Edit Profile")
-                    .font(AppFont.semi_bold(18))
-                    .foregroundColor(.black)
+                if !viewModel.isShowingSaveImageState {
+                    Text("Edit Profile")
+                        .font(AppFont.semi_bold(18))
+                        .foregroundColor(.black)
+                }
             }
         }
         .task {
@@ -89,7 +97,101 @@ struct ProfileScreen: View {
                 await viewModel.loadInitial(for: newTab, buyerEmail: buyerEmail)
             }
         }
+        .confirmationDialog(
+            "Choose Image",
+            isPresented: $viewModel.showImageSourcePicker
+        ) {
+            if UIImagePickerController.isSourceTypeAvailable(.camera) {
+                Button("Camera") {
+                    viewModel.chooseImageSource(.camera)
+                }
+            }
+
+            Button("Photo Library") {
+                viewModel.chooseImageSource(.photoLibrary)
+            }
+        }
+        .sheet(isPresented: $viewModel.showImagePicker) {
+            ImagePicker(
+                sourceType: viewModel.imagePickerSourceType
+            ) { image in
+                guard let image else {
+                    return
+                }
+
+                viewModel.handleSelectedImage(image)
+            }
+        }
         .toastBanner(toast: $viewModel.responseMessage)
+    }
+
+    // MARK: - Save Profile Image State
+
+    private func saveProfileImageView(image: UIImage) -> some View {
+        VStack(spacing: 0) {
+            HStack {
+                Button(action: viewModel.cancelImageUpdate) {
+                    Image(systemName: "xmark")
+                        .font(.system(size: 20, weight: .medium))
+                        .foregroundColor(.black)
+                        .frame(width: 44, height: 44)
+                        .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel("Close")
+
+                Spacer()
+            }
+            .padding(.horizontal, 8)
+            .padding(.top, 8)
+
+            ZStack {
+                Image(uiImage: image)
+                    .resizable()
+                    .scaledToFill()
+                    .frame(width: 220, height: 220)
+                    .clipped()
+
+                if viewModel.isConvertingImage {
+                    Color.black.opacity(0.25)
+                        .frame(width: 220, height: 220)
+
+                    ProgressView()
+                        .tint(.white)
+                }
+            }
+            .padding(.top, 56)
+
+            Group {
+                if viewModel.canSaveProfileImage {
+                    Button(action: {
+                        viewModel.saveProfileImage(email: buyerEmail)
+                    }) {
+                        Text("Save")
+                            .font(AppFont.medium(16))
+                            .foregroundColor(.white)
+                            .frame(maxWidth: .infinity)
+                            .frame(height: 50)
+                            .background(Color.black)
+                            .clipShape(RoundedRectangle(cornerRadius: 6))
+                    }
+                    .buttonStyle(.plain)
+                } else {
+                    Text("Save")
+                        .font(AppFont.medium(16))
+                        .foregroundColor(.white)
+                        .frame(maxWidth: .infinity)
+                        .frame(height: 50)
+                        .background(Color("disabled"))
+                        .clipShape(RoundedRectangle(cornerRadius: 6))
+                }
+            }
+            .padding(.horizontal, 16)
+            .padding(.top, 56)
+
+            Spacer()
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
     }
 
     // MARK: - Collapsible Profile Header
@@ -167,7 +269,13 @@ struct ProfileScreen: View {
 
     @ViewBuilder
     private var profileAvatarImage: some View {
-        if let profileImageUrl, let url = URL(string: profileImageUrl) {
+        if let updatedProfileImage = viewModel.updatedProfileImage {
+            Image(uiImage: updatedProfileImage)
+                .resizable()
+                .scaledToFill()
+                .frame(width: 118, height: 118)
+                .clipShape(Circle())
+        } else if let profileImageUrl, let url = URL(string: profileImageUrl) {
             AsyncImage(url: url) { phase in
                 switch phase {
                 case .empty:
@@ -293,7 +401,7 @@ struct ProfileScreen: View {
 
     @ViewBuilder
     private var postsContent: some View {
-        if viewModel.postState.isLoading && viewModel.postState.items.isEmpty {
+        if viewModel.postState.isLoading && viewModel.postState.items.isEmpty && !viewModel.isRefreshing {
             initialLoadingView
         } else if let error = viewModel.postState.errorMessage, viewModel.postState.items.isEmpty {
             ErrorView(message: error) {
@@ -345,7 +453,7 @@ struct ProfileScreen: View {
 
     @ViewBuilder
     private var commentsContent: some View {
-        if viewModel.commentState.isLoading && viewModel.commentState.items.isEmpty {
+        if viewModel.commentState.isLoading && viewModel.commentState.items.isEmpty && !viewModel.isRefreshing {
             initialLoadingView
         } else if let error = viewModel.commentState.errorMessage, viewModel.commentState.items.isEmpty {
             ErrorView(message: error) {
@@ -397,7 +505,7 @@ struct ProfileScreen: View {
 
     @ViewBuilder
     private var repliesContent: some View {
-        if viewModel.replyState.isLoading && viewModel.replyState.items.isEmpty {
+        if viewModel.replyState.isLoading && viewModel.replyState.items.isEmpty && !viewModel.isRefreshing {
             initialLoadingView
         } else if let error = viewModel.replyState.errorMessage, viewModel.replyState.items.isEmpty {
             ErrorView(message: error) {
@@ -490,7 +598,7 @@ struct ProfileScreen: View {
             if option == DELETE {
                 confirmDeleteComment(comment)
             } else if option == EDIT {
-               
+                navVm.navigate(route: .editCommentScreen(comment: comment))
             }else if option == VIEW_POST {
                 navVm.navigate(route: .commentScreen(post: nil, postId: comment.postId, showKeyPad: false))
             }
@@ -499,7 +607,7 @@ struct ProfileScreen: View {
             if option == DELETE {
                 confirmDeleteReply(reply)
             } else if option == EDIT {
-                
+                navVm.navigate(route: .editReply(reply: reply))
             }else if option == VIEW_COMMENT {
                 navVm.navigate(route: .replyScreen(comment: nil, commentId: reply.commentId, showKeyPad: false))
             }
@@ -592,11 +700,27 @@ struct ProfileScreen: View {
     }
 
     private func onUpdateProfileImageClicked() {
-        // Action to update profile image will be implemented later.
+        viewModel.selectImageSource()
     }
 
     private func onEditPhoneClicked() {
         // Action to update phone number will be implemented later.
+    }
+}
+
+private struct ProfileNavigationBarModifier: ViewModifier {
+    let isHidden: Bool
+
+    func body(content: Content) -> some View {
+        if #available(iOS 16.0, *), !AppCompatibility.forceIOS15 {
+            content
+                .toolbar(isHidden ? .hidden : .visible, for: .navigationBar)
+                .toolbarBackground(isHidden ? Color("post_bg") : .white, for: .navigationBar)
+                .toolbarBackground(isHidden ? .hidden : .visible, for: .navigationBar)
+        } else {
+            content
+                .navigationBarHidden(isHidden)
+        }
     }
 }
 

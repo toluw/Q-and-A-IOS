@@ -458,6 +458,8 @@
 		F5DB3E9F2F740C94003B16F8 /* MainScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = F5DB3E9E2F740C94003B16F8 /* MainScreen.swift */; };
 		F5DBD1072FB1ED31009FE6EF /* empty_cart.gif in Resources */ = {isa = PBXBuildFile; fileRef = F5DBD1062FB1ED30009FE6EF /* empty_cart.gif */; };
 		F5DBD1092FB1ED49009FE6EF /* empty_bx.gif in Resources */ = {isa = PBXBuildFile; fileRef = F5DBD1082FB1ED49009FE6EF /* empty_bx.gif */; };
+		F5DE4D6130DED37300DF5BC4 /* UpdateImageBody.swift in Sources */ = {isa = PBXBuildFile; fileRef = F5DE4D6030DED37300DF5BC4 /* UpdateImageBody.swift */; };
+		F5DE4D6330DED91D00DF5BC4 /* UpdateImageResponse.swift in Sources */ = {isa = PBXBuildFile; fileRef = F5DE4D6230DED91D00DF5BC4 /* UpdateImageResponse.swift */; };
 		F5E054652FB7C5940012A9CC /* PaymentData.swift in Sources */ = {isa = PBXBuildFile; fileRef = F5E054642FB7C5940012A9CC /* PaymentData.swift */; };
 		F5E054672FB7C5C50012A9CC /* PaystackMetaData.swift in Sources */ = {isa = PBXBuildFile; fileRef = F5E054662FB7C5C50012A9CC /* PaystackMetaData.swift */; };
 		F5E054692FB7C6B30012A9CC /* PaystackData.swift in Sources */ = {isa = PBXBuildFile; fileRef = F5E054682FB7C6B30012A9CC /* PaystackData.swift */; };
@@ -585,7 +587,7 @@
 		F52329F430DD47A100A5EA4A /* EditCommentState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditCommentState.swift; sourceTree = "<group>"; };
 		F52329F630DD47A600A5EA4A /* EditCommentViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditCommentViewModel.swift; sourceTree = "<group>"; };
 		F52329F830DD48D500A5EA4A /* EditReplyState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditReplyState.swift; sourceTree = "<group>"; };
-		F52329FA30DD48DC00A5EA4A /* EditReplyViewModel.swift */ = {isa = PBXFileReference; path = EditReplyViewModel.swift; sourceTree = "<group>"; };
+		F52329FA30DD48DC00A5EA4A /* EditReplyViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditReplyViewModel.swift; sourceTree = "<group>"; };
 		F5239DFC3046EA5200DC1997 /* NotificationManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationManager.swift; sourceTree = "<group>"; };
 		F5239DFE3046F25300DC1997 /* Pushnotificationrouter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Pushnotificationrouter.swift; sourceTree = "<group>"; };
 		F5239E013046F58300DC1997 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
@@ -963,6 +965,8 @@
 		F5DB3E9E2F740C94003B16F8 /* MainScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainScreen.swift; sourceTree = "<group>"; };
 		F5DBD1062FB1ED30009FE6EF /* empty_cart.gif */ = {isa = PBXFileReference; lastKnownFileType = image.gif; path = empty_cart.gif; sourceTree = "<group>"; };
 		F5DBD1082FB1ED49009FE6EF /* empty_bx.gif */ = {isa = PBXFileReference; lastKnownFileType = image.gif; path = empty_bx.gif; sourceTree = "<group>"; };
+		F5DE4D6030DED37300DF5BC4 /* UpdateImageBody.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UpdateImageBody.swift; sourceTree = "<group>"; };
+		F5DE4D6230DED91D00DF5BC4 /* UpdateImageResponse.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UpdateImageResponse.swift; sourceTree = "<group>"; };
 		F5E054642FB7C5940012A9CC /* PaymentData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PaymentData.swift; sourceTree = "<group>"; };
 		F5E054662FB7C5C50012A9CC /* PaystackMetaData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PaystackMetaData.swift; sourceTree = "<group>"; };
 		F5E054682FB7C6B30012A9CC /* PaystackData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PaystackData.swift; sourceTree = "<group>"; };
@@ -1394,6 +1398,7 @@
 				F56A463B2F75739900B3D2FC /* MainRoute.swift */,
 				F5E145022F80599E00C10F3A /* NavMenu.swift */,
 				F55021342F812ACB0057C2F0 /* UserProfile.swift */,
+				F5DE4D6030DED37300DF5BC4 /* UpdateImageBody.swift */,
 				F59A8F9B2FB61E6300823C77 /* PaymentState.swift */,
 				F5AAC9DF2FBA6E82003977CA /* PaystackPaymentState.swift */,
 				F5A5A6483037171F00A64FC6 /* Payment.swift */,
@@ -1417,6 +1422,7 @@
 				F5ED7B03308625750096286A /* PortalItem.swift */,
 				F5B728FD30877F5900C2B4BE /* BanksResponse.swift */,
 				F5B728FF308784FE00C2B4BE /* BanksState.swift */,
+				F5DE4D6230DED91D00DF5BC4 /* UpdateImageResponse.swift */,
 			);
 			path = Models;
 			sourceTree = "<group>";
@@ -2359,6 +2365,7 @@
 				F5A13C732F8E8BE900B1B22F /* CbtViewModel.swift in Sources */,
 				F55021442F82AFE70057C2F0 /* ToastBannerView.swift in Sources */,
 				F5C12E902F71856D000861B6 /* RoleSelectionViewModel.swift in Sources */,
+				F5DE4D6330DED91D00DF5BC4 /* UpdateImageResponse.swift in Sources */,
 				F5239E023046F58300DC1997 /* AppDelegate.swift in Sources */,
 				A9D74E1030B4000100010001 /* TakeActionDialogView.swift in Sources */,
 				F5B101072FD6D5B100B924EF /* SubmitTestDialog.swift in Sources */,
@@ -2401,6 +2408,7 @@
 				F5C61BA62FD2EEC40090310A /* GoToQuestionViewModel.swift in Sources */,
 				F535C2E9302DE3FC0055E168 /* LoginAspect.swift in Sources */,
 				F5A5A655303853C100A64FC6 /* UserPaymentState.swift in Sources */,
+				F5DE4D6130DED37300DF5BC4 /* UpdateImageBody.swift in Sources */,
 				F54BD5E8303DB2AD00B1B6D2 /* MarketPlaceProductViewModel.swift in Sources */,
 				F5EB75512FE42D1A002D38AE /* ReviewExamView.swift in Sources */,
 				F5AE93382F854F8E0003CAA5 /* GeneralResponse.swift in Sources */,

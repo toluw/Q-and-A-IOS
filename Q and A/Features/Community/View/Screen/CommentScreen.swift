@@ -170,7 +170,17 @@ struct CommentScreen: View {
                 
             
         }
+        
         .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .toolbar {
+            
+            // Title
+            ToolbarItem(placement: .principal) {
+                Text("Post").font(AppFont.regular(18))
+            }
+            
+            
+        }
             .refreshable {
                 await viewModel.refresh(postId: postId, buyerEmail: UserSettings.email ?? "")
             }
@@ -178,15 +188,7 @@ struct CommentScreen: View {
                 await viewModel.loadInitial(postId: postId, buyerEmail: UserSettings.email ?? "")
             }
             .toastBanner(toast: $viewModel.state.responseMessage)
-            .toolbar {
-                
-                // Title
-                ToolbarItem(placement: .principal) {
-                    Text("Post").font(AppFont.regular(18))
-                }
-                
-                
-            }
+        
         .background(Color("post_bg"))
         
         

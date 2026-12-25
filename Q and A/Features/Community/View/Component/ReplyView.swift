@@ -44,11 +44,15 @@ struct ReplyView: View {
                 Spacer()
                 
                 
-                
+                if(UserSettings.isLoggedIn){
+                    
                     Button(action: onOptionClicked){
                         
                       Image("horizontal_menu")
                     }.buttonStyle(.plain)
+                    
+                }
+                   
                 
                 
                 

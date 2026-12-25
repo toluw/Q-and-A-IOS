@@ -98,7 +98,14 @@ struct MainCommunityScreen: View {
     }
     
     private func moveToComments(post: Post, showKeypad: Bool){
-        navVm.navigate(route: .commentScreen(post: post, postId: post.id, showKeyPad: showKeypad))
+        if(UserSettings.isLoggedIn){
+            navVm.navigate(route: .commentScreen(post: post, postId: post.id, showKeyPad: showKeypad))
+        }else{
+            showNoticeMessage(message:  "You must be logged view comments", actionTitle: "Login", showCancel: true){
+                viewModel.showLogin = true
+            }
+        }
+        
     }
 }
 

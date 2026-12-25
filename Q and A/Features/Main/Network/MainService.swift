@@ -30,6 +30,7 @@ protocol MainServiceProtocol{
 
 
 func getBank() async throws -> BanksResponse
+    func updateImage(updateImageBody: UpdateImageBody) async throws -> UpdateImageResponse
     
     
 }
@@ -119,6 +120,16 @@ final class MainService: MainServiceProtocol{
             errorParser: { data in
                 data.jsonString(forKey: "message") ?? "An error occured"
             })
+    }
+
+    func updateImage(updateImageBody: UpdateImageBody) async throws -> UpdateImageResponse {
+        return try await apiClient.request(
+            .updateImage(updateImageBody: updateImageBody),
+            responseType: UpdateImageResponse.self,
+            errorParser: { data in
+                data.jsonString(forKey: "message") ?? "Unable to update profile image."
+            }
+        )
     }
   
    
