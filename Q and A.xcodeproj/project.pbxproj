@@ -201,6 +201,12 @@
 		F56EA61C302725A70092972D /* Reply.swift in Sources */ = {isa = PBXBuildFile; fileRef = F56EA61B302725A70092972D /* Reply.swift */; };
 		F56EA61E302727E70092972D /* ReplyView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F56EA61D302727E70092972D /* ReplyView.swift */; };
 		F577822B3080ECE300FE66C6 /* Offer.swift in Sources */ = {isa = PBXBuildFile; fileRef = F577822A3080ECE300FE66C6 /* Offer.swift */; };
+		F57A2EED30E3A6CE0035FF3E /* UpdatePhoneBody.swift in Sources */ = {isa = PBXBuildFile; fileRef = F57A2EEC30E3A6CE0035FF3E /* UpdatePhoneBody.swift */; };
+		F57A2EEF30E3A6ED0035FF3E /* UserResponse.swift in Sources */ = {isa = PBXBuildFile; fileRef = F57A2EEE30E3A6ED0035FF3E /* UserResponse.swift */; };
+		F57A2EF130E3A6EE0035FF3E /* CountryPhonePrefix.swift in Sources */ = {isa = PBXBuildFile; fileRef = F57A2EF030E3A6EE0035FF3E /* CountryPhonePrefix.swift */; };
+		F57A2EF330E3A72D0035FF3E /* EditPhoneNumberViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = F57A2EF230E3A72D0035FF3E /* EditPhoneNumberViewModel.swift */; };
+		F57A2EF530E3A73D0035FF3E /* CountryPrefixPickerSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = F57A2EF430E3A73D0035FF3E /* CountryPrefixPickerSheet.swift */; };
+		F57A2EF730E3A73D0035FF3E /* EditPhoneNumberScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = F57A2EF630E3A73D0035FF3E /* EditPhoneNumberScreen.swift */; };
 		F57B3CFC30CD6F8000C705F1 /* CreatePostScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = F57B3CFB30CD6F8000C705F1 /* CreatePostScreen.swift */; };
 		F57B3CFE30CD782A00C705F1 /* CreatePostState.swift in Sources */ = {isa = PBXBuildFile; fileRef = F57B3CFD30CD782A00C705F1 /* CreatePostState.swift */; };
 		F57BD091302F15200034DCDB /* SocialSignupResponse.swift in Sources */ = {isa = PBXBuildFile; fileRef = F57BD090302F15200034DCDB /* SocialSignupResponse.swift */; };
@@ -725,6 +731,12 @@
 		F56EA61B302725A70092972D /* Reply.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Reply.swift; sourceTree = "<group>"; };
 		F56EA61D302727E70092972D /* ReplyView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReplyView.swift; sourceTree = "<group>"; };
 		F577822A3080ECE300FE66C6 /* Offer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Offer.swift; sourceTree = "<group>"; };
+		F57A2EEC30E3A6CE0035FF3E /* UpdatePhoneBody.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UpdatePhoneBody.swift; sourceTree = "<group>"; };
+		F57A2EEE30E3A6ED0035FF3E /* UserResponse.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserResponse.swift; sourceTree = "<group>"; };
+		F57A2EF030E3A6EE0035FF3E /* CountryPhonePrefix.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CountryPhonePrefix.swift; sourceTree = "<group>"; };
+		F57A2EF230E3A72D0035FF3E /* EditPhoneNumberViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditPhoneNumberViewModel.swift; sourceTree = "<group>"; };
+		F57A2EF430E3A73D0035FF3E /* CountryPrefixPickerSheet.swift */ = {isa = PBXFileReference; path = CountryPrefixPickerSheet.swift; sourceTree = "<group>"; };
+		F57A2EF630E3A73D0035FF3E /* EditPhoneNumberScreen.swift */ = {isa = PBXFileReference; path = EditPhoneNumberScreen.swift; sourceTree = "<group>"; };
 		F57B3CFB30CD6F8000C705F1 /* CreatePostScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CreatePostScreen.swift; sourceTree = "<group>"; };
 		F57B3CFD30CD782A00C705F1 /* CreatePostState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CreatePostState.swift; sourceTree = "<group>"; };
 		F57BD090302F15200034DCDB /* SocialSignupResponse.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SocialSignupResponse.swift; sourceTree = "<group>"; };
@@ -1423,6 +1435,9 @@
 				F5B728FD30877F5900C2B4BE /* BanksResponse.swift */,
 				F5B728FF308784FE00C2B4BE /* BanksState.swift */,
 				F5DE4D6230DED91D00DF5BC4 /* UpdateImageResponse.swift */,
+				F57A2EEC30E3A6CE0035FF3E /* UpdatePhoneBody.swift */,
+				F57A2EEE30E3A6ED0035FF3E /* UserResponse.swift */,
+				F57A2EF030E3A6EE0035FF3E /* CountryPhonePrefix.swift */,
 			);
 			path = Models;
 			sourceTree = "<group>";
@@ -1456,6 +1471,8 @@
 				AB0290000000000000000005 /* EarningsAgencyDetailsScreen.swift */,
 				F58CAF6D30874D9F00DB508A /* EarningsCbtDetailsScreen.swift */,
 				F52329EC30DBDB9100A5EA4A /* ProfileScreen.swift */,
+				F57A2EF430E3A73D0035FF3E /* CountryPrefixPickerSheet.swift */,
+				F57A2EF630E3A73D0035FF3E /* EditPhoneNumberScreen.swift */,
 			);
 			path = Views;
 			sourceTree = "<group>";
@@ -1480,6 +1497,7 @@
 				F5239E013046F58300DC1997 /* AppDelegate.swift */,
 				F5B72901308785FE00C2B4BE /* BankViewModel.swift */,
 				F52329EE30DC1EAB00A5EA4A /* ProfileViewModel.swift */,
+				F57A2EF230E3A72D0035FF3E /* EditPhoneNumberViewModel.swift */,
 			);
 			path = ViewModels;
 			sourceTree = "<group>";
@@ -2249,10 +2267,12 @@
 				F58360903082276500F90526 /* BundleBottomSheetView.swift in Sources */,
 				F5C12EA12F72A491000861B6 /* OnboardingNavigatorView.swift in Sources */,
 				F52329E730DBC3D500A5EA4A /* EditPostState.swift in Sources */,
+				F57A2EEF30E3A6ED0035FF3E /* UserResponse.swift in Sources */,
 				F5922BB73082CE5100B113E4 /* ValidateCodeBody.swift in Sources */,
 				F5A716C42FFE94A60046D33E /* PDFKitView.swift in Sources */,
 				F59645912FA7C0590052C9A4 /* ExamResult.swift in Sources */,
 				F55DDC3430811779000039F6 /* UserBundle.swift in Sources */,
+				F57A2EF330E3A72D0035FF3E /* EditPhoneNumberViewModel.swift in Sources */,
 				F526A8062F7037D400BF414A /* IntroPage.swift in Sources */,
 				F544D48D30405E3D007E1CAE /* UpdateDialogView.swift in Sources */,
 				F5CA68FF2F93B29A005010AE /* SubCatExamsResponse.swift in Sources */,
@@ -2288,6 +2308,7 @@
 				F5B729043087887E00C2B4BE /* BankBottomSheetView.swift in Sources */,
 				F5A716BB2FFE8D690046D33E /* PDFDownloader.swift in Sources */,
 				F50018442FFFEF1A00E98437 /* GoToPageView.swift in Sources */,
+				F57A2EED30E3A6CE0035FF3E /* UpdatePhoneBody.swift in Sources */,
 				F5C12E8E2F7171A0000861B6 /* UserRole.swift in Sources */,
 				F5A8123B2FEC062800EB0496 /* GeminiFormattedView.swift in Sources */,
 				F5B101032FD5DA5600B924EF /* FanQuizResultScreen.swift in Sources */,
@@ -2316,6 +2337,7 @@
 				F5E0546B2FB7C7F50012A9CC /* InititateTransactionResponse.swift in Sources */,
 				F5D0BF04300A27A40036E377 /* PostState.swift in Sources */,
 				F5A801B63020BFD100005296 /* CommentPostView.swift in Sources */,
+				F57A2EF130E3A6EE0035FF3E /* CountryPhonePrefix.swift in Sources */,
 				F5F6BBD730C2F44700904E6C /* ForumParentResponse.swift in Sources */,
 				F5C12E962F728E92000861B6 /* RoleSelectionScreen.swift in Sources */,
 				F5681D9130C6D17F00569844 /* ForumParentView.swift in Sources */,
@@ -2465,6 +2487,7 @@
 				F5A8CDB42FF3C2D000D3084C /* ViewSolutionButton.swift in Sources */,
 				F5D0BEF93008E5490036E377 /* EmptyDiscussionView.swift in Sources */,
 				F54762BE2F92E6CA00BB1366 /* TheorySubCatScreen.swift in Sources */,
+				F57A2EF530E3A73D0035FF3E /* CountryPrefixPickerSheet.swift in Sources */,
 				F55BBDCA2F9386700059A0DB /* CartView.swift in Sources */,
 				F5A5A64F30384B0E00A64FC6 /* PaymentResponse.swift in Sources */,
 				F5A697502FF7FF4900766E1A /* ReviewExplanationData.swift in Sources */,
@@ -2577,6 +2600,7 @@
 				F5E145012F7FF63A00C10F3A /* AuthService.swift in Sources */,
 				F54578D52FC73534008FF056 /* ExamDescriptionViewModel.swift in Sources */,
 				F5941CDA2F22124300611063 /* Q_and_AApp.swift in Sources */,
+				F57A2EF730E3A73D0035FF3E /* EditPhoneNumberScreen.swift in Sources */,
 				F57BD091302F15200034DCDB /* SocialSignupResponse.swift in Sources */,
 				F5E144F02F7FC4F200C10F3A /* LoginRequest.swift in Sources */,
 				F59A8FA02FB6243100823C77 /* CbtPaymentViewModel.swift in Sources */,

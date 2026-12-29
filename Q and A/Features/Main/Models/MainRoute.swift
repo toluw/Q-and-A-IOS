@@ -60,6 +60,7 @@ enum MainRoute: Hashable{
     case reportScreen(reportType: ReportType)
     case editPostScreen(post: Post)
     case profileScreen
+    case editPhoneNumberScreen(phoneNumber: String)
     case editCommentScreen(comment: Comment)
     case editReply(reply: Reply)
 }

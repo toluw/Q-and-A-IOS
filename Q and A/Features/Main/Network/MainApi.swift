@@ -27,6 +27,8 @@ enum MainApi {
     case verifyPayment(reference: String)
     case getBank
     case updateImage(updateImageBody: UpdateImageBody)
+    case updatePhone(updatePhoneBody: UpdatePhoneBody)
+    case getUser(email: String)
     
 }
 
@@ -68,6 +70,10 @@ extension MainApi: TargetType{
            return  "v2/bank.php"
         case .updateImage:
             return "v2/update_image.php"
+        case .updatePhone:
+            return "v2/update_phone.php"
+        case .getUser:
+            return "v2/get_user.php"
         }
         
     }
@@ -102,6 +108,10 @@ extension MainApi: TargetType{
                 .get
         case .updateImage:
                 .post
+        case .updatePhone:
+                .post
+        case .getUser:
+                .get
         }
     }
     
@@ -165,6 +175,10 @@ extension MainApi: TargetType{
             return .requestPlain
         case .updateImage(let updateImageBody):
             return .requestJSONEncodable(updateImageBody)
+        case .updatePhone(let updatePhoneBody):
+            return .requestJSONEncodable(updatePhoneBody)
+        case .getUser(let email):
+            return .requestParameters(parameters: ["email": email], encoding: URLEncoding.queryString)
         }
         
     }

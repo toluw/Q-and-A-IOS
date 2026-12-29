@@ -27,7 +27,7 @@ struct ProfileScreen: View {
     }
 
     private var displayPhone: String {
-        UserSettings.phoneNumber?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+        viewModel.phoneNumber.trimmingCharacters(in: .whitespacesAndNewlines)
     }
 
     private var profileImageUrl: String? {
@@ -87,6 +87,11 @@ struct ProfileScreen: View {
                         .font(AppFont.semi_bold(18))
                         .foregroundColor(.black)
                 }
+            }
+        }
+        .onAppear {
+            Task {
+                await viewModel.fetchUserDetails(email: buyerEmail)
             }
         }
         .task {
@@ -704,7 +709,7 @@ struct ProfileScreen: View {
     }
 
     private func onEditPhoneClicked() {
-        // Action to update phone number will be implemented later.
+        navVm.navigate(route: .editPhoneNumberScreen(phoneNumber: displayPhone))
     }
 }
 

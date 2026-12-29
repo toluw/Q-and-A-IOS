@@ -7,6 +7,7 @@
 
 import SwiftUI
 import FirebaseCore
+import FirebaseAuth
 import GoogleSignIn
 
 
@@ -31,6 +32,9 @@ struct Q_and_AApp: App {
                 .preferredColorScheme(.light)
                 .globalBottomSheet()
                 .onOpenURL { url in
+                    if Auth.auth().canHandle(url) {
+                        return
+                    }
                     GIDSignIn.sharedInstance.handle(url)
                 }
         }

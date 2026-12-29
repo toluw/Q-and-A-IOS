@@ -186,6 +186,8 @@ struct MainStackView: View {
             EditPostScreen(post: post, navVm: navVM)
         case .profileScreen:
             ProfileScreen(navVm: navVM)
+        case .editPhoneNumberScreen(phoneNumber: let phoneNumber):
+            EditPhoneNumberScreen(phoneNumber: phoneNumber, navVm: navVM)
         case .editCommentScreen(comment: let comment):
             EditCommentScreen(comment: comment, navVm: navVM)
         case .editReply(reply: let reply):

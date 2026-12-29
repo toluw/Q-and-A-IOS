@@ -57,6 +57,7 @@ final class ProfileViewModel: ObservableObject {
     @Published var activeOptionSheet: ProfileOptionTarget? = nil
 
     @Published var profileImageUrl: String? = UserSettings.profileImage
+    @Published var phoneNumber: String = UserSettings.phoneNumber ?? ""
     @Published var updatedProfileImage: UIImage? = nil
     @Published var showImageSourcePicker = false
     @Published var showImagePicker = false
@@ -131,8 +132,9 @@ final class ProfileViewModel: ObservableObject {
             async let postsError = self.fetchPosts(buyerEmail: buyerEmail, page: 1, isRefresh: true)
             async let commentsError = self.fetchComments(buyerEmail: buyerEmail, page: 1, isRefresh: true)
             async let repliesError = self.fetchReplies(buyerEmail: buyerEmail, page: 1, isRefresh: true)
+            async let userRefresh: Void = self.fetchUserDetails(email: buyerEmail)
 
-            let (postErr, commentErr, replyErr) = await (postsError, commentsError, repliesError)
+            let (postErr, commentErr, replyErr, _) = await (postsError, commentsError, repliesError, userRefresh)
 
             if let activeTab {
                 let activeError: String?
@@ -455,6 +457,34 @@ final class ProfileViewModel: ObservableObject {
                     self.deleteReply(deleteReplyBody: deleteReplyBody, buyerEmail: buyerEmail)
                 }
             }
+        }
+    }
+
+    // MARK: - User Details (v2/get_user.php)
+
+    func fetchUserDetails(email: String) async {
+        phoneNumber = UserSettings.phoneNumber ?? ""
+
+        let trimmedEmail = email.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !trimmedEmail.isEmpty else { return }
+
+        do {
+            let response = try await mainService.getUser(email: trimmedEmail)
+            guard response.status, let user = response.data else { return }
+
+            let updatedPhone = user.phone.trimmingCharacters(in: .whitespacesAndNewlines)
+            UserSettings.phoneNumber = updatedPhone
+            phoneNumber = updatedPhone
+
+            let updatedImage = user.image.trimmingCharacters(in: .whitespacesAndNewlines)
+            if !updatedImage.isEmpty {
+                UserSettings.profileImage = updatedImage
+                if updatedProfileImage == nil {
+                    profileImageUrl = updatedImage
+                }
+            }
+        } catch {
+            // Keep cached UserSettings values if background refresh fails.
         }
     }
 

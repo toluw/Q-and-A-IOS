@@ -31,6 +31,8 @@ protocol MainServiceProtocol{
 
 func getBank() async throws -> BanksResponse
     func updateImage(updateImageBody: UpdateImageBody) async throws -> UpdateImageResponse
+    func updatePhone(updatePhoneBody: UpdatePhoneBody) async throws -> GeneralResponse
+    func getUser(email: String) async throws -> UserResponse
     
     
 }
@@ -128,6 +130,26 @@ final class MainService: MainServiceProtocol{
             responseType: UpdateImageResponse.self,
             errorParser: { data in
                 data.jsonString(forKey: "message") ?? "Unable to update profile image."
+            }
+        )
+    }
+
+    func updatePhone(updatePhoneBody: UpdatePhoneBody) async throws -> GeneralResponse {
+        return try await apiClient.request(
+            .updatePhone(updatePhoneBody: updatePhoneBody),
+            responseType: GeneralResponse.self,
+            errorParser: { data in
+                data.jsonString(forKey: "message") ?? "Unable to update phone number."
+            }
+        )
+    }
+
+    func getUser(email: String) async throws -> UserResponse {
+        return try await apiClient.request(
+            .getUser(email: email),
+            responseType: UserResponse.self,
+            errorParser: { data in
+                data.jsonString(forKey: "message") ?? "Unable to fetch user details."
             }
         )
     }
