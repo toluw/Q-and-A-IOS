@@ -744,7 +744,7 @@
 		F57A2EF830E3CE420035FF3E /* YoutubeText.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = YoutubeText.swift; sourceTree = "<group>"; };
 		F57A2EFA30E3D0D80035FF3E /* YoutubePreview.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = YoutubePreview.swift; sourceTree = "<group>"; };
 		F57A2EFC30E3DADA0035FF3E /* YoutubePost.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = YoutubePost.swift; sourceTree = "<group>"; };
-		F57A2EFE30E3DFB60035FF3E /* YoutubePostScreen.swift */ = {isa = PBXFileReference; path = YoutubePostScreen.swift; sourceTree = "<group>"; };
+		F57A2EFE30E3DFB60035FF3E /* YoutubePostScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = YoutubePostScreen.swift; sourceTree = "<group>"; };
 		F57B3CFB30CD6F8000C705F1 /* CreatePostScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CreatePostScreen.swift; sourceTree = "<group>"; };
 		F57B3CFD30CD782A00C705F1 /* CreatePostState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CreatePostState.swift; sourceTree = "<group>"; };
 		F57BD090302F15200034DCDB /* SocialSignupResponse.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SocialSignupResponse.swift; sourceTree = "<group>"; };
@@ -2769,7 +2769,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.0.9;
+				MARKETING_VERSION = 1.1.0;
 				OTHER_LDFLAGS = "-ObjC";
 				PRODUCT_BUNDLE_IDENTIFIER = "ng.qanda.Q-and-A";
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -2809,7 +2809,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.0.9;
+				MARKETING_VERSION = 1.1.0;
 				OTHER_LDFLAGS = "-ObjC";
 				PRODUCT_BUNDLE_IDENTIFIER = "ng.qanda.Q-and-A";
 				PRODUCT_NAME = "$(TARGET_NAME)";
