@@ -363,6 +363,22 @@ extension String{
            }
        }
     
+    func extractYoutubeData() -> YoutubeText {
+        let pattern = #"(https?://(?:www\.)?youtube\.com/watch\?v=[\w-]+(?:&[\w-]+=[\w-]+)*|https?://youtu\.be/[\w-]+(?:\?[\w-]+=[\w-]+)*)"#
+        
+        guard let regex = try? NSRegularExpression(pattern: pattern),
+              let match = regex.firstMatch(in: self, range: NSRange(startIndex..., in: self)),
+              let matchRange = Range(match.range, in: self) else {
+            return YoutubeText(content: self, youtubeUrl: nil)
+        }
+        
+        let youtubeUrl = String(self[matchRange])
+        var remaining = self
+        remaining.replaceSubrange(matchRange, with: "")
+        let content = remaining.trimmingCharacters(in: .whitespacesAndNewlines)
+        
+        return YoutubeText(content: content, youtubeUrl: youtubeUrl)
+    }
    
 }
 

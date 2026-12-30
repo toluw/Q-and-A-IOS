@@ -434,6 +434,9 @@ struct ProfileScreen: View {
                     onLikeClicked: {
                         let postBody = PostBody(post_id: forumPost.post.id, email: buyerEmail)
                         viewModel.likePost(postBody: postBody)
+                    },
+                    onMoveToYoutube: { youtubePost in
+                        navVm.navigate(route: .youtubePostScreen(youtubePost: youtubePost))
                     }
                 )
                 .padding(.horizontal, 16)

@@ -18,6 +18,7 @@ struct ForumView: View {
     let onCreatePost: () -> Void
     let onReportPost: (ForumPost) -> Void
     let onEditPost: (ForumPost) -> Void
+    let onMoveToYoutube: (YoutubePost) -> Void
     var onPostsLoaded: (() -> Void)? = nil
     
     
@@ -180,7 +181,7 @@ struct ForumView: View {
                 let postBody = PostBody(post_id: forumPost.post.id, email: UserSettings.email ?? "")
                 
                 viewModel.likePost(postBody: postBody)
-            }
+            }, onMoveToYoutube: onMoveToYoutube
             )
             .padding(.horizontal,16)
                 .task {
@@ -242,5 +243,5 @@ struct ForumView: View {
 
 
 #Preview {
-    ForumView(forumArg: .mainForum, onPostClicked: {dt in}, onCommentClicked: {dt in}, onForumParentClicked: {dt in}, onForumCategoryClicked: {dt in}, onCreatePost: {}, onReportPost: {dt in}, onEditPost: {dt in})
+    ForumView(forumArg: .mainForum, onPostClicked: {dt in}, onCommentClicked: {dt in}, onForumParentClicked: {dt in}, onForumCategoryClicked: {dt in}, onCreatePost: {}, onReportPost: {dt in}, onEditPost: {dt in}, onMoveToYoutube: { _ in })
 }

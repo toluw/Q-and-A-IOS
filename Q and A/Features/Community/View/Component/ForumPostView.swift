@@ -19,6 +19,11 @@ struct ForumPostView: View {
     
     let onLikeClicked: () -> Void
     
+    @Environment(\.openURL) private var openURL
+    
+    
+    let onMoveToYoutube: (YoutubePost) -> Void
+    
     
    
     
@@ -86,8 +91,10 @@ struct ForumPostView: View {
                             .font(AppFont.semi_bold(14))
                             .padding(.top, 8)
                     }
+                    
+                    let youtubeText = forumPost.post.content.extractYoutubeData()
                    
-                    ExpandableText(content: forumPost.post.content, postLimit: POST_NUM, isLinkify: true)
+                    ExpandableText(content: youtubeText.content, postLimit: POST_NUM, isLinkify: true)
                     
                     if(forumPost.post.isEdited){
                         Text("(Edited)")
@@ -95,8 +102,32 @@ struct ForumPostView: View {
                             .foregroundColor(Color("FaintGrey"))
                     }
                     
+                    
+                    
                     if(!(forumPost.post.image?.isEmpty ?? true)){
                         FullWidthImageView(url: forumPost.post.image, placeholderHeight: 64).padding(.top,13)
+                    }
+                    
+                    if let youtubeUrl = youtubeText.youtubeUrl {
+                        YoutubePreview(onClick: {
+                            
+                            onMoveToYoutube(YoutubePost(post: forumPost.post, youtubeUrl: youtubeUrl))
+                            
+                        }).padding(.top, 13)
+                        
+                        Button(action: {
+                            openExternalYoutubeLink(youtubeUrl)
+                        }) {
+                            Text(youtubeUrl)
+                                .font(AppFont.regular(14))
+                                .foregroundColor(.blue)
+                                .underline()
+                                .multilineTextAlignment(.leading)
+                                .frame(maxWidth: .infinity, alignment: .leading)
+                                .contentShape(Rectangle())
+                        }
+                        .buttonStyle(.plain)
+                        .padding(.top, 8)
                     }
                     
                     if(forumPost.parent != nil && forumPost.category != nil){
@@ -184,6 +215,15 @@ struct ForumPostView: View {
             
         }.buttonStyle(.plain)
     }
+    
+    private func openExternalYoutubeLink(_ link: String) {
+        // Upgrade http to https so iOS Universal Links open directly in the YouTube app when installed.
+        let secureLink = link.hasPrefix("http://")
+            ? "https://" + link.dropFirst("http://".count)
+            : link
+        guard let url = secureLink.normalizedURL() else { return }
+        openURL(url)
+    }
 }
 
 
@@ -202,6 +242,6 @@ struct ForumPostPreviewWrapper: View{
     }
     
     var body: some View{
-        ForumPostView(forumPost: $post, onClick: {}, onOptionClicked: {}, onCommentClicked: {}, onLikeClicked: {})
+        ForumPostView(forumPost: $post, onClick: {}, onOptionClicked: {}, onCommentClicked: {}, onLikeClicked: {}, onMoveToYoutube: {dt in})
     }
 }

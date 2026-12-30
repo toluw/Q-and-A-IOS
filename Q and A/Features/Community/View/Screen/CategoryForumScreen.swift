@@ -32,6 +32,8 @@ struct CategoryForumScreen: View {
                 navVm.navigate(route: .reportScreen(reportType: .post(forumPost.post.id)))
             }, onEditPost: {forumPost in
                 navVm.navigate(route: .editPostScreen(post: forumPost.post))
+            }, onMoveToYoutube: {youtubePost in
+                navVm.navigate(route: .youtubePostScreen(youtubePost: youtubePost))
             }
             )
             

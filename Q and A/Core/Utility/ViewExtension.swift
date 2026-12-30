@@ -167,6 +167,15 @@ extension View {
             self
         }
     }
+
+    @ViewBuilder
+    func compatibleNavigationBarColorScheme(_ colorScheme: ColorScheme) -> some View {
+        if #available(iOS 16.0, *), !AppCompatibility.forceIOS15 {
+            toolbarColorScheme(colorScheme, for: .navigationBar)
+        } else {
+            self
+        }
+    }
 }
 
 struct CompatibleRoundedRectangle: Shape {

@@ -244,7 +244,7 @@ struct MainScreen: View {
     }
     
     private func moveToEditProfile(){
-        
+        navVm.navigate(route: .profileScreen)
     }
     
     private func about(){

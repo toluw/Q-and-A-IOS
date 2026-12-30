@@ -192,6 +192,8 @@ struct MainStackView: View {
             EditCommentScreen(comment: comment, navVm: navVM)
         case .editReply(reply: let reply):
             EditReplyScreen(reply: reply, navVm: navVM)
+        case .youtubePostScreen(youtubePost: let youtubePost):
+            YoutubePostScreen(youtubePost: youtubePost)
         }
         
     }

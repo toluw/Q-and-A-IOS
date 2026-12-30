@@ -63,4 +63,5 @@ enum MainRoute: Hashable{
     case editPhoneNumberScreen(phoneNumber: String)
     case editCommentScreen(comment: Comment)
     case editReply(reply: Reply)
+    case youtubePostScreen(youtubePost: YoutubePost)
 }

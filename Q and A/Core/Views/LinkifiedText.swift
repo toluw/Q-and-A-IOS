@@ -16,7 +16,8 @@ struct LinkifiedText {
     
     static func attributedString(
         text: String,
-        textColor: Color = .black
+        textColor: Color = .black,
+        linkColor: Color = .blue
     ) -> AttributedString {
            var attributed = AttributedString(text)
 
@@ -43,7 +44,7 @@ struct LinkifiedText {
                }
 
                attributed[range].link = url
-               attributed[range].foregroundColor = .blue
+               attributed[range].foregroundColor = linkColor
                attributed[range].underlineStyle = .single
            }
 

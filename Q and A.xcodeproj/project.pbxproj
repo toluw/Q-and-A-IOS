@@ -207,6 +207,10 @@
 		F57A2EF330E3A72D0035FF3E /* EditPhoneNumberViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = F57A2EF230E3A72D0035FF3E /* EditPhoneNumberViewModel.swift */; };
 		F57A2EF530E3A73D0035FF3E /* CountryPrefixPickerSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = F57A2EF430E3A73D0035FF3E /* CountryPrefixPickerSheet.swift */; };
 		F57A2EF730E3A73D0035FF3E /* EditPhoneNumberScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = F57A2EF630E3A73D0035FF3E /* EditPhoneNumberScreen.swift */; };
+		F57A2EF930E3CE420035FF3E /* YoutubeText.swift in Sources */ = {isa = PBXBuildFile; fileRef = F57A2EF830E3CE420035FF3E /* YoutubeText.swift */; };
+		F57A2EFB30E3D0D80035FF3E /* YoutubePreview.swift in Sources */ = {isa = PBXBuildFile; fileRef = F57A2EFA30E3D0D80035FF3E /* YoutubePreview.swift */; };
+		F57A2EFD30E3DADA0035FF3E /* YoutubePost.swift in Sources */ = {isa = PBXBuildFile; fileRef = F57A2EFC30E3DADA0035FF3E /* YoutubePost.swift */; };
+		F57A2EFF30E3DFB60035FF3E /* YoutubePostScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = F57A2EFE30E3DFB60035FF3E /* YoutubePostScreen.swift */; };
 		F57B3CFC30CD6F8000C705F1 /* CreatePostScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = F57B3CFB30CD6F8000C705F1 /* CreatePostScreen.swift */; };
 		F57B3CFE30CD782A00C705F1 /* CreatePostState.swift in Sources */ = {isa = PBXBuildFile; fileRef = F57B3CFD30CD782A00C705F1 /* CreatePostState.swift */; };
 		F57BD091302F15200034DCDB /* SocialSignupResponse.swift in Sources */ = {isa = PBXBuildFile; fileRef = F57BD090302F15200034DCDB /* SocialSignupResponse.swift */; };
@@ -735,8 +739,12 @@
 		F57A2EEE30E3A6ED0035FF3E /* UserResponse.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserResponse.swift; sourceTree = "<group>"; };
 		F57A2EF030E3A6EE0035FF3E /* CountryPhonePrefix.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CountryPhonePrefix.swift; sourceTree = "<group>"; };
 		F57A2EF230E3A72D0035FF3E /* EditPhoneNumberViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditPhoneNumberViewModel.swift; sourceTree = "<group>"; };
-		F57A2EF430E3A73D0035FF3E /* CountryPrefixPickerSheet.swift */ = {isa = PBXFileReference; path = CountryPrefixPickerSheet.swift; sourceTree = "<group>"; };
-		F57A2EF630E3A73D0035FF3E /* EditPhoneNumberScreen.swift */ = {isa = PBXFileReference; path = EditPhoneNumberScreen.swift; sourceTree = "<group>"; };
+		F57A2EF430E3A73D0035FF3E /* CountryPrefixPickerSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CountryPrefixPickerSheet.swift; sourceTree = "<group>"; };
+		F57A2EF630E3A73D0035FF3E /* EditPhoneNumberScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditPhoneNumberScreen.swift; sourceTree = "<group>"; };
+		F57A2EF830E3CE420035FF3E /* YoutubeText.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = YoutubeText.swift; sourceTree = "<group>"; };
+		F57A2EFA30E3D0D80035FF3E /* YoutubePreview.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = YoutubePreview.swift; sourceTree = "<group>"; };
+		F57A2EFC30E3DADA0035FF3E /* YoutubePost.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = YoutubePost.swift; sourceTree = "<group>"; };
+		F57A2EFE30E3DFB60035FF3E /* YoutubePostScreen.swift */ = {isa = PBXFileReference; path = YoutubePostScreen.swift; sourceTree = "<group>"; };
 		F57B3CFB30CD6F8000C705F1 /* CreatePostScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CreatePostScreen.swift; sourceTree = "<group>"; };
 		F57B3CFD30CD782A00C705F1 /* CreatePostState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CreatePostState.swift; sourceTree = "<group>"; };
 		F57BD090302F15200034DCDB /* SocialSignupResponse.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SocialSignupResponse.swift; sourceTree = "<group>"; };
@@ -1197,6 +1205,8 @@
 				F52329E630DBC3D500A5EA4A /* EditPostState.swift */,
 				F52329F430DD47A100A5EA4A /* EditCommentState.swift */,
 				F52329F830DD48D500A5EA4A /* EditReplyState.swift */,
+				F57A2EF830E3CE420035FF3E /* YoutubeText.swift */,
+				F57A2EFC30E3DADA0035FF3E /* YoutubePost.swift */,
 			);
 			path = Model;
 			sourceTree = "<group>";
@@ -1812,6 +1822,7 @@
 				F55FE11230D00DC200DFB2DB /* ForumParentList.swift */,
 				F55FE11A30D02BE800DFB2DB /* ForumCategoryList.swift */,
 				F55FE11C30D02CF400DFB2DB /* ForumCategorySheet.swift */,
+				F57A2EFA30E3D0D80035FF3E /* YoutubePreview.swift */,
 			);
 			path = Component;
 			sourceTree = "<group>";
@@ -1830,6 +1841,7 @@
 				F52329E230DBBE3200A5EA4A /* EditPostScreen.swift */,
 				F52329F030DD445A00A5EA4A /* EditCommentScreen.swift */,
 				F52329F230DD45A200A5EA4A /* EditReplyScreen.swift */,
+				F57A2EFE30E3DFB60035FF3E /* YoutubePostScreen.swift */,
 			);
 			path = Screen;
 			sourceTree = "<group>";
@@ -2228,6 +2240,7 @@
 				F5AAC9E02FBA6E82003977CA /* PaystackPaymentState.swift in Sources */,
 				F583608A3081FC7200F90526 /* BundleWithSelection.swift in Sources */,
 				F5899FE4300F82F7005FF391 /* OptionBottomSheet.swift in Sources */,
+				F57A2EFB30E3D0D80035FF3E /* YoutubePreview.swift in Sources */,
 				F500183C2FFFD5A100E98437 /* PDFOutlineItem.swift in Sources */,
 				F52329F930DD48D500A5EA4A /* EditReplyState.swift in Sources */,
 				F50018422FFFD6FF00E98437 /* TableOfContentsView.swift in Sources */,
@@ -2239,6 +2252,7 @@
 				F596A6A02F9F91D1006FAC46 /* SelectQuestion.swift in Sources */,
 				F5C74D732FA23BB70027131A /* DateUtils.swift in Sources */,
 				F5681D9330C7019300569844 /* ForumView.swift in Sources */,
+				F57A2EF930E3CE420035FF3E /* YoutubeText.swift in Sources */,
 				F5C12E942F728472000861B6 /* FeatureItemView.swift in Sources */,
 				F5A5A6573038563100A64FC6 /* UserPaymentScreen.swift in Sources */,
 				F58CE9A23029C5A900D1722B /* ReplyScreen.swift in Sources */,
@@ -2322,6 +2336,7 @@
 				AB0290000000000000000004 /* EarningsAgencyViewModel.swift in Sources */,
 				F52329F530DD47A100A5EA4A /* EditCommentState.swift in Sources */,
 				AB0290000000000000000002 /* EarningsAgencyState.swift in Sources */,
+				F57A2EFD30E3DADA0035FF3E /* YoutubePost.swift in Sources */,
 				AB0390000000000000000004 /* PaymentReceivedCbtViewModel.swift in Sources */,
 				AB0390000000000000000002 /* CbtPayoutHistoryResponse.swift in Sources */,
 				AB0190000000000000000006 /* EarningsCbtViewModel.swift in Sources */,
@@ -2439,6 +2454,7 @@
 				F53268DB2FC468A50016CD4F /* CatExamSelect.swift in Sources */,
 				F5BB950A2FE6DCA9004EDA26 /* ReviewMultipleAnswerView.swift in Sources */,
 				F55021422F82AE450057C2F0 /* Toast.swift in Sources */,
+				F57A2EFF30E3DFB60035FF3E /* YoutubePostScreen.swift in Sources */,
 				F56190F43083950D00EF1342 /* BundleCTACard.swift in Sources */,
 				F5C12E9D2F72A1FE000861B6 /* OnboardingFlow.swift in Sources */,
 				F5285A093021E99A002268D5 /* ForumCommentResponse.swift in Sources */,
